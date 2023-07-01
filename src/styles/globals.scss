@@ -99,6 +99,11 @@ a {
   }
 }
 
+@font-face {
+  font-family: Agrandir;
+  src: url('../assets/fonts/Agrandir-Text-Bold-700.otf');
+}
+
 .background-img {
   background-image: url("/background.png");
   background-repeat: no-repeat;
@@ -112,10 +117,15 @@ a {
 
 .main-content {
   min-height: calc(100vh - ($footer_size + $header_size));
-  max-height: calc(100vh - ($footer_size + $header_size));
-  overflow: hidden;
+  max-height: calc(100vh - ($footer_size + $header_size));  
 }
 
 .footer {
   height: $footer_size;
+}
+
+.text-fill-stroke {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 2px;
+  -webkit-text-stroke-color: white;
 }
