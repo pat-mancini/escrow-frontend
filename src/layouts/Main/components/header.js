@@ -3,8 +3,24 @@ import { Button, Flex, HStack, IconButton, Spacer, Text } from "@chakra-ui/react
 import { FaTwitter, FaTelegram } from "react-icons/fa";
 import Logo from "@/assets/images/logo.png"
 import Image from "next/image";
+import { useAccount, useConnect, useDisconnect } from "wagmi";
+import { InjectedConnector } from 'wagmi/connectors/injected'
 
 const Header = () => {
+
+  const { address, isConnected} = useAccount();
+  const { connect } = useConnect({
+    connector: new InjectedConnector(),
+  })
+  const { disconnect } = useDisconnect();
+
+  const onClickConnect = () => {
+    if(isConnected == false) {
+      connect();
+    } else {
+      disconnect();
+    }
+  } 
   return (
     <div className="header w-full">
       <Flex className="container mx-auto uppercase" color="white" paddingY={10} fontSize="2xl">
@@ -22,7 +38,9 @@ const Header = () => {
         <HStack spacing={6}>
           <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
           <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={12}>Connect</Button>
+          <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={12} onClick={onClickConnect}>
+            {isConnected == false ? "Connect" : "Connected ..." + address.slice(-4)}            
+          </Button>
         </HStack>
       </Flex>
     </div>

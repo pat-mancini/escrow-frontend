@@ -30,6 +30,8 @@
     "react-icons": "^4.10.1",
     "react-switch-selector": "1.2.1",
     "sass": "^1.59.3",
+    "viem": "^1.2.7",
+    "wagmi": "^1.3.3",
     "walletlink": "^2.5.0",
     "web3modal": "^1.9.12"
   },

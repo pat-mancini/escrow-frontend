@@ -1,33 +1,90 @@
 import "@/styles/globals.scss";
 import Layout from "@/layouts/layout";
 import { ChakraProvider } from "@chakra-ui/react";
-import { extendTheme } from '@chakra-ui/react'
-function App({ Component, pageProps }) {
-  const theme = extendTheme({
-    fonts:{
-      heading: `'Agrandir', sans-serif`,
-      body: `'Agrandir', sans-serif`,
+import { extendTheme } from '@chakra-ui/react';
+import { WagmiConfig, configureChains, createConfig } from "wagmi";
+import { mainnet, goerli } from '@wagmi/core/chains'
+import { jsonRpcProvider } from '@wagmi/core/providers/jsonRpc'
+import { MetaMaskConnector } from '@wagmi/core/connectors/metaMask'
+
+const theme = extendTheme({
+  fonts: {
+    heading: `'Agrandir', sans-serif`,
+    body: `'Agrandir', sans-serif`,
+  },
+  colors: {
+    green: {
+      "50": "#00D54B",
+      "100": "#B2F5EA",
+      "200": "#81E6D9",
+      "300": "#4FD1C5",
+      "400": "#38B2AC",
+      "500": "#00D54B",
+      "600": "#E6FFFA",
+      "700": "#81E6D9",
+      "800": "#234E52",
+      "900": "#1D4044"
     },
-    colors:{
-      green:{
-        "50": "#00D54B",
-        "100": "#B2F5EA",
-        "200": "#81E6D9",
-        "300": "#4FD1C5",
-        "400": "#38B2AC",
-        "500": "#00D54B",
-        "600": "#E6FFFA",
-        "700": "#81E6D9",
-        "800": "#234E52",
-        "900": "#1D4044"
-    },
+  }
+});
+
+const { chains, publicClient, webSocketPublicClient } = configureChains(
+  [mainnet, goerli],
+  [jsonRpcProvider({
+    rpc: (chain) => {
+      if(chain.id == 1) {
+        return {
+          http: 'https://eth-mainnet.g.alchemy.com/v2/AJQ3xAToNbhrRgr-JKAnZzYYT0-KrC8P',
+          webSocket: 'wss://eth-mainnet.g.alchemy.com/v2/AJQ3xAToNbhrRgr-JKAnZzYYT0-KrC8P'
+        }
+      }else if (chain.id == 5) {
+        return {
+          http: 'https://eth-goerli.g.alchemy.com/v2/ZCKGMAa8VUVlwSU3XhlREkPDWIDyAvbQ',
+          webSocket: 'wss://eth-goerli.g.alchemy.com/v2/ZCKGMAa8VUVlwSU3XhlREkPDWIDyAvbQ'
+        }
+      }
     }
-  })
+  })]
+)
+
+const config = createConfig({
+  autoConnect: true,
+  connectors: [
+    new MetaMaskConnector({ chains }),
+    // new CoinbaseWalletConnector({
+    //   chains,
+    //   options: {
+    //     appName: 'wagmi',
+    //   },
+    // }),
+    // new WalletConnectConnector({
+    //   chains,
+    //   options: {
+    //     projectId: '...',
+    //   },
+    // }),
+    // new InjectedConnector({
+    //   chains,
+    //   options: {
+    //     name: 'Injected',
+    //     shimDisconnect: true,
+    //   },
+    // }),
+  ],
+  publicClient,
+  webSocketPublicClient,
+})
+
+
+function App({ Component, pageProps }) {
+
   return (
     <ChakraProvider theme={theme}>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <WagmiConfig config={config}>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </WagmiConfig>
     </ChakraProvider>
   );
 }
