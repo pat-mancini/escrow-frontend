@@ -39,15 +39,15 @@ export default function Transaction() {
 
             <VStack alignItems={"left"}>
               <Text className="uppercase" fontSize={"2xl"}>Transaction id</Text>
-              
+
               <InputGroup>
-                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white"/></InputLeftElement>
-                <Input textAlign={"right"} readOnly/>
+                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" /></InputLeftElement>
+                <Input textAlign={"right"} readOnly />
               </InputGroup>
             </VStack>
 
             <VStack>
-            <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => setRoletype(1)}>Generate id</Button>
+              <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => setRoletype(1)}>Generate id</Button>
             </VStack>
           </VStack>
         </Container>
