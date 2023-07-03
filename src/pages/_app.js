@@ -6,6 +6,8 @@ import { WagmiConfig, configureChains, createConfig } from "wagmi";
 import { mainnet, goerli } from '@wagmi/core/chains'
 import { jsonRpcProvider } from '@wagmi/core/providers/jsonRpc'
 import { MetaMaskConnector } from '@wagmi/core/connectors/metaMask'
+import { StoreProvider } from "easy-peasy";
+import store  from '@/store';
 
 const theme = extendTheme({
   fonts: {
@@ -32,12 +34,12 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
   [mainnet, goerli],
   [jsonRpcProvider({
     rpc: (chain) => {
-      if(chain.id == 1) {
+      if (chain.id == 1) {
         return {
           http: 'https://eth-mainnet.g.alchemy.com/v2/AJQ3xAToNbhrRgr-JKAnZzYYT0-KrC8P',
           webSocket: 'wss://eth-mainnet.g.alchemy.com/v2/AJQ3xAToNbhrRgr-JKAnZzYYT0-KrC8P'
         }
-      }else if (chain.id == 5) {
+      } else if (chain.id == 5) {
         return {
           http: 'https://eth-goerli.g.alchemy.com/v2/ZCKGMAa8VUVlwSU3XhlREkPDWIDyAvbQ',
           webSocket: 'wss://eth-goerli.g.alchemy.com/v2/ZCKGMAa8VUVlwSU3XhlREkPDWIDyAvbQ'
@@ -79,13 +81,15 @@ const config = createConfig({
 function App({ Component, pageProps }) {
 
   return (
-    <ChakraProvider theme={theme}>
-      <WagmiConfig config={config}>
-        <Layout>
-          <Component {...pageProps} />
-        </Layout>
-      </WagmiConfig>
-    </ChakraProvider>
+    <StoreProvider store={store}>
+      <ChakraProvider theme={theme}>
+        <WagmiConfig config={config}>
+          <Layout>
+            <Component {...pageProps} />
+          </Layout>
+        </WagmiConfig>
+      </ChakraProvider>
+    </StoreProvider>
   );
 }
 
