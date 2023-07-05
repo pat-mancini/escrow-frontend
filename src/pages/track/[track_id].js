@@ -65,7 +65,7 @@ export default function TrackingPage() {
                         <>
                           <Flex w="100%" justify="flex-end">
                             <Flex
-                              bg="black"
+                              // bg="black"
                               color="white"
                               minW="100px"
                               maxW="350px"
@@ -83,8 +83,8 @@ export default function TrackingPage() {
                               bg="blue.300"
                             ></Avatar>
                             <Flex
-                              bg="gray.100"
-                              color="black"
+                              // bg="gray.100"
+                              color="white"
                               minW="100px"
                               maxW="350px"
                               my="1"
