@@ -3,49 +3,82 @@ import MainFrame from "@/layouts/Main";
 import { VStack, Text, HStack, Button, Container, Textarea, Input, InputGroup, InputLeftElement } from "@chakra-ui/react";
 import { FaCopy } from "react-icons/fa";
 import { useAccount, useWalletClient } from "wagmi";
-import { writeContract, waitForTransaction, prepareWriteContract } from "wagmi/actions";
-import { CONTRACT_ADDR, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
+import { writeContract, waitForTransaction, prepareWriteContract, getWalletClient } from "wagmi/actions";
+import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
 import Web3 from "web3";
 import BigNumber from "bignumber.js";
+import { toast } from "react-toastify";
+import { storeEscrow } from "@/api";
+import { storeToClipBoard } from "@/common/utils";
 
 export default function Transaction() {
-  const { connector } = useAccount();
+  const { address } = useAccount();
   const [roleType, setRoletype] = useState(0);
   const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
   const [description, setDescription] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [escrowLink, setEscrowLink] = useState("");
+  const [transID, setTransID] = useState("");
 
   const onClickGenerateId = async () => {
     try {
       setIsLoading(true);
-      let link = Web3.utils.randomHex(32);
-      let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount).toString();
+      let escrowId = Web3.utils.randomHex(32);
+      let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount);
+      const approveConfig = await prepareWriteContract({
+        address: TOKEN_ADDR,
+        abi: XToken,
+        functionName: 'approve',
+        args: [CONTRACT_ADDR, usdAmount]
+      });
+
+      const { hash: approveHash } = await writeContract(approveConfig);
+      let res = await waitForTransaction({ hash: approveHash });
+      if (res.status != "success") {
+        toast.error("Failed to approve");
+        return;
+      }
+
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: 'createEscrow',
-        args: [usdAmount, description, link]
+        args: [usdAmount, description, escrowId]
       });
       const { hash } = await writeContract(config);
-      const data = await waitForTransaction({ hash });
-      if(data.status == "success") {
-        setEscrowLink(link);
-      } else {
+      res = await waitForTransaction({ hash });
 
+      if (res.status == "success") {
+        setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
+        setTransID(escrowId);
+        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address);
+        toast.success("Success to create escrow")
+      } else {
+        toast.error("Failed to create escrow");
       }
     } catch (e) {
       console.log("Error on Generate Id", e);
     } finally {
       setIsLoading(false);
-    }    
+    }
+  }
+
+  const copyToClipBoard = (info) => {
+    storeToClipBoard(info);
+    toast.info('Copy to clipboard', {
+      position: "bottom-center",
+      autoClose: 100,
+      hideProgressBar: true,
+      draggable: false,
+      theme: "dark"
+    });
   }
 
   return (
     <MainFrame>
-      <div className="main-content pt-[40px]">
+      <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"530px"}>
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
             <VStack alignItems={"left"}>
@@ -72,9 +105,16 @@ export default function Transaction() {
 
             <VStack alignItems={"left"}>
               <Text className="uppercase" fontSize={"2xl"}>Transaction id</Text>
-
               <InputGroup>
-                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" /></InputLeftElement>
+                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" onClick={(e) => copyToClipBoard(transID)} /></InputLeftElement>
+                <Input textAlign={"right"} readOnly value={transID} />
+              </InputGroup>
+            </VStack>
+
+            <VStack alignItems={"left"}>
+              <Text className="uppercase" fontSize={"2xl"}>Escrow Link</Text>
+              <InputGroup>
+                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" onClick={(e) => copyToClipBoard(escrowLink)} /></InputLeftElement>
                 <Input textAlign={"right"} readOnly value={escrowLink} />
               </InputGroup>
             </VStack>

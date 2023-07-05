@@ -117,7 +117,7 @@ a {
 
 .main-content {
   min-height: calc(100vh - ($footer_size + $header_size));
-  max-height: calc(100vh - ($footer_size + $header_size));  
+  max-height: calc(100vh - ($footer_size + $header_size));
 }
 
 .footer {
@@ -128,4 +128,14 @@ a {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: white;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: white;
+  border-radius: 10px;
 }

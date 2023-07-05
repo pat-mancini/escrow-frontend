@@ -7,7 +7,9 @@ import { mainnet, goerli } from '@wagmi/core/chains'
 import { jsonRpcProvider } from '@wagmi/core/providers/jsonRpc'
 import { MetaMaskConnector } from '@wagmi/core/connectors/metaMask'
 import { StoreProvider } from "easy-peasy";
-import store  from '@/store';
+import store from '@/store';
+import { ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 const theme = extendTheme({
   fonts: {
@@ -85,6 +87,10 @@ function App({ Component, pageProps }) {
       <ChakraProvider theme={theme}>
         <WagmiConfig config={config}>
           <Layout>
+            <ToastContainer
+              autoClose={3000}
+              draggable
+            />
             <Component {...pageProps} />
           </Layout>
         </WagmiConfig>
