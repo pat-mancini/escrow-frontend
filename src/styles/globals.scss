@@ -104,6 +104,15 @@ a {
   src: url('../assets/fonts/Agrandir-Text-Bold-700.otf');
 }
 
+@font-face {
+  font-family: Agrandir-Light;
+  src: url('../assets/fonts/Agrandir-Wide-Light-300.otf');
+}
+
+.font-light {
+  font-family: "Agrandir-Light";
+}
+
 .background-img {
   background-image: url("/background.png");
   background-repeat: no-repeat;

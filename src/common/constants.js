@@ -13,3 +13,22 @@ export const TOKEN_DECIMAL = 18; //need to update to real usdt decimal
 
 
 export const BACKEND_BASE = "http://localhost:8080/"; //need to update to real usdt decimal
+
+
+export const TRAKING_STATUS = {
+    WALLET_NOT_CONNECTED: 1,
+    WALLET_IS_NOT_SIGNER_OR_OWNER: 2,
+    WALLET_IS_OWNER: 3,
+    WALLET_IS_SIGNER: 4,
+    NOT_RECEIVE_ESCROW_DATA: 5
+};
+
+export const ESCROW_STATUS = {
+    CREATED: 0,
+    SIGNED_SELLER: 1,
+    SIGNED_BOTH: 2,
+    DELIVERED: 3,
+    RELEASED: 4,
+    REFUNDED: 5,
+    DISPUTE: 6,
+}
