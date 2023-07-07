@@ -38,7 +38,7 @@ import {
   ESCROW_STATUS,
 } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
-import Chat from "@/conponents/Chat";
+import Chat from "@/components/Chat";
 import { easeInOut } from "framer-motion";
 
 const steps = [

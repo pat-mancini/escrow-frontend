@@ -30,7 +30,7 @@ const Header = () => {
           <Text className="cursor-pointer" >Middleman</Text>
         </HStack>
         <HStack spacing={12}>
-          <Link href={"/faq"}>
+          <Link href={"/"}>
             <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Home</Text>
           </Link>
           <Link href={"/faq"}>
