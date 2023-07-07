@@ -38,6 +38,8 @@ import {
   ESCROW_STATUS,
 } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
+import Chat from "@/conponents/Chat";
+import { easeInOut } from "framer-motion";
 
 const steps = [
   {
@@ -69,12 +71,36 @@ export default function TrackingPage() {
     TRAKING_STATUS.WALLET_NOT_CONNECTED
   );
   const [escrowInfo, setEscrowInfo] = useState(undefined);
-
-  console.log("status=", status);
+  const [isLoading, setIsLoading] = useState(false);
   const { activeStep, setActiveStep } = useSteps({
     index: 2,
     count: steps.length,
   });
+
+  const onClickConfirmDeliver = async () => {
+    try {
+      setIsLoading(true);
+      const approveConfig = await prepareWriteContract({
+        address: CONTRACT_ADDR,
+        abi: Escrow,
+        functionName: 'confirmSigning',
+        args: [track_id]
+      });
+
+      const { hash } = await writeContract(approveConfig);
+      let res = await waitForTransaction({ hash });
+
+      if (res.status == "success") {
+        toast.success("Success to confirm escrow");
+      } else {
+        toast.error("Failed to confirm escrow");
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   const getEscrowInfo = useCallback(async (id) => {
     const { readContract } = getPublicClient({ chainId: CHAIN_ID });
@@ -107,8 +133,10 @@ export default function TrackingPage() {
             setActiveStep(1);
             break;
           case ESCROW_STATUS.SIGNED_SELLER:
+          case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
             break;
+
           default:
             setActiveStep(0);
         }
@@ -191,123 +219,72 @@ export default function TrackingPage() {
             width={"full"}
             className="flex justify-between"
             marginTop={"20px"}
+            alignItems={"baseline"}
           >
-            {steps.map((step, index) => (
-              <VStack key={index} alignItems={"baseline"}>
-                <Text
-                  className="border-white border-[1px] font-light p-4"
-                  fontSize={"13px"}
-                  borderRadius={"10px"}
-                  width={"160px"}
-                  color={"white"}
-                >
-                  {step.caution}
-                </Text>
-                {index == 1 &&
-                  escrowInfo[4] == ESCROW_STATUS.SIGNED_SELLER &&
-                  trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
-                    <Button
-                      className={`uppercase`}
-                      variant={"outline"}
-                      colorScheme="green"
-                      borderRadius={"full"}
-                      fontSize={"14px"}
-                      paddingTop={"4px"}
-                    >
-                      Confirm delivery
-                    </Button>
-                  )}
-              </VStack>
-            ))}
-          </HStack>
-          <VStack marginTop={"32px"}>
-            <HStack>
-              <VStack alignItems={"left"}>
-                <Button
-                  className={`uppercase`}
-                  paddingTop={"4px"}
-                  variant={"outline"}
-                  colorScheme="green"
-                  borderRadius={"full"}
-                  onClick={() => setActiveStep(activeStep + 1)}
-                >
-                  Chat
-                </Button>
-                <Button
-                  className={`uppercase`}
-                  paddingTop={"4px"}
-                  variant={"outline"}
-                  colorScheme="green"
-                  borderRadius={"full"}
-                  onClick={() => setActiveStep(activeStep + 1)}
-                >
-                  Support
-                </Button>
-              </VStack>
-              <Container>
-                <Text color={"white"}>Escrow chat</Text>
-                <Container
-                  width={"460px"}
-                  className="border-white border-[1px]"
-                  padding={2}
-                  borderRadius={6}
-                >
-                  <Flex
-                    height={"400px"}
-                    overflowY={"scroll"}
-                    flexDirection={"column"}
-                    className=""
-                  >
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((val, index) => (
-                      <div key={index}>
-                        <Flex w="100%" justify="flex-end">
-                          <Flex
-                            // bg="black"
-                            color="white"
-                            minW="100px"
-                            maxW="350px"
-                            my="1"
-                            p="3"
-                          >
-                            <Text>ttttttttttttttt</Text>
-                          </Flex>
-                        </Flex>
-
-                        <Flex w="100%">
-                          <Avatar
-                            name="Computer"
-                            src="https://avataaars.io/?avatarStyle=Transparent&topType=LongHairStraight&accessoriesType=Blank&hairColor=BrownDark&facialHairType=Blank&clotheType=BlazerShirt&eyeType=Default&eyebrowType=Default&mouthType=Default&skinColor=Light"
-                            bg="blue.300"
-                          ></Avatar>
-                          <Flex
-                            // bg="gray.100"
-                            color="white"
-                            minW="100px"
-                            maxW="350px"
-                            my="1"
-                            p="3"
-                          >
-                            <Text>abcdef</Text>
-                          </Flex>
-                        </Flex>
-                      </div>
-                    ))}
-                  </Flex>
-                </Container>
-                <HStack marginTop={"10px"}>
-                  <Input textAlign={"right"} />
+            <VStack>
+              <Text
+                className="border-white border-[1px] font-light p-4"
+                fontSize={"13px"}
+                borderRadius={"10px"}
+                width={"160px"}
+                color={"white"}
+              >
+                {steps[0].caution}
+              </Text>
+            </VStack>
+            <VStack>
+              <Text
+                className="border-white border-[1px] font-light p-4"
+                fontSize={"13px"}
+                borderRadius={"10px"}
+                width={"160px"}
+                color={"white"}
+              >
+                {steps[1].caution}
+              </Text>
+              {escrowInfo[4] == ESCROW_STATUS.SIGNED_SELLER &&
+                trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
                   <Button
+                    isLoading={isLoading}
                     className={`uppercase`}
                     variant={"outline"}
                     colorScheme="green"
-                    onClick={() => setActiveStep(activeStep + 1)}
+                    borderRadius={"full"}
+                    fontSize={"14px"}
+                    paddingTop={"4px"}
+                    onClick={() => onClickConfirmDeliver()}
                   >
-                    Send
+                    Confirm delivery
                   </Button>
-                </HStack>
-              </Container>
-            </HStack>
-          </VStack>
+                )}
+            </VStack>
+            <VStack>
+              <Text
+                className="border-white border-[1px] font-light p-4"
+                fontSize={"13px"}
+                borderRadius={"10px"}
+                width={"160px"}
+                color={"white"}
+              >
+                {steps[2].caution}
+              </Text>
+            </VStack>
+            <VStack>
+              <Text
+                className="border-white border-[1px] font-light p-4"
+                fontSize={"13px"}
+                borderRadius={"10px"}
+                width={"160px"}
+                color={"white"}
+              >
+                {steps[3].caution}
+              </Text>
+            </VStack>
+          </HStack>
+          <Chat
+            isSupportEnabled={trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER ? true : false}
+            isChatEnabled={(trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) && (escrowInfo[4] >= ESCROW_STATUS.SIGNED_SELLER) ? true : false}
+          />
         </>
       );
     }

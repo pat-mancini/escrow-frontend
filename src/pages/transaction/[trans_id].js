@@ -35,12 +35,12 @@ export default function EscrowInfoPage() {
       });
 
       const { hash } = await writeContract(approveConfig);
-      res = await waitForTransaction({ hash });
+      let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
-        toast.success("Success to create escrow");
+        toast.success("Success to sign escrow");
       } else {
-        toast.error("Failed to create escrow");
+        toast.error("Failed to sign escrow");
       }
     } catch (e) {
       console.log(e);
