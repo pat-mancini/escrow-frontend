@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, Flex, HStack, IconButton, Spacer, Text } from "@chakra-ui/react";
-import { FaTwitter, FaTelegram } from "react-icons/fa";
+import { Box, Button, Flex, HStack, IconButton, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Spacer, Text, Wrap } from "@chakra-ui/react";
+import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
 import Logo from "@/assets/images/logo.png"
 import Image from "next/image";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
@@ -14,14 +14,6 @@ const Header = () => {
     connector: new InjectedConnector(),
   })
   const { disconnect } = useDisconnect();
-
-  const onClickConnect = () => {
-    if (isConnected == false) {
-      connect();
-    } else {
-      disconnect();
-    }
-  }
   return (
     <div className="header w-full">
       <Flex className="container mx-auto uppercase pt-[20px]" color="white" fontSize="2xl">
@@ -36,19 +28,40 @@ const Header = () => {
           <Link href={"/faq"}>
             <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">FAQ</Text>
           </Link>
-          <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
+          <Link href={"/support"}>
+            <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
+          </Link>
         </HStack>
         <Spacer />
 
         <HStack spacing={6}>
           <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
           <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={12} onClick={onClickConnect}>
-            {isConnected == false ? "Connect" : "Connected ..." + address.slice(-4)}
-          </Button>
+          {isConnected == false ? (<Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={40} height={12} onClick={() => connect()}>
+            Connect
+          </Button>) :
+            (
+              <Flex as='div' className="!border-[#00D54B]" border={"2px"} width={40} height={12} borderRadius={"full"} alignItems={"center"}>
+                <Popover>
+                  <PopoverTrigger>
+                    <IconButton _hover={{
+                      boxShadow: "0px 0px 26px 10px rgba(0, 213, 75, 0.8)"
+                    }} className="!bg-[#00D54B]" icon={<FaWallet color="white" />} marginLeft={"2px"} fontSize={20} borderRadius={"full"}></IconButton>
+                  </PopoverTrigger>
+                  <PopoverContent bgColor={"black"} width={"120px"} borderRadius={"16px"}>
+                    <PopoverArrow bgColor={"black"} />
+                    <PopoverBody className="lowercase" padding={0}>
+                      <Button width={"full"} borderRadius={"16px"} borderBottomRadius={0} colorScheme="green" variant={"ghost"} onClick={() => disconnect()}>Disconnect</Button>
+                      <div className="w-full h-[1px] bg-white" />
+                      <Button width={"full"} borderRadius={"16px"} borderTopRadius={0} colorScheme="green" variant={"ghost"}>Escrows</Button>
+                    </PopoverBody>
+                  </PopoverContent>
+                </Popover>
+                <Text className="font-light pt-[4px] pl-[8px]" fontSize={"18px"} >...{address.slice(-4)}</Text>
+              </Flex>)}
         </HStack>
       </Flex>
-    </div>
+    </div >
   );
 };
 
