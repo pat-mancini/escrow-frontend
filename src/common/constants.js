@@ -7,13 +7,12 @@ const MAIN_CHAIN_ID = 1;
 export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : GOERLI_CHAIN_ID;
 export const CONTRACT_ADDR = "ethereum" ? ETHEREUM_CONTRACT_ADDR : GOERLI_CONTRACT_ADDR;
 
-export const ESCROW_LINK_PREFIX = "localhost:3000/transaction/"
+export const ESCROW_LINK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_LINK_PREFIX;
 export const TOKEN_ADDR = "0xB089267CD668b8E2D1e2BDE7Ca1e74BF2EE79400"; //need to update to real usdt address
 export const TOKEN_DECIMAL = 18; //need to update to real usdt decimal
 
 
-export const BACKEND_BASE = "http://localhost:8080/"; //need to update to real usdt decimal
-
+export const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_BASE; //need to update to real usdt decimal
 
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,
