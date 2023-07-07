@@ -284,6 +284,7 @@ export default function TrackingPage() {
           <Chat
             isSupportEnabled={trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER ? true : false}
             isChatEnabled={(trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) && (escrowInfo[4] >= ESCROW_STATUS.SIGNED_SELLER) ? true : false}
+            wallet={address}
           />
         </>
       );

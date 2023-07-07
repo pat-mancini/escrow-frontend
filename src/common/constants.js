@@ -13,7 +13,7 @@ export const TOKEN_DECIMAL = 18; //need to update to real usdt decimal
 
 
 export const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_BASE; //need to update to real usdt decimal
-
+export const WEB_SOCKET_BASE = process.env.NEXT_PUBLIC_WEB_SOCKET;
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,
     WALLET_IS_NOT_SIGNER_OR_OWNER: 2,

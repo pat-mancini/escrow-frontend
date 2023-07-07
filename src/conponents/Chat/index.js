@@ -1,3 +1,4 @@
+import React, { useEffect, useState, useRef } from "react";
 import {
   Avatar,
   Box,
@@ -18,9 +19,47 @@ import {
   VStack,
   useSteps,
 } from "@chakra-ui/react";
+import { WEB_SOCKET_BASE } from "@/common/constants";
 
 
-export default function Chat({ isChatEnabled, isSupportEnabled }) {
+export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
+  const [webSocket, setWebSocket] = useState(null);
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    const wsUri = WEB_SOCKET_BASE;
+    let socket = new WebSocket(wsUri);
+    socket.onopen = () => {
+      console.log("Connected");
+      setWebSocket(socket);
+    }
+    socket.onmessage = (ev) => {
+      console.log("Received: " + ev.data, "message");
+    }
+
+    socket.onclose = () => {
+      console.log("Disconnected");
+      socket = null;
+      setWebSocket(null);
+    }
+    return () => {
+      if (socket) {
+        socket.close();
+        socket = null;
+        setWebSocket(null);
+      }
+    }
+  }, [wallet]);
+
+  const submitMessage = (e) => {
+    const data = {
+      id: 0,
+      chat_type: "TEXT",
+      value: [msg],
+      room_id: "main",
+      user_id: wallet
+    }
+    webSocket.send(JSON.stringify(data));
+  }
   return (
     <VStack marginTop={"32px"}>
       <HStack>
@@ -95,12 +134,12 @@ export default function Chat({ isChatEnabled, isSupportEnabled }) {
             </Flex>
           </Container>
           <HStack marginTop={"10px"}>
-            <Input textAlign={"right"} />
+            <Input textAlign={"right"} value={msg} onChange={(e) => setMsg(e.target.value)} />
             <Button
               className={`uppercase`}
               variant={"outline"}
               colorScheme="green"
-              onClick={() => setActiveStep(activeStep + 1)}
+              onClick={() => submitMessage()}
             >
               Send
             </Button>
