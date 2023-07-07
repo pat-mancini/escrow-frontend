@@ -148,3 +148,28 @@ a {
   background: white;
   border-radius: 10px;
 }
+
+.Collapsible .Collapsible__trigger {
+  display: block;
+  position: relative;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+.Collapsible .Collapsible__trigger.is-open::after {
+  content: '-';
+  color: white;
+  right: -20px;
+  top: 34px;
+  position: absolute;
+  font-size: 25px;
+}
+
+.Collapsible .Collapsible__trigger.is-closed::after {
+  content: '+';
+  color: white;
+  font-size: 25px;
+  right: -20px;
+  top: 34px;
+  position: absolute;
+}
