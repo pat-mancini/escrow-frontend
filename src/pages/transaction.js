@@ -53,7 +53,7 @@ export default function Transaction() {
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
         setTransID(escrowId);
-        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address);
+        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address, usdAmount);
         toast.success("Success to create escrow")
       } else {
         toast.error("Failed to create escrow");
