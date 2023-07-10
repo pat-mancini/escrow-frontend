@@ -44,7 +44,7 @@ export default function Transaction() {
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
-        functionName: 'createEscrow',
+        functionName: 'createBuyEscrow',
         args: [usdAmount, description, escrowId]
       });
       const { hash } = await writeContract(config);

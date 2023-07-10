@@ -30,7 +30,7 @@ export default function EscrowInfoPage() {
       const approveConfig = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
-        functionName: 'signTransaction',
+        functionName: 'signToBuyEscrow',
         args: [trans_id]
       });
 
