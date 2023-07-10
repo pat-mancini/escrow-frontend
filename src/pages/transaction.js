@@ -4,7 +4,7 @@ import { VStack, Text, HStack, Button, Container, Textarea, Input, InputGroup, I
 import { FaCopy } from "react-icons/fa";
 import { useAccount, useWalletClient } from "wagmi";
 import { writeContract, waitForTransaction, prepareWriteContract, getWalletClient } from "wagmi/actions";
-import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
+import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, ESCROW_TYPE, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
 import Web3 from "web3";
@@ -15,14 +15,14 @@ import { storeToClipBoard } from "@/common/utils";
 
 export default function Transaction() {
   const { address } = useAccount();
-  const [roleType, setRoletype] = useState(0);
+  const [roleType, setRoletype] = useState(0); ////1 Payee, 2 Provider
   const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
   const [description, setDescription] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [escrowLink, setEscrowLink] = useState("");
   const [transID, setTransID] = useState("");
 
-  const onClickGenerateId = async () => {
+  const createBuyEscrow = async () => {
     try {
       setIsLoading(true);
       let escrowId = Web3.utils.randomHex(32);
@@ -53,7 +53,7 @@ export default function Transaction() {
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
         setTransID(escrowId);
-        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address, usdAmount, description);
+        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address, usdAmount, description, ESCROW_TYPE.BUY);
         toast.success("Success to create escrow")
       } else {
         toast.error("Failed to create escrow");
@@ -62,6 +62,57 @@ export default function Transaction() {
       console.log("Error on Generate Id", e);
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  const createSellEscrow = async () => {
+    try {
+      setIsLoading(true);
+      let escrowId = Web3.utils.randomHex(32);
+      let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount);
+      const approveConfig = await prepareWriteContract({
+        address: TOKEN_ADDR,
+        abi: XToken,
+        functionName: 'approve',
+        args: [CONTRACT_ADDR, usdAmount]
+      });
+
+      const { hash: approveHash } = await writeContract(approveConfig);
+      let res = await waitForTransaction({ hash: approveHash });
+      if (res.status != "success") {
+        toast.error("Failed to approve");
+        return;
+      }
+
+      const config = await prepareWriteContract({
+        address: CONTRACT_ADDR,
+        abi: Escrow,
+        functionName: 'createSellEscrow',
+        args: [usdAmount, description, escrowId]
+      });
+      const { hash } = await writeContract(config);
+      res = await waitForTransaction({ hash });
+
+      if (res.status == "success") {
+        setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
+        setTransID(escrowId);
+        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address, usdAmount, description, ESCROW_TYPE.SELL);
+        toast.success("Success to create escrow")
+      } else {
+        toast.error("Failed to create escrow");
+      }
+    } catch (e) {
+      console.log("Error on Generate Id", e);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  const onClickGenerateId = async () => {
+    if (roleType == 1) {
+      createBuyEscrow();
+    } else if (roleType == 2) {
+      createSellEscrow();
     }
   }
 

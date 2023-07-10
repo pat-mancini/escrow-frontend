@@ -17,24 +17,23 @@ export default function EscrowInfoPage() {
   const router = useRouter();
   const { address } = useAccount();
   const { trans_id } = router.query;
-  const [roleType, setRoletype] = useState(0);
+  const [roleType, setRoletype] = useState(0); //1 Payee, 2 Provider
   const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
   const [description, setDescription] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
 
-
-  const onClickSignTransaction = async () => {
+  const signToBuyEscrow = async () => {
     try {
       setIsLoading(true);
-      const approveConfig = await prepareWriteContract({
+      const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: 'signToBuyEscrow',
         args: [trans_id]
       });
 
-      const { hash } = await writeContract(approveConfig);
+      const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
@@ -46,6 +45,54 @@ export default function EscrowInfoPage() {
       console.log(e);
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  const signToSellEscrow = async () => {
+    try {
+      setIsLoading(true);
+      let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount);
+      const approveConfig = await prepareWriteContract({
+        address: TOKEN_ADDR,
+        abi: XToken,
+        functionName: 'approve',
+        args: [CONTRACT_ADDR, usdAmount]
+      });
+
+      const { hash: approveHash } = await writeContract(approveConfig);
+      let res = await waitForTransaction({ hash: approveHash });
+      if (res.status != "success") {
+        toast.error("Failed to approve");
+        return;
+      }
+
+      const config = await prepareWriteContract({
+        address: CONTRACT_ADDR,
+        abi: Escrow,
+        functionName: 'signToBuyEscrow',
+        args: [trans_id]
+      });
+
+      const { hash } = await writeContract(config);
+      res = await waitForTransaction({ hash });
+
+      if (res.status == "success") {
+        toast.success("Success to sign escrow");
+      } else {
+        toast.error("Failed to sign escrow");
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  const onClickSignTransaction = async () => {
+    if (roleType == 1) {
+      signToBuyEscrow()
+    } else if (roleType == 2) {
+      signToSellEscrow();
     }
   }
 
@@ -61,6 +108,7 @@ export default function EscrowInfoPage() {
       console.log(data);
       setUsdEscrowAmount(formatUnits(data[2], TOKEN_DECIMAL));
       setDescription(data[3]);
+      setRoletype(data[5] + 1); //on contract side the type starts from 0 so plus one
     } catch (e) {
       console.log("error:", e);
     } finally {
@@ -76,14 +124,14 @@ export default function EscrowInfoPage() {
 
   return (
     <MainFrame>
-      <div className="main-content pt-[40px]">
+      <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"530px"}>
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
             <VStack alignItems={"left"}>
               <Text className="uppercase" fontSize={"2xl"}>Role</Text>
               <HStack justifyContent={"space-between"}>
-                <Button className={`uppercase ${roleType == 1 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => setRoletype(1)}>Payee</Button>
-                <Button className={`uppercase ${roleType == 2 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => setRoletype(2)}>Provider</Button>
+                <Button className={`uppercase ${roleType == 1 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Payee</Button>
+                <Button className={`uppercase ${roleType == 2 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Provider</Button>
               </HStack>
             </VStack>
 
