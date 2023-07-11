@@ -22,7 +22,7 @@ const Header = () => {
   return (
     <div className="header w-full">
       <Flex className="container mx-auto uppercase pt-[20px]" color="white" fontSize="2xl">
-        <HStack paddingRight={12} onClick={router.push("/")}>
+        <HStack paddingRight={12} onClick={() => router.push("/")}>
           <Image src={Logo} alt="Logo" className="mt-[-10px]" />
           <Text className="cursor-pointer" >Middleman</Text>
         </HStack>
