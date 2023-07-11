@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { Box, Button, Flex, HStack, IconButton, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Spacer, Text, Wrap } from "@chakra-ui/react";
 import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
 import Logo from "@/assets/images/logo.png"
@@ -8,16 +9,20 @@ import { useAccount, useConnect, useDisconnect } from "wagmi";
 import { InjectedConnector } from 'wagmi/connectors/injected'
 
 const Header = () => {
-
   const { address, isConnected } = useAccount();
   const { connect } = useConnect({
     connector: new InjectedConnector(),
-  })
+  });
+  let [menuOpen, setMenuOpen] = useState(false);
+  const onMenuClicked = () => {
+    setMenuOpen(!menuOpen);
+  };
   const { disconnect } = useDisconnect();
+  const router = useRouter();
   return (
     <div className="header w-full">
       <Flex className="container mx-auto uppercase pt-[20px]" color="white" fontSize="2xl">
-        <HStack paddingRight={12}>
+        <HStack paddingRight={12} onClick={router.push("/")}>
           <Image src={Logo} alt="Logo" className="mt-[-10px]" />
           <Text className="cursor-pointer" >Middleman</Text>
         </HStack>
@@ -60,6 +65,15 @@ const Header = () => {
                 <Text className="font-light pt-[4px] pl-[8px]" fontSize={"18px"} >...{address.slice(-4)}</Text>
               </Flex>)}
         </HStack>
+
+        <div
+          className={`mobile-button ${menuOpen ? "active" : ""
+            } lg:hidden`}
+          onClick={() => onMenuClicked()}
+        >
+          <span></span>
+        </div>
+
       </Flex>
     </div >
   );
