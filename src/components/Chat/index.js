@@ -16,11 +16,11 @@ import useConversations from "@/custom_hook/useConversation";
 import Avatar from "@/components/Avatar";
 import Conversation from "../Conversation";
 
-export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
+export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }) {
   const [webSocket, setWebSocket] = useState(null);
   const [msg, setMsg] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const [isLoading, messages, setMessages, fetchConversations] = useConversations("main");
+  const [isLoading, messages, setMessages, fetchConversations] = useConversations(roomID);
 
   useEffect(() => {
     const wsUri = WEB_SOCKET_BASE;
@@ -68,11 +68,15 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       let messageData = JSON.parse(data);
       switch (messageData.chat_type) {
         case "TYPING": {
-          handleTyping(messageData.value[0]);
+          if (messageData.room_id == roomID) {
+            handleTyping(messageData.value[0]);
+          }
           return;
         }
         case "TEXT": {
-          handleMessage(messageData.value[0], messageData.user_id);
+          if (messageData.room_id == roomID) {
+            handleMessage(messageData.value[0], messageData.user_id);
+          }
           return;
         }
       }
@@ -86,7 +90,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       id: 0,
       chat_type: "TEXT",
       value: [msg],
-      room_id: "main",
+      room_id: roomID,
       user_id: wallet
     }
     webSocket.send(JSON.stringify(data));
@@ -100,7 +104,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       id: 0,
       chat_type: "TYPING",
       value: ["OUT"],
-      room_id: "main",
+      room_id: roomID,
       user_id: wallet
     }
     webSocket.send(JSON.stringify(data))
@@ -111,7 +115,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       id: 0,
       chat_type: "TYPING",
       value: ["IN"],
-      room_id: "main",
+      room_id: roomID,
       user_id: wallet
     }
     webSocket.send(JSON.stringify(data))

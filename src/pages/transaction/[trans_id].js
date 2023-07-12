@@ -5,7 +5,7 @@ import { useAccount } from "wagmi";
 import { useRouter } from "next/router";
 
 import { writeContract, waitForTransaction, prepareWriteContract, getPublicClient } from "wagmi/actions";
-import { CONTRACT_ADDR, TOKEN_ADDR, TOKEN_DECIMAL, CHAIN_ID } from "@/common/constants";
+import { CONTRACT_ADDR, TOKEN_ADDR, TOKEN_DECIMAL, CHAIN_ID, ESCROW_STATUS, ESCROW_TRACK_PREFIX } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
 import Web3 from "web3";
@@ -13,6 +13,7 @@ import BigNumber from "bignumber.js";
 import { toast } from "react-toastify";
 import { formatUnits } from "ethers";
 import { FaCheckCircle } from "react-icons/fa";
+import { signEscrow } from "@/api";
 
 
 export default function EscrowInfoPage() {
@@ -23,7 +24,6 @@ export default function EscrowInfoPage() {
   const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
   const [description, setDescription] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
 
   const signToBuyEscrow = async () => {
     try {
@@ -39,7 +39,8 @@ export default function EscrowInfoPage() {
       let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
-        toast.success("Success to sign escrow");
+        await signEscrow(trans_id, address);
+        router.push(ESCROW_TRACK_PREFIX + trans_id);
       } else {
         toast.error("Failed to sign escrow");
       }
@@ -79,7 +80,8 @@ export default function EscrowInfoPage() {
       res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
-        toast.success("Success to sign escrow");
+        res = await signEscrow(trans_id, address);
+        router.push(ESCROW_TRACK_PREFIX + trans_id);
       } else {
         toast.error("Failed to sign escrow");
       }

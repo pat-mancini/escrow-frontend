@@ -39,12 +39,12 @@ export default function Conversation({ data, auth, users }) {
     return (
         <div className='w-[460px] min-h-[300px] max-h-[300px] p-4 space-y-4 overflow-auto border-white border-[1px] rounded-lg' ref={ref}>
             {
-                data.map(item => {
+                data.map((item, index) => {
                     return <ConversationItem
                         right={item.user_id === auth}
                         content={item.content}
                         username={item.user_id}
-                        key={item.id} />
+                        key={index} />
                 })
             }
         </div>

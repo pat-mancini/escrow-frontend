@@ -27,10 +27,11 @@ export const ESCROW_STATUS = {
     CREATED: 0,
     SIGNED_SELLER: 1,
     SIGNED_BOTH: 2,
-    DELIVERED: 3,
+    DELIVERED: 3, // owner delivered
     RELEASED: 4,
     REFUNDED: 5,
     DISPUTE: 6,
+    SIGNER_DELIVERED: 7 //this status is only available on database side not blockchain side
 }
 
 export const ESCROW_TYPE = {

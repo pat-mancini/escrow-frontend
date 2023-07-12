@@ -10,6 +10,15 @@ export async function storeEscrow(escrowId, walletId, price, description, type) 
     }
 }
 
+export async function signEscrow(escrowId, walletId) {
+    try {
+        let result = await axios.post(BACKEND_BASE + "escrows/sign", { escrow_id: escrowId, escrow_signer: walletId });
+        return result;
+    } catch (e) {
+        return Promise.reject(e);
+    }
+}
+
 export async function escrows(owner, type) {
     try {
         let result = await axios.get(BACKEND_BASE + `escrows/${owner}`, { params: { type } });

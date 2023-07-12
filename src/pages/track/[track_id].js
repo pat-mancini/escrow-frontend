@@ -40,7 +40,7 @@ import {
 } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import Chat from "@/components/Chat";
-import { easeInOut } from "framer-motion";
+import { toast } from "react-toastify";
 
 const steps = [
   {
@@ -93,6 +93,10 @@ export default function TrackingPage() {
 
       if (res.status == "success") {
         toast.success("Success to confirm escrow");
+        setEscrowInfo((old) => {
+          old[4] == ESCROW_STATUS.SIGNED_BOTH
+          return old;
+        });
       } else {
         toast.error("Failed to confirm escrow");
       }
@@ -285,6 +289,7 @@ export default function TrackingPage() {
             </VStack>
           </HStack>
           <Chat
+            roomID={track_id}
             isSupportEnabled={trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER ? true : false}
             isChatEnabled={(trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) && (escrowInfo[4] >= ESCROW_STATUS.SIGNED_SELLER) ? true : false}
             wallet={address}

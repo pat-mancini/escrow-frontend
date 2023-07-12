@@ -1,12 +1,15 @@
 import { BACKEND_BASE } from "@/common/constants";
+import axios from "axios";
 import { useEffect, useState } from "react";
 
 const fetchRoomData = async (room_id) => {
     if (!room_id) return;
-    const url = `${BACKEND_BASE}conversations/${room_id}`;
     try {
-        let resp = await fetch(url).then(res => res.json());
-        return resp;
+        let result = await axios.get(BACKEND_BASE + `conversations/${room_id}`);
+        if (result.status == 200)
+            return result.data;
+        else
+            return [];
     } catch (e) {
         console.log(e);
     }
