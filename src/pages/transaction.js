@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useRef } from "react";
 import MainFrame from "@/layouts/Main";
-import { VStack, Text, HStack, Button, Container, Textarea, Input, InputGroup, InputLeftElement } from "@chakra-ui/react";
+import { VStack, Text, HStack, Button, Container, Textarea, Input, InputGroup, InputLeftElement, Popover, PopoverTrigger, IconButton } from "@chakra-ui/react";
 import { FaCopy } from "react-icons/fa";
 import { useAccount, useWalletClient } from "wagmi";
 import { writeContract, waitForTransaction, prepareWriteContract, getWalletClient } from "wagmi/actions";
 import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, ESCROW_TYPE, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
+import { AiOutlineInfoCircle } from "react-icons/ai";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
 import Web3 from "web3";
@@ -12,6 +13,7 @@ import BigNumber from "bignumber.js";
 import { toast } from "react-toastify";
 import { storeEscrow } from "@/api";
 import { storeToClipBoard } from "@/common/utils";
+import PopView from "@/components/PopView";
 
 export default function Transaction() {
   const { address } = useAccount();
@@ -96,7 +98,7 @@ export default function Transaction() {
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
         setTransID(escrowId);
-        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address, usdAmount, description, ESCROW_TYPE.SELL);
+        await storeEscrow(escrowId, address, usdEscrowAmount, description, ESCROW_TYPE.SELL);
         toast.success("Success to create escrow")
       } else {
         toast.error("Failed to create escrow");
@@ -128,12 +130,15 @@ export default function Transaction() {
   }
 
   return (
-    <MainFrame>
+    <MainFrame showBackend={false}>
       <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"530px"}>
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>Role</Text>
+              <HStack>
+                <Text className="uppercase" fontSize={"2xl"}>Role</Text>
+                <PopView title={"Roles"} contents={"Payee is the funding party and the provider is whom"} placement="right" />
+              </HStack>
               <HStack justifyContent={"space-between"}>
                 <Button className={`uppercase ${roleType == 1 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => setRoletype(1)}>Payee</Button>
                 <Button className={`uppercase ${roleType == 2 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => setRoletype(2)}>Provider</Button>
@@ -146,7 +151,10 @@ export default function Transaction() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>Amount(USDC ERC20)</Text>
+              <HStack>
+                <Text className="uppercase" fontSize={"2xl"}>Amount(USDC ERC20)</Text>
+                <PopView title={"Currency"} contents={"Currently our services are limited to accepting USDC ERC20 only.Any other currency will result in loss of funds"} placement="right" />
+              </HStack>
               <InputGroup>
                 <InputLeftElement className="rounded-tl-md rounded-bl-md" pointerEvents='none' backgroundColor={"gray.500"} fontSize='1.2em'>$</InputLeftElement>
                 <Input backgroundColor={"#00D54B"} borderColor={"#00D54B"} color={"black"} textAlign={"right"} prefix="$" value={usdEscrowAmount} onChange={(e) => setUsdEscrowAmount(e.target.value)} />
@@ -155,7 +163,10 @@ export default function Transaction() {
 
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>Transaction id</Text>
+              <HStack>
+                <Text className="uppercase" fontSize={"2xl"}>Transaction id</Text>
+                <PopView title={"Transaction id"} contents={"Do not share your transaction ID with anyone but the party you are doing a transaction with."} placement="right" />
+              </HStack>
               <InputGroup>
                 <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" onClick={(e) => copyToClipBoard(transID)} /></InputLeftElement>
                 <Input textAlign={"right"} readOnly value={transID} />

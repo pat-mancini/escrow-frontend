@@ -1,26 +1,75 @@
 import React, { useEffect, useState, useRef } from "react";
 import MainFrame from "@/layouts/Main";
 import { VStack, Text, HStack, Button, Container } from "@chakra-ui/react";
-import Logo from "@/assets/images/big_logo.png"
-import Image from "next/image";
 import { useRouter } from "next/router";
+import { ESCROW_FILTER_TYPE, ESCROW_LINK_PREFIX } from "@/common/constants";
+import { escrows } from "@/api";
+import { useAccount } from "wagmi";
 
 export default function Escrows() {
 
+  const [type, setType] = useState(ESCROW_FILTER_TYPE.ALL);
+  const [escrowList, setEscrowList] = useState([]);
+  const { address, isConnected } = useAccount();
+
   const router = useRouter();
+
+  const getEscrows = async () => {
+    try {
+      if (isConnected == true) {
+        let ret = await escrows(address, type);
+        if (ret.status === 200) {
+          setEscrowList(ret.data);
+        }
+      }
+    }
+    catch (e) {
+      console.log(e)
+    } finally {
+
+    }
+  }
+
+  useEffect(() => {
+    getEscrows();
+  }, []);
+
   return (
     <MainFrame>
       <div className="main-content overflow-auto">
-        <VStack color={"white"}>
-          <Text fontSize={"3xl"}>TOTAL TRANSACTIONS</Text>
-          <Text fontSize={"6xl"} color={"#00D54B"} className="border border-white px-20 py-2 rounded-md">$2092829.26</Text>
-          <HStack spacing={10}>
-            <Image src={Logo} alt="Logo" className="mt-[-50px]" />
-            <Text className="uppercase text-fill-stroke" fontSize="9xl">Middleman</Text>
-          </HStack>
-          <Button className="uppercas" colorScheme="green" variant={"outline"} paddingTop={"8px"} width={60} height={14}>Track</Button>
-          <Button className="uppercase mt-2" colorScheme="green" color={"black"} paddingTop={"8px"} width={60} height={14} onClick={() => router.push("/transaction")}>New Transaction</Button>
-        </VStack>
+        <Container className="w-[850px]" marginTop={"100px"}>
+          <VStack color={"white"} alignItems={"left"}>
+            <HStack gap={"18px"}>
+              <Button className={`uppercase ${type == ESCROW_FILTER_TYPE.CREATED ? "!bg-[#00D54B]" : ""}`} colorScheme="green" variant={"outline"} paddingTop={"8px"} width={"100px"} height={"35px"} rounded={"full"}>Created</Button>
+              <Button className={`uppercase ${type == ESCROW_FILTER_TYPE.SIGNED ? "!bg-[#00D54B]" : ""}`} colorScheme="green" variant={"outline"} paddingTop={"8px"} width={"100px"} height={"35px"} rounded={"full"}>Signed</Button>
+              <Button className={`uppercase ${type == ESCROW_FILTER_TYPE.ALL ? "!bg-[#00D54B]" : ""}`} colorScheme="green" variant={"outline"} paddingTop={"8px"} width={"80px"} height={"35px"} rounded={"full"}>All</Button>
+            </HStack>
+
+            <Container padding={0} mt={"20px"}>
+              <ul className="escrow-list text-white">
+                <li>Escrows</li>
+                <li>Amount</li>
+                <li>Track</li>
+              </ul>
+              {
+                escrowList.map((item, index) =>
+                (<ul key={index} className="escrow-list text-white items-center border-t-[1px] border-white">
+                  <li className="flex h-[50px] items-center">
+                    <span className="ml-[-50px]">ID</span>
+                    <span className="ml-[34px] overflow-hidden text-ellipsis whitespace-nowrap">{item.link.replace(ESCROW_LINK_PREFIX, "")}...</span>
+                  </li>
+                  <li>{item.price}</li>
+                  <li>
+                    <Button className={`uppercase`} colorScheme="green" variant={"outline"} paddingTop={"8px"} width={"80px"} height={"35px"} rounded={"lg"}>Track</Button>
+                  </li>
+                </ul>)
+                )
+              }
+
+            </Container>
+          </VStack>
+
+        </Container>
       </div>
     </MainFrame>
   );

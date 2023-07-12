@@ -1,9 +1,18 @@
 import { BACKEND_BASE } from "@/common/constants";
 import axios from "axios";
 
-export async function storeEscrow(escrowId, link, walletId, price, description, type) {
+export async function storeEscrow(escrowId, walletId, price, description, type) {
     try {
-        let result = await axios.post(BACKEND_BASE + "escrows/store", { escrow_id: escrowId, escrow_creator: walletId, link, price, description, escrow_type: type });
+        let result = await axios.post(BACKEND_BASE + "escrows/store", { escrow_id: escrowId, escrow_creator: walletId, price, description, escrow_type: type });
+        return result;
+    } catch (e) {
+        return Promise.reject(e);
+    }
+}
+
+export async function escrows(owner, type) {
+    try {
+        let result = await axios.get(BACKEND_BASE + `escrows/${owner}`, { params: { type } });
         return result;
     } catch (e) {
         return Promise.reject(e);

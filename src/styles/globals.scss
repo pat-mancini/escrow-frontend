@@ -253,3 +253,20 @@ a {
   -moz-transform: rotate3d(0, 0, 1, -45deg);
   transform: rotate3d(0, 0, 1, -45deg);
 }
+
+.escrow-list {
+  display: flex;
+  min-height: 35px;
+
+  li:nth-child(1) {
+    width: 33%;
+  }
+
+  li:nth-child(2) {
+    width: 33%;
+  }
+
+  li:nth-child(3) {
+    width: 33%;
+  }
+}

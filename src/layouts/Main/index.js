@@ -1,14 +1,12 @@
 import Footer from "./components/footer";
 import Header from "./components/header";
-import Image from "next/image";
-import BackgroundImg from '@/assets/images/background.png';
 
-const Main = ({ children }) => {
+const Main = ({ children, showBackend }) => {
   return (
-    <div className="relative mx-auto w-full background-img">
+    <div className={`relative mx-auto w-full ${showBackend == true ? "background-img" : "bg-black"}`}>
       <Header />
       {children}
-      <Footer/>
+      <Footer />
     </div>
   );
 };

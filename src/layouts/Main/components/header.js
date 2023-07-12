@@ -58,7 +58,7 @@ const Header = () => {
                     <PopoverBody className="lowercase" padding={0}>
                       <Button width={"full"} borderRadius={"16px"} borderBottomRadius={0} colorScheme="green" variant={"ghost"} onClick={() => disconnect()}>Disconnect</Button>
                       <div className="w-full h-[1px] bg-white" />
-                      <Button width={"full"} borderRadius={"16px"} borderTopRadius={0} colorScheme="green" variant={"ghost"}>Escrows</Button>
+                      <Button width={"full"} borderRadius={"16px"} borderTopRadius={0} colorScheme="green" variant={"ghost"} onClick={() => router.push("/escrows")}>Escrows</Button>
                     </PopoverBody>
                   </PopoverContent>
                 </Popover>

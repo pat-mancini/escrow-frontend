@@ -36,3 +36,9 @@ export const ESCROW_TYPE = {
     BUY: "buy_escrow",
     SELL: "sell_escrow",
 }
+
+export const ESCROW_FILTER_TYPE = {
+    ALL: 'all',
+    CREATED: 'created',
+    SIGNED: 'signed'
+}
