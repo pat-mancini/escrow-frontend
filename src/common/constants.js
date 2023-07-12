@@ -8,6 +8,7 @@ export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : GOERLI_CHAIN_ID
 export const CONTRACT_ADDR = PLATFORM == "ethereum" ? ETHEREUM_CONTRACT_ADDR : GOERLI_CONTRACT_ADDR;
 
 export const ESCROW_LINK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_LINK_PREFIX;
+export const ESCROW_TRACK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_TRACK_PREFIX;
 export const TOKEN_ADDR = "0xB089267CD668b8E2D1e2BDE7Ca1e74BF2EE79400"; //need to update to real usdt address
 export const TOKEN_DECIMAL = 18; //need to update to real usdt decimal
 

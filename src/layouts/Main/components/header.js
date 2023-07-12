@@ -19,6 +19,13 @@ const Header = () => {
   };
   const { disconnect } = useDisconnect();
   const router = useRouter();
+
+  useEffect(() => {
+    if (isConnected == false) {
+      connect();
+    }
+  }, [])
+
   return (
     <div className="header w-full">
       <Flex className="container mx-auto uppercase pt-[20px]" color="white" fontSize="2xl">

@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import MainFrame from "@/layouts/Main";
 import { VStack, Text, HStack, Button, Container } from "@chakra-ui/react";
 import { useRouter } from "next/router";
-import { ESCROW_FILTER_TYPE, ESCROW_LINK_PREFIX } from "@/common/constants";
+import { ESCROW_FILTER_TYPE, ESCROW_LINK_PREFIX, ESCROW_TRACK_PREFIX } from "@/common/constants";
 import { escrows } from "@/api";
 import { useAccount } from "wagmi";
 
@@ -56,11 +56,15 @@ export default function Escrows() {
                 (<ul key={index} className="escrow-list text-white items-center border-t-[1px] border-white">
                   <li className="flex h-[50px] items-center">
                     <span className="ml-[-50px]">ID</span>
-                    <span className="ml-[34px] overflow-hidden text-ellipsis whitespace-nowrap">{item.link.replace(ESCROW_LINK_PREFIX, "")}...</span>
+                    <span className="ml-[34px] overflow-hidden text-ellipsis whitespace-nowrap">{item.escrow_id}</span>
                   </li>
                   <li>{item.price}</li>
                   <li>
-                    <Button className={`uppercase`} colorScheme="green" variant={"outline"} paddingTop={"8px"} width={"80px"} height={"35px"} rounded={"lg"}>Track</Button>
+                    <Button className={`uppercase`} colorScheme="green" variant={"outline"} paddingTop={"8px"} width={"80px"} height={"35px"} rounded={"lg"}
+                      onClick={() => {
+                        router.push(ESCROW_TRACK_PREFIX + item.escrow_id)
+                      }}
+                    >Track</Button>
                   </li>
                 </ul>)
                 )

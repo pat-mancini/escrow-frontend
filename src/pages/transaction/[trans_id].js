@@ -12,6 +12,8 @@ import Web3 from "web3";
 import BigNumber from "bignumber.js";
 import { toast } from "react-toastify";
 import { formatUnits } from "ethers";
+import { FaCheckCircle } from "react-icons/fa";
+
 
 export default function EscrowInfoPage() {
   const router = useRouter();
@@ -129,9 +131,19 @@ export default function EscrowInfoPage() {
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
             <VStack alignItems={"left"}>
               <Text className="uppercase" fontSize={"2xl"}>Role</Text>
-              <HStack justifyContent={"space-between"}>
-                <Button className={`uppercase ${roleType == 1 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Payee</Button>
-                <Button className={`uppercase ${roleType == 2 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Provider</Button>
+              <HStack justifyContent={"space-between"} className="h-[80px]" alignItems={"baseline"}>
+                <VStack className="relative w-[48%]" alignItems={"end"}>
+                  <Text className="uppercase border-[1px] rounded-lg w-full text-center pt-[10px] pb-[6px]" fontSize={"20px"}>Payee</Text>
+                  {roleType == 1 && (<><FaCheckCircle className="absolute right-[10px] top-[-16px]" color="#00D54B" size={20} />
+                    <Text className="uppercase pr-[8px]" fontSize={"14px"} color="#00D54B">payee has signed</Text></>)}
+                </VStack>
+                <VStack className="relative w-[48%]" alignItems={"end"}>
+                  <Text className="uppercase border-[1px] rounded-lg w-full text-center pt-[10px] pb-[6px]" fontSize={"20px"}>Provider</Text>
+                  {roleType == 2 && (<><FaCheckCircle className="absolute right-[10px] top-[-16px]" color="#00D54B" size={20} />
+                    <Text className="uppercase pr-[8px]" fontSize={"14px"} color="#00D54B">provider has signed</Text></>)}
+                </VStack>
+                {/* <Button className={`uppercase ${roleType == 1 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Payee</Button>
+                <Button className={`uppercase ${roleType == 2 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Provider</Button> */}
               </HStack>
             </VStack>
 

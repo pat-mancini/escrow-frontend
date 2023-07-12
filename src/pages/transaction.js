@@ -4,7 +4,7 @@ import { VStack, Text, HStack, Button, Container, Textarea, Input, InputGroup, I
 import { FaCopy } from "react-icons/fa";
 import { useAccount, useWalletClient } from "wagmi";
 import { writeContract, waitForTransaction, prepareWriteContract, getWalletClient } from "wagmi/actions";
-import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, ESCROW_TYPE, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
+import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, ESCROW_TRACK_PREFIX, ESCROW_TYPE, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
 import { AiOutlineInfoCircle } from "react-icons/ai";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import { storeEscrow } from "@/api";
 import { storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
+import { useRouter } from "next/router";
 
 export default function Transaction() {
   const { address } = useAccount();
@@ -23,6 +24,7 @@ export default function Transaction() {
   const [isLoading, setIsLoading] = useState(false);
   const [escrowLink, setEscrowLink] = useState("");
   const [transID, setTransID] = useState("");
+  const router = useRouter();
 
   const createBuyEscrow = async () => {
     try {
@@ -55,7 +57,7 @@ export default function Transaction() {
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
         setTransID(escrowId);
-        await storeEscrow(escrowId, ESCROW_LINK_PREFIX + escrowId, address, usdAmount, description, ESCROW_TYPE.BUY);
+        await storeEscrow(escrowId, address, usdEscrowAmount, description, ESCROW_TYPE.BUY);
         toast.success("Success to create escrow")
       } else {
         toast.error("Failed to create escrow");
@@ -182,7 +184,13 @@ export default function Transaction() {
             </VStack>
 
             <VStack>
-              <Button isLoading={isLoading} className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => onClickGenerateId()}>Generate id</Button>
+              <Button isLoading={isLoading} className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => {
+                if (transID == "") {
+                  onClickGenerateId()
+                } else {
+                  router.push(ESCROW_TRACK_PREFIX + transID)
+                }
+              }}>{transID == "" ? "Generate id" : "Continue"}</Button>
             </VStack>
           </VStack>
         </Container>

@@ -36,6 +36,7 @@ import {
   CHAIN_ID,
   TRAKING_STATUS,
   ESCROW_STATUS,
+  ESCROW_LINK_PREFIX,
 } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import Chat from "@/components/Chat";
@@ -166,6 +167,8 @@ export default function TrackingPage() {
       return (
         <Container color={"white"} paddingTop={20} fontSize={52}>
           You are neither the signer nor the owner
+          <br />
+          <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => router.push(ESCROW_LINK_PREFIX + track_id)}>Go To Sign Page</Button>
         </Container>
       );
     } else if (tStatus == TRAKING_STATUS.NOT_RECEIVE_ESCROW_DATA) {

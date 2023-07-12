@@ -86,7 +86,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       id: 0,
       chat_type: "TEXT",
       value: [msg],
-      room_id: "tttt",
+      room_id: "main",
       user_id: wallet
     }
     webSocket.send(JSON.stringify(data));
@@ -100,7 +100,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       id: 0,
       chat_type: "TYPING",
       value: ["OUT"],
-      room_id: "tttt",
+      room_id: "main",
       user_id: wallet
     }
     webSocket.send(JSON.stringify(data))
@@ -111,7 +111,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
       id: 0,
       chat_type: "TYPING",
       value: ["IN"],
-      room_id: "tttt",
+      room_id: "main",
       user_id: wallet
     }
     webSocket.send(JSON.stringify(data))
@@ -129,7 +129,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}
-            onClick={() => setActiveStep(activeStep + 1)}
+            onClick={() => { }}
           >
             Chat
           </Button>
@@ -140,7 +140,7 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet }) {
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}
-            onClick={() => setActiveStep(activeStep + 1)}
+            onClick={() => { }}
           >
             Support
           </Button>
