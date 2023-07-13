@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import MainFrame from "@/layouts/Main";
-import { Text, VStack } from "@chakra-ui/react";
+import { Box, Text, VStack } from "@chakra-ui/react";
 import dynamic from 'next/dynamic'
 const Collapsible = dynamic(
   import('react-collapsible').then(mod => mod),
@@ -10,8 +10,8 @@ const Collapsible = dynamic(
 export default function FAQ() {
   return (
     <MainFrame>
-      <div className="main-content overflow-auto text-white pt-[60px]">
-        <div className="w-[700px] mx-auto">
+      <div className="main-content overflow-auto text-white pt-[60px] flex justify-center">
+        <Box maxW={"700px"} ml={"16px"} mr={"32px"}>
           <Text color={"white"} fontSize={"6xl"}>FAQ</Text>
           <div className="border-b-2 border-black]">
             <Collapsible trigger={<div>
@@ -43,7 +43,7 @@ export default function FAQ() {
               </div>
             </Collapsible>
           </div>
-        </div>
+        </Box>
       </div>
     </MainFrame>
   );

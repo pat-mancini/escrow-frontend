@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { Box, Button, Flex, HStack, IconButton, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Spacer, Text, Wrap } from "@chakra-ui/react";
+import { Box, Button, Container, Flex, HStack, IconButton, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Spacer, Text, VStack, Wrap } from "@chakra-ui/react";
 import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
 import Logo from "@/assets/images/logo.png"
 import Image from "next/image";
@@ -75,18 +75,38 @@ const Header = () => {
               </Flex>)}
         </HStack>
 
-        <div
-          className={`mobile-button ${menuOpen ? "active" : ""
-            } lg:hidden`}
+        <Box
+          className={`mobile-button ${menuOpen ? "active" : ""}`} display={{ base: "block", lg: "none" }}
           onClick={() => onMenuClicked()}
         >
           <span></span>
-        </div>
+        </Box>
 
       </Flex>
 
       <div className={`${menuOpen ? "show-menu" : "hide-menu"} relative z-50`}>
-
+        <div
+          className={`mobile-button ${menuOpen ? "active" : ""
+            }`}
+          onClick={() => onMenuClicked()}
+        >
+          <span></span>
+        </div>
+        <VStack mt={"100px"} color={"white"}>
+          <Link href={"/"}>
+            <Text className="cursor-pointer hover:text-black hover:underline" fontSize={"32px"} >Home</Text>
+          </Link>
+          <Link href={"/faq"}>
+            <Text className="cursor-pointer hover:text-black hover:underline" fontSize={"32px"}>FAQ</Text>
+          </Link>
+          <Link href={"/support"}>
+            <Text className="cursor-pointer hover:text-black hover:underline" fontSize={"32px"}>Support</Text>
+          </Link>
+        </VStack>
+        <HStack justifyContent={"center"} mt={"32px"}>
+          <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
+          <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
+        </HStack>
       </div>
     </div >
   );
