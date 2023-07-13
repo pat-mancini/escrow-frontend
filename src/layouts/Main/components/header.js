@@ -28,25 +28,27 @@ const Header = () => {
 
   return (
     <div className="header w-full">
-      <Flex className="container mx-auto uppercase pt-[20px]" color="white" fontSize="2xl">
+      <Flex className="container mx-auto uppercase pt-[20px] relative px-[16px] lg:px-0" color="white" fontSize="2xl">
         <HStack paddingRight={12} onClick={() => router.push("/")}>
           <Image src={Logo} alt="Logo" className="mt-[-10px]" />
           <Text className="cursor-pointer" >Middleman</Text>
         </HStack>
-        <HStack spacing={12}>
-          <Link href={"/"}>
-            <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Home</Text>
-          </Link>
-          <Link href={"/faq"}>
-            <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">FAQ</Text>
-          </Link>
-          <Link href={"/support"}>
-            <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
-          </Link>
+        <HStack display={{ base: 'none', lg: 'flex' }}>
+          <HStack spacing={12}>
+            <Link href={"/"}>
+              <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Home</Text>
+            </Link>
+            <Link href={"/faq"}>
+              <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">FAQ</Text>
+            </Link>
+            <Link href={"/support"}>
+              <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
+            </Link>
+          </HStack>
         </HStack>
         <Spacer />
 
-        <HStack spacing={6}>
+        <HStack spacing={6} display={{ base: 'none', lg: 'flex' }}>
           <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
           <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
           {isConnected == false ? (<Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={40} height={12} onClick={() => connect()}>
@@ -82,6 +84,10 @@ const Header = () => {
         </div>
 
       </Flex>
+
+      <div className={`${menuOpen ? "show-menu" : "hide-menu"} relative z-50`}>
+
+      </div>
     </div >
   );
 };

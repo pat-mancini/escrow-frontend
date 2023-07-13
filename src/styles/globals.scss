@@ -101,12 +101,12 @@ a {
 
 @font-face {
   font-family: Agrandir;
-  src: url('../assets/fonts/Agrandir-Text-Bold-700.otf');
+  src: url('../assets/fonts/Agrandir-TextBold.otf');
 }
 
 @font-face {
   font-family: Agrandir-Light;
-  src: url('../assets/fonts/Agrandir-Wide-Light-300.otf');
+  src: url('../assets/fonts/Agrandir-WideLight.otf');
 }
 
 .font-light {
@@ -177,9 +177,9 @@ a {
 .mobile-button {
   width: 26px;
   height: 26px;
-  float: right;
-  top: 50%;
-  right: 15px;
+  position: absolute;
+  top: 60%;
+  right: 16px;
   background-color: transparent;
   cursor: pointer;
   -webkit-transition: all 0.3s ease;
@@ -269,4 +269,17 @@ a {
   li:nth-child(3) {
     width: 33%;
   }
+}
+
+.show-menu {
+  position: absolute;
+  background-color: #E9C046;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.hide-menu {
+  display: none;
 }
