@@ -18,7 +18,7 @@ export default function Homepage() {
             <Image src={Logo} alt="Logo" className="mt-[-50px]" />
             <Text className="uppercase text-fill-stroke" fontSize="9xl">Middleman</Text>
           </HStack>
-          <Button className="uppercas" colorScheme="green" variant={"outline"} paddingTop={"8px"} width={60} height={14}>Track</Button>
+          {/* <Button className="uppercas" colorScheme="green" variant={"outline"} paddingTop={"8px"} width={60} height={14}>Track</Button> */}
           <Button className="uppercase mt-2" colorScheme="green" color={"black"} paddingTop={"8px"} width={60} height={14} onClick={() => router.push("/transaction")}>New Transaction</Button>
         </VStack>
       </div>

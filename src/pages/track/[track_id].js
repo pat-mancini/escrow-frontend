@@ -224,7 +224,7 @@ export default function TrackingPage() {
           case ESCROW_STATUS.CREATED:
             setActiveStep(1);
             break;
-          case ESCROW_STATUS.SIGNED_SELLER:
+          case ESCROW_STATUS.CONNECTOR_SIGNED:
           case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
             break;
@@ -239,17 +239,17 @@ export default function TrackingPage() {
             setActiveStep(0);
         }
         if (escrowInfo[5] == ESCROW_TYPE.BUY) {
-          if (address == escrowInfo[0]) {
+          if (address == escrowInfo[0]) { //buyer is onwer
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_OWNER);
-          } else if (address == escrowInfo[1]) {
+          } else if (address == escrowInfo[1]) { //seller is owner
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_SIGNER);
           } else {
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_NOT_SIGNER_OR_OWNER);
           }
         } else if (escrowInfo[5] == ESCROW_TYPE.SELL) {
-          if (address == escrowInfo[0]) {
+          if (address == escrowInfo[0]) { //buyer is signer
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_SIGNER);
-          } else if (address == escrowInfo[1]) {
+          } else if (address == escrowInfo[1]) { //seller is owner
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_OWNER);
           } else {
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_NOT_SIGNER_OR_OWNER);
@@ -274,7 +274,7 @@ export default function TrackingPage() {
 
   const showReleaseButton = () => {
     if (escrowInfo[4] == ESCROW_STATUS.DELIVERED) {
-      if ((escrowInfo[5] == ESCROW_TYPE.BUY && trakingStatus == WALLET_IS_OWNER) || (escrowInfo[5] == ESCROW_TYPE.SELL && trakingStatus == WALLET_IS_SIGNER)) {
+      if ((escrowInfo[5] == ESCROW_TYPE.BUY && trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER) || (escrowInfo[5] == ESCROW_TYPE.SELL && trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER)) {
         return (<>
           <HStack className="relative mt-[12px]">
             <Button
@@ -384,7 +384,7 @@ export default function TrackingPage() {
               >
                 {steps[1].caution}
               </Text>
-              {escrowInfo[4] == ESCROW_STATUS.SIGNED_SELLER &&
+              {escrowInfo[4] == ESCROW_STATUS.CONNECTOR_SIGNED &&
                 trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
                   <>
                     <HStack className="relative mt-[12px]">
@@ -472,7 +472,7 @@ export default function TrackingPage() {
           <Chat
             roomID={track_id}
             isSupportEnabled={trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER ? true : false}
-            isChatEnabled={(trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) && (escrowInfo[4] >= ESCROW_STATUS.SIGNED_SELLER) ? true : false}
+            isChatEnabled={(trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) && (escrowInfo[4] >= ESCROW_STATUS.CONNECTOR_SIGNED) ? true : false}
             wallet={address}
           />
         </>
