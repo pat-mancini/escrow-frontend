@@ -74,20 +74,6 @@ export default function Transaction() {
       setIsLoading(true);
       let escrowId = Web3.utils.randomHex(32);
       let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount);
-      const approveConfig = await prepareWriteContract({
-        address: TOKEN_ADDR,
-        abi: XToken,
-        functionName: 'approve',
-        args: [CONTRACT_ADDR, usdAmount]
-      });
-
-      const { hash: approveHash } = await writeContract(approveConfig);
-      let res = await waitForTransaction({ hash: approveHash });
-      if (res.status != "success") {
-        toast.error("Failed to approve");
-        return;
-      }
-
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
@@ -95,7 +81,7 @@ export default function Transaction() {
         args: [usdAmount, description, escrowId]
       });
       const { hash } = await writeContract(config);
-      res = await waitForTransaction({ hash });
+      let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);

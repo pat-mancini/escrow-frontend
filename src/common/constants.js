@@ -35,8 +35,8 @@ export const ESCROW_STATUS = {
 }
 
 export const ESCROW_TYPE = {
-    BUY: "buy_escrow",
-    SELL: "sell_escrow",
+    BUY: 0,
+    SELL: 1,
 }
 
 export const ESCROW_FILTER_TYPE = {
