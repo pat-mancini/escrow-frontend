@@ -111,14 +111,16 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }
   }
 
   const updateFocus = () => {
-    const data = {
-      id: 0,
-      chat_type: "TYPING",
-      value: ["IN"],
-      room_id: roomID,
-      user_id: wallet
+    if (webSocket != null) {
+      const data = {
+        id: 0,
+        chat_type: "TYPING",
+        value: ["IN"],
+        room_id: roomID,
+        user_id: wallet
+      }
+      webSocket.send(JSON.stringify(data))
     }
-    webSocket.send(JSON.stringify(data))
   }
 
 

@@ -10,7 +10,7 @@ export default function PopView({ contents, title, placement }) {
         <PopoverTrigger>
           <IconButton className="!h-[20px] !mb-[6px] !ml-[-6px]" icon={<AiOutlineInfoCircle />} fontSize={20} colorScheme="blackAlpha"></IconButton>
         </PopoverTrigger>
-        <PopoverContent backgroundColor={"black"} borderColor={"white"}>
+        <PopoverContent backgroundColor={"black"} borderColor={"white"} color="white">
           <PopoverArrow bg={"black"} />
           <PopoverHeader pt={4} border={'0'} className="uppercase">
             {title}

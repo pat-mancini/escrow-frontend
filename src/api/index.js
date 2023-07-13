@@ -19,9 +19,27 @@ export async function signEscrow(escrowId, walletId) {
     }
 }
 
+export async function updateEscrow(escrowId, obj) {
+    try {
+        let result = await axios.post(BACKEND_BASE + `escrows/${escrowId}`, obj);
+        return result;
+    } catch (e) {
+        return Promise.reject(e);
+    }
+}
+
 export async function escrows(owner, type) {
     try {
         let result = await axios.get(BACKEND_BASE + `escrows/${owner}`, { params: { type } });
+        return result;
+    } catch (e) {
+        return Promise.reject(e);
+    }
+}
+
+export async function escrowById(escrowId) {
+    try {
+        let result = await axios.get(BACKEND_BASE + `escrows/by/${escrowId}`);
         return result;
     } catch (e) {
         return Promise.reject(e);
