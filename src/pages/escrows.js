@@ -39,7 +39,7 @@ export default function Escrows() {
     <MainFrame>
       <div className="main-content overflow-auto">
         <Container className="w-[850px]" marginTop={"100px"}>
-          <VStack color={"white"} alignItems={"left"}>
+          <VStack color={"white"} alignItems={"left"} ml={{ base: "60px", lg: 0 }}>
             <HStack gap={"18px"}>
               <Button
                 className={`uppercase ${type == ESCROW_FILTER_TYPE.CREATED ? "!bg-[#00D54B]" : ""
