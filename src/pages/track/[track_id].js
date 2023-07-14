@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import MainFrame from "@/layouts/Main";
 import { useRouter } from "next/router";
 import { useAccount } from "wagmi";
+import { FaCopy } from "react-icons/fa";
 import {
   writeContract,
   waitForTransaction,
@@ -38,12 +39,14 @@ import {
   ESCROW_STATUS,
   ESCROW_LINK_PREFIX,
   ESCROW_TYPE,
+  ESCROW_TRACK_PREFIX,
 } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import Chat from "@/components/Chat";
 import { toast } from "react-toastify";
 import PopView from "@/components/PopView";
 import { escrowById, updateEscrow } from "@/api";
+import { storeToClipBoard } from "@/common/utils";
 
 const steps = [
   {
@@ -80,6 +83,17 @@ export default function TrackingPage() {
     index: 2,
     count: steps.length,
   });
+
+  const copyToClipBoard = (info) => {
+    storeToClipBoard(info);
+    toast.info('Copy to clipboard', {
+      position: "bottom-center",
+      autoClose: 100,
+      hideProgressBar: true,
+      draggable: false,
+      theme: "dark"
+    });
+  }
 
   const onClickSignerConfirmFinalise = async () => {
     try {
@@ -486,8 +500,12 @@ export default function TrackingPage() {
         <Container maxWidth={"1000px"}>
           <VStack alignItems={"left"}>
             <VStack alignItems={"left"}>
+              <HStack color={"white"}>
+                <Text width={"140px"} textAlign={"right"}>Link &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</Text>
+                <Text className="flex cursor-pointer" onClick={() => copyToClipBoard(ESCROW_TRACK_PREFIX + track_id)}>Copy <FaCopy className="ml-[8px]" /></Text>
+              </HStack>
               <HStack>
-                <Text className="uppercase" color={"white"}>
+                <Text className="uppercase" color={"white"} width={"140px"}>
                   Transaction &nbsp;&nbsp;#
                 </Text>
                 <Text color={"#00D54B"}>{track_id}</Text>
