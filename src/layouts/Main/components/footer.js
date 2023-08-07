@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <div className="footer w-full text-white">
       <Flex alignItems={"center"} color={"#999"} justifyContent={"center"}>
-        <Text maxWidth={"700px"} textAlign={"center"}>Lorem ipsum is placeholder text commonly used in the graphic print and publishing industries for previewing layouts and visual mockups</Text>
+        <Text maxWidth={"700px"} paddingX={"4"} fontSize={{ base: "sm", lg: "lg" }} textAlign={"center"}>Lorem ipsum is placeholder text commonly used in the graphic print and publishing industries for previewing layouts and visual mockups</Text>
       </Flex>
     </div>
   );
