@@ -101,7 +101,17 @@ a {
 
 @font-face {
   font-family: Agrandir;
+  src: url('../assets/fonts/Agrandir-Regular.otf');
+}
+
+@font-face {
+  font-family: Agrandir-Bold;
   src: url('../assets/fonts/Agrandir-TextBold.otf');
+}
+
+@font-face {
+  font-family: Agrandir-Heavy;
+  src: url('../assets/fonts/Agrandir-GrandHeavy.otf');
 }
 
 @font-face {
@@ -113,11 +123,24 @@ a {
   font-family: "Agrandir-Light";
 }
 
+.font-heavy {
+  font-family: "Agrandir-Heavy";
+}
+
+.font-bold {
+  font-family: "Agrandir-Bold";
+}
+
 .background-img {
-  background-image: url("/background.png");
   background-repeat: no-repeat;
-  background-position: center;
   background-size: cover;
+  background-position: bottom;
+  background-image: url("/background-mobile.png");
+
+  @media screen and (min-width: 500px) {
+    background-position: center;
+    background-image: url("/background.png");
+  }
 }
 
 .header {
@@ -196,10 +219,15 @@ a {
 .mobile-button:before,
 .mobile-button:after,
 .mobile-button span {
-  background-color: #ffffff;
+  background-color: #00D54B;
   -webkit-transition: all ease 0.3s;
   -moz-transition: all ease 0.3s;
   transition: all ease 0.3s;
+}
+
+.mobile-button.active::before,
+.mobile-button.active::after {
+  background-color: black;
 }
 
 .mobile-button:before,

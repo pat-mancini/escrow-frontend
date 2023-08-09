@@ -12,7 +12,7 @@ export default function FAQ() {
     <MainFrame>
       <div className="main-content overflow-auto text-white pt-[60px] flex justify-center">
         <Box maxW={"700px"} ml={"16px"} mr={"32px"}>
-          <Text color={"white"} fontSize={"6xl"}>FAQ</Text>
+          <Text className="font-bold" color={"white"} fontSize={"6xl"}>FAQ</Text>
           <div className="border-b-2 border-black]">
             <Collapsible trigger={<div>
               <h3 className="text-[26px]">Lorem lpsum</h3>

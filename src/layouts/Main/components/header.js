@@ -10,10 +10,12 @@ import { InjectedConnector } from 'wagmi/connectors/injected'
 
 const Header = () => {
   const { address, isConnected } = useAccount();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [path, setPath] = useState(false);
   const { connect } = useConnect({
     connector: new InjectedConnector(),
   });
-  let [menuOpen, setMenuOpen] = useState(false);
+
   const onMenuClicked = () => {
     setMenuOpen(!menuOpen);
   };
@@ -24,6 +26,7 @@ const Header = () => {
     if (isConnected == false) {
       connect();
     }
+    setPath(router.route)
   }, [])
 
   return (
@@ -31,18 +34,18 @@ const Header = () => {
       <Flex className="container mx-auto uppercase pt-[20px] relative px-[16px] lg:px-0" color="white" fontSize="2xl">
         <HStack paddingRight={12} onClick={() => router.push("/")}>
           <Image src={Logo} alt="Logo" className="mt-[-10px]" />
-          <Text className="cursor-pointer" >Middleman</Text>
+          <Text className="font-heavy cursor-pointer" >Middleman</Text>
         </HStack>
         <HStack display={{ base: 'none', lg: 'flex' }}>
           <HStack spacing={12}>
             <Link href={"/"}>
-              <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Home</Text>
+              <Text className="font-heavy cursor-pointer hover:text-[#00D54B] hover:underline">Home</Text>
             </Link>
             <Link href={"/faq"}>
-              <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">FAQ</Text>
+              <Text className="font-heavy cursor-pointer hover:text-[#00D54B] hover:underline">FAQ</Text>
             </Link>
             <Link href={"/support"}>
-              <Text className="cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
+              <Text className="font-heavy cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
             </Link>
           </HStack>
         </HStack>
@@ -86,7 +89,7 @@ const Header = () => {
 
       <div className={`${menuOpen ? "show-menu" : "hide-menu"} relative z-50`}>
         <div
-          className={`mobile-button ${menuOpen ? "active" : ""
+          className={`mobile-button  ${menuOpen ? "active" : ""
             }`}
           onClick={() => onMenuClicked()}
         >
@@ -94,18 +97,18 @@ const Header = () => {
         </div>
         <VStack mt={"100px"} color={"white"}>
           <Link href={"/"}>
-            <Text className="cursor-pointer hover:text-black hover:underline" fontSize={"32px"} >Home</Text>
+            <Text className={`font-heavy cursor-pointer ${path == "/" ? "text-black underline" : ""}`} fontSize={"32px"} >Home</Text>
           </Link>
           <Link href={"/faq"}>
-            <Text className="cursor-pointer hover:text-black hover:underline" fontSize={"32px"}>FAQ</Text>
+            <Text className={`font-heavy cursor-pointer ${path == "/faq" ? "text-black underline" : ""}`} fontSize={"32px"}>FAQ</Text>
           </Link>
           <Link href={"/support"}>
-            <Text className="cursor-pointer hover:text-black hover:underline" fontSize={"32px"}>Support</Text>
+            <Text className={`font-heavy cursor-pointer ${path == "/support" ? "text-black underline" : ""}`} fontSize={"32px"}>Support</Text>
           </Link>
         </VStack>
-        <HStack justifyContent={"center"} mt={"32px"}>
-          <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
+        <HStack justifyContent={"center"} mt={"32px"} gap={"32px"}>
+          <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={50} colorScheme="whiteAlpha" backgroundColor="transparent" />
+          <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={50} colorScheme="whiteAlpha" backgroundColor="transparent" />
         </HStack>
       </div>
     </div >

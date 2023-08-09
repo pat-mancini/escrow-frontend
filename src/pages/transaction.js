@@ -21,6 +21,7 @@ export default function Transaction() {
   const [roleType, setRoletype] = useState(0); ////1 Payee, 2 Provider
   const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
   const [description, setDescription] = useState('');
+  const [descriptionLength, setDescriptionLength] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [escrowLink, setEscrowLink] = useState("");
   const [transID, setTransID] = useState("");
@@ -117,14 +118,20 @@ export default function Transaction() {
     });
   }
 
+  const onDescriptionChange = (e) => {
+    if (e.target.value.length <= 150) {
+      setDescription(e.target.value);
+      setDescriptionLength(e.target.value.length);
+    }
+  }
   return (
     <MainFrame showBackend={false}>
       <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"530px"}>
-          <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
+          <VStack color={"white"} spacing={"24px"} alignItems={"left"} paddingX={"40px"}>
             <VStack alignItems={"left"}>
               <HStack>
-                <Text className="uppercase" fontSize={"2xl"}>Role</Text>
+                <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Role</Text>
                 <PopView title={"Roles"} contents={"Payee is the funding party and the provider is whom"} placement="right" />
               </HStack>
               <HStack justifyContent={"space-between"}>
@@ -134,13 +141,14 @@ export default function Transaction() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>Escrow Description</Text>
-              <Textarea resize={"none"} size={"lg"} minHeight={40} placeholder="Description..." value={description} onChange={(e) => setDescription(e.target.value)} />
+              <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Escrow Description</Text>
+              <Textarea fontSize={{ base: "xs", md: "xl" }} resize={"none"} size={"lg"} minHeight={40} placeholder="Description..." value={description} onChange={(e) => { onDescriptionChange(e); }} />
+              <Text mt={"-2px"} fontSize={"2xs"} className="text-gray-400" align={"right"} >{descriptionLength}/150 characters</Text>
             </VStack>
 
             <VStack alignItems={"left"}>
               <HStack>
-                <Text className="uppercase" fontSize={"2xl"}>Amount(USDC ERC20)</Text>
+                <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Amount &nbsp;(&nbsp;USDC ERC20&nbsp;)</Text>
                 <PopView title={"Currency"} contents={"Currently our services are limited to accepting USDC ERC20 only.Any other currency will result in loss of funds"} placement="right" />
               </HStack>
               <InputGroup>
@@ -149,10 +157,9 @@ export default function Transaction() {
               </InputGroup>
             </VStack>
 
-
             <VStack alignItems={"left"}>
               <HStack>
-                <Text className="uppercase" fontSize={"2xl"}>Transaction id</Text>
+                <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Transaction Id</Text>
                 <PopView title={"Transaction id"} contents={"Do not share your transaction ID with anyone but the party you are doing a transaction with."} placement="right" />
               </HStack>
               <InputGroup>
@@ -162,7 +169,7 @@ export default function Transaction() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>Escrow Link</Text>
+              <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Escrow Link</Text>
               <InputGroup>
                 <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" onClick={(e) => copyToClipBoard(escrowLink)} /></InputLeftElement>
                 <Input textAlign={"right"} readOnly value={escrowLink} />
