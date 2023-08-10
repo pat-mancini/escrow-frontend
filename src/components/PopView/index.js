@@ -3,19 +3,19 @@ import React, { useEffect, useState, useRef } from "react";
 import { AiOutlineInfoCircle } from "react-icons/ai";
 
 
-export default function PopView({ contents, title, placement }) {
+export default function PopView({ contents, title, placement, fontSize = 20, ml = "-8px", color = "" }) {
   return (
     <>
       <Popover placement={`${placement ? placement : ""}`}>
         <PopoverTrigger>
-          <IconButton className="!h-[20px] !mb-[6px] !ml-[-6px]" icon={<AiOutlineInfoCircle />} fontSize={20} colorScheme="blackAlpha"></IconButton>
+          <IconButton style={{}} height={"20px"} mb={"4px"} ml={ml} icon={<AiOutlineInfoCircle color={color} />} fontSize={fontSize} colorScheme="blackAlpha"></IconButton>
         </PopoverTrigger>
-        <PopoverContent backgroundColor={"black"} borderColor={"white"} color="white">
+        <PopoverContent width={"150px"} backgroundColor={"black"} borderColor={"white"} color="white">
           <PopoverArrow bg={"black"} />
-          <PopoverHeader pt={4} border={'0'} className="uppercase">
+          <PopoverHeader pb={"2px"} fontSize={"sm"} border={'0'} className="uppercase">
             {title}
           </PopoverHeader>
-          <PopoverBody>
+          <PopoverBody fontSize={"xs"} className="text-gray-400" pt={0}>
             {contents}
           </PopoverBody>
         </PopoverContent>

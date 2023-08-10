@@ -119,6 +119,16 @@ a {
   src: url('../assets/fonts/Agrandir-WideLight.otf');
 }
 
+@font-face {
+  font-family: SfProDisplayBold;
+  src: url('../assets/fonts/SFPRODISPLAYBOLD.otf');
+}
+
+@font-face {
+  font-family: SfProDisplayRegular;
+  src: url('../assets/fonts/SFPRODISPLAYREGULAR.otf');
+}
+
 .font-light {
   font-family: "Agrandir-Light";
 }
@@ -129,6 +139,14 @@ a {
 
 .font-bold {
   font-family: "Agrandir-Bold";
+}
+
+.font-sfpro-bold {
+  font-family: "SfProDisplayBold";
+}
+
+.font-sfpro-regular {
+  font-family: "SfProDisplayRegular";
 }
 
 .background-img {
@@ -179,22 +197,24 @@ a {
   padding-bottom: 8px;
 }
 
-.Collapsible .Collapsible__trigger.is-open::after {
-  content: '-';
-  color: white;
-  right: -20px;
-  top: 34px;
-  position: absolute;
-  font-size: 25px;
+.Collapsible .Collapsible__trigger.is-open {
+  .show {
+    display: none;
+  }
+
+  .hide {
+    display: block;
+  }
 }
 
-.Collapsible .Collapsible__trigger.is-closed::after {
-  content: '+';
-  color: white;
-  font-size: 25px;
-  right: -20px;
-  top: 34px;
-  position: absolute;
+.Collapsible .Collapsible__trigger.is-closed {
+  .show {
+    display: block;
+  }
+
+  .hide {
+    display: none;
+  }
 }
 
 .mobile-button {
@@ -311,4 +331,12 @@ a {
 
 .hide-menu {
   display: none;
+}
+
+.box-shadow-1 {
+  text-shadow: 3px 8px 18px #00D54B;
+}
+
+.box-shadow-2 {
+  text-shadow: 3px -8px 18px #00D54B;
 }

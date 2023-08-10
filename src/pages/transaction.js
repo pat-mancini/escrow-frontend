@@ -6,6 +6,7 @@ import { useAccount, useWalletClient } from "wagmi";
 import { writeContract, waitForTransaction, prepareWriteContract, getWalletClient } from "wagmi/actions";
 import { CONTRACT_ADDR, ESCROW_LINK_PREFIX, ESCROW_TRACK_PREFIX, ESCROW_TYPE, TOKEN_ADDR, TOKEN_DECIMAL } from "@/common/constants";
 import { AiOutlineInfoCircle } from "react-icons/ai";
+import Image from "next/image";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
 import Web3 from "web3";
@@ -15,16 +16,20 @@ import { storeEscrow } from "@/api";
 import { storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
 import { useRouter } from "next/router";
+import CopyPng from "@/assets/images/copy.png";
 
 export default function Transaction() {
   const { address } = useAccount();
   const [roleType, setRoletype] = useState(0); ////1 Payee, 2 Provider
-  const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
   const [description, setDescription] = useState('');
   const [descriptionLength, setDescriptionLength] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [escrowLink, setEscrowLink] = useState("");
   const [transID, setTransID] = useState("");
+
+  const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
+  const [feeAmount, setFeeAmount] = useState(0);
+  const [totalAmount, setTotalAmount] = useState(0);
   const router = useRouter();
 
   const createBuyEscrow = async () => {
@@ -124,6 +129,14 @@ export default function Transaction() {
       setDescriptionLength(e.target.value.length);
     }
   }
+
+  const onChangeUsdAmount = (e) => {
+    setUsdEscrowAmount(e.target.value)
+    let fee = parseFloat(e.target.value) / 100 * 2.5;
+    let total = parseFloat(e.target.value) + fee;
+    setFeeAmount(fee);
+    setTotalAmount(total);
+  }
   return (
     <MainFrame showBackend={false}>
       <div className="main-content pt-[40px] overflow-auto">
@@ -142,7 +155,7 @@ export default function Transaction() {
 
             <VStack alignItems={"left"}>
               <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Escrow Description</Text>
-              <Textarea fontSize={{ base: "xs", md: "xl" }} resize={"none"} size={"lg"} minHeight={40} placeholder="Description..." value={description} onChange={(e) => { onDescriptionChange(e); }} />
+              <Textarea fontSize={{ base: "xs", md: "sm" }} resize={"none"} size={"lg"} minHeight={24} placeholder="Description..." value={description} onChange={(e) => { onDescriptionChange(e); }} />
               <Text mt={"-2px"} fontSize={"2xs"} className="text-gray-400" align={"right"} >{descriptionLength}/150 characters</Text>
             </VStack>
 
@@ -153,8 +166,19 @@ export default function Transaction() {
               </HStack>
               <InputGroup>
                 <InputLeftElement className="rounded-tl-md rounded-bl-md" pointerEvents='none' backgroundColor={"gray.500"} fontSize='1.2em'>$</InputLeftElement>
-                <Input backgroundColor={"#00D54B"} borderColor={"#00D54B"} color={"black"} textAlign={"right"} prefix="$" value={usdEscrowAmount} onChange={(e) => setUsdEscrowAmount(e.target.value)} />
+                <Input backgroundColor={"#00D54B"} borderColor={"#00D54B"} color={"black"} textAlign={"right"} prefix="$" value={usdEscrowAmount} onChange={(e) => onChangeUsdAmount(e)} />
               </InputGroup>
+              <HStack justifyContent={"space-between"} mt={"-4px"}>
+                <HStack>
+                  <Text fontSize={"xs"} className="text-[#00D54B] font-bold">Middleman Fee 2.5%</Text>
+                  <PopView title={"Currency"} fontSize={16} ml="-12px" color="#00D54B" contents={"Currently our services fee is 2.5%"} placement="right" />
+                </HStack>
+                <Text fontSize={"xs"} className="font-bold box-shadow-1">${feeAmount}</Text>
+              </HStack>
+              <HStack justifyContent={"space-between"} mt={"-8px"}>
+                <Text fontSize={"xs"} className="font-bold">Total:</Text>
+                <Text fontSize={"xs"} className="font-bold box-shadow-2">${totalAmount}</Text>
+              </HStack>
             </VStack>
 
             <VStack alignItems={"left"}>
@@ -163,21 +187,20 @@ export default function Transaction() {
                 <PopView title={"Transaction id"} contents={"Do not share your transaction ID with anyone but the party you are doing a transaction with."} placement="right" />
               </HStack>
               <InputGroup>
-                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" onClick={(e) => copyToClipBoard(transID)} /></InputLeftElement>
-                <Input textAlign={"right"} readOnly value={transID} />
+                <InputLeftElement fontSize='1.2em'><Image src={CopyPng} alt="copy png" className="cursor-pointer w-[16px] h-[16px]" color="white" onClick={(e) => copyToClipBoard(transID)} /></InputLeftElement>
+                <Input textAlign={"right"} placeholder="XXXX" readOnly value={transID} />
               </InputGroup>
             </VStack>
-
-            <VStack alignItems={"left"}>
+            {escrowLink != "" && (<VStack alignItems={"left"}>
               <Text className="uppercase font-heavy" fontSize={{ base: "xs", md: "xl" }}>Escrow Link</Text>
               <InputGroup>
-                <InputLeftElement fontSize='1.2em'><FaCopy className="cursor-pointer" color="white" onClick={(e) => copyToClipBoard(escrowLink)} /></InputLeftElement>
+                <InputLeftElement fontSize='1.2em'><Image src={CopyPng} alt="copy png" className="cursor-pointer w-[16px] h-[16px]" color="white" onClick={(e) => copyToClipBoard(transID)} /></InputLeftElement>
                 <Input textAlign={"right"} readOnly value={escrowLink} />
               </InputGroup>
-            </VStack>
-
+            </VStack>)
+            }
             <VStack>
-              <Button isLoading={isLoading} className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => {
+              <Button isLoading={isLoading} fontSize={"sm"} className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => {
                 if (transID == "") {
                   onClickGenerateId()
                 } else {
