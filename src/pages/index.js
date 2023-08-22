@@ -15,7 +15,7 @@ export default function Homepage() {
       <div className="main-content overflow-auto">
         <VStack color={"white"}>
           <Text
-            className="font-bold"
+            className="font-heavy"
             fontSize={{ base: "4xl" }}
             paddingX={"4"}
             align={"center"}
