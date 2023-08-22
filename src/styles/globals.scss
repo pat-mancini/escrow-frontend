@@ -152,7 +152,7 @@ a {
 .background-img {
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: bottom;
+  background-position: center;
   background-image: url("/background-mobile.png");
 
   @media screen and (min-width: 500px) {
@@ -218,7 +218,7 @@ a {
 }
 
 .mobile-button {
-  width: 26px;
+  width: 36px;
   height: 26px;
   position: absolute;
   top: 28px;
@@ -250,7 +250,19 @@ a {
   background-color: black;
 }
 
-.mobile-button:before,
+.mobile-button:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  left: 0;
+  top: 40%;
+  -webkit-transform-origin: 50% 50%;
+  -ms-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
+}
+
 .mobile-button:after {
   content: '';
   position: absolute;
@@ -258,7 +270,7 @@ a {
   height: 3px;
   width: 100%;
   left: 0;
-  top: 50%;
+  top: 60%;
   -webkit-transform-origin: 50% 50%;
   -ms-transform-origin: 50% 50%;
   transform-origin: 50% 50%;

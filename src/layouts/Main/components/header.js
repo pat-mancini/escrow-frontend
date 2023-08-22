@@ -54,7 +54,7 @@ const Header = () => {
         <HStack spacing={6} display={{ base: 'none', lg: 'flex' }}>
           <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
           <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          {isConnected == false ? (<Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={40} height={12} onClick={() => connect()}>
+          {isConnected == false ? (<Button className={`uppercase`} variant={"outline"} borderRadius={"10px"} colorScheme="green" paddingTop={"8px"} width={40} height={12} onClick={() => connect()}>
             Connect
           </Button>) :
             (
