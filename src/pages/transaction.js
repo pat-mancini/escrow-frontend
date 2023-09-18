@@ -42,6 +42,7 @@ import { numberWithCommas, storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
 import { useRouter } from "next/router";
 import CopyPng from "@/assets/images/copy.png";
+import { ethers } from "ethers";
 
 export default function Transaction() {
   const { address } = useAccount();
@@ -63,10 +64,15 @@ export default function Transaction() {
   const createBuyEscrow = async () => {
     try {
       setIsLoading(true);
+      let totalAmountInValue = totalAmount.replace(",", "");
+      console.log("usd_amount", totalAmountInValue);
       let escrowId = Web3.utils.randomHex(32);
+
       let usdAmount = new BigNumber(10)
         .pow(TOKEN_DECIMAL)
-        .multipliedBy(totalAmount);
+        .multipliedBy(totalAmountInValue)
+        .toFixed();
+      
       const approveConfig = await prepareWriteContract({
         address: TOKEN_ADDR,
         abi: XToken,
@@ -114,10 +120,15 @@ export default function Transaction() {
   const createSellEscrow = async () => {
     try {
       setIsLoading(true);
+      let totalAmountInValue = totalAmount.replace(",", "");
+      console.log("usd_amount", totalAmountInValue);
+
       let escrowId = Web3.utils.randomHex(32);
       let usdAmount = new BigNumber(10)
         .pow(TOKEN_DECIMAL)
-        .multipliedBy(totalAmount);
+        .multipliedBy(totalAmountInValue)
+        .toFixed();
+
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
@@ -191,8 +202,8 @@ export default function Transaction() {
     setUsdEscrowAmount("$ " + tValue);
     let fee = new BigNumber(tValue).dividedBy(100).multipliedBy(2.5);
     let total = new BigNumber(tValue).plus(fee);
-    setFeeAmount(isNaN(fee.toString()) ? "0" : fee.toString());
-    setTotalAmount(isNaN(total.toString()) ? "0" : total.toString());
+    setFeeAmount(isNaN(fee.toFixed()) ? "0" : fee.toFixed());
+    setTotalAmount(isNaN(total.toFixed()) ? "0" : total.toFixed());
   };
   return (
     <MainFrame showBackend={false}>
@@ -222,8 +233,9 @@ export default function Transaction() {
               </HStack>
               <HStack justifyContent={"space-between"}>
                 <Button
-                  className={`uppercase hover:text-black ${roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
-                    }`}
+                  className={`uppercase hover:text-black ${
+                    roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
+                  }`}
                   variant={"outline"}
                   colorScheme="green"
                   paddingTop={"8px"}
@@ -234,8 +246,9 @@ export default function Transaction() {
                   Payee
                 </Button>
                 <Button
-                  className={`uppercase hover:text-black ${roleType == 2 ? "!bg-[#EB00FF] !text-black" : ""
-                    }`}
+                  className={`uppercase hover:text-black ${
+                    roleType == 2 ? "!bg-[#EB00FF] !text-black" : ""
+                  }`}
                   variant={"outline"}
                   colorScheme="green"
                   paddingTop={"8px"}
@@ -317,8 +330,9 @@ export default function Transaction() {
                 </HStack>
                 <Text
                   fontSize={"xs"}
-                  className={`font-bold ${totalAmount > 0 ? "box-shadow-1" : ""
-                    }`}
+                  className={`font-bold ${
+                    totalAmount > 0 ? "box-shadow-1" : ""
+                  }`}
                   color={"#EB00FF"}
                 >
                   ${numberWithCommas(feeAmount)}
@@ -330,8 +344,9 @@ export default function Transaction() {
                 </Text>
                 <Text
                   fontSize={"xs"}
-                  className={`font-bold  ${totalAmount > 0 ? "box-shadow-2" : ""
-                    }`}
+                  className={`font-bold  ${
+                    totalAmount > 0 ? "box-shadow-2" : ""
+                  }`}
                   color={"#EB00FF"}
                 >
                   ${numberWithCommas(totalAmount)}
@@ -395,17 +410,19 @@ export default function Transaction() {
                 </InputGroup>
               </VStack>
             )}
-            <VStack>
+            <VStack>              
               <Button
                 isLoading={isLoading}
                 fontSize={"sm"}
-                className={`uppercase hover:text-black`}
+                className={`uppercase hover:text-black hover:drop-shadow-[0_4px_4px_rgba(0,213,75,1)] hover:border-[#00D54B]`}
                 variant={"outline"}
                 colorScheme="green"
                 paddingTop={"8px"}
                 width={60}
                 height={14}
-
+                // _hover={{
+                //   filter: "drop-shadow(-4px 9px 30px #f00);"
+                // }}
                 onClick={() => {
                   if (transID == "") {
                     onClickGenerateId();

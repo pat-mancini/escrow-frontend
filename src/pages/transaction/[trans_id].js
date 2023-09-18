@@ -54,7 +54,7 @@ export default function EscrowInfoPage() {
   const signToSellEscrow = async () => {
     try {
       setIsLoading(true);
-      let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount);
+      let usdAmount = new BigNumber(10).pow(TOKEN_DECIMAL).multipliedBy(usdEscrowAmount).toFixed();
       const approveConfig = await prepareWriteContract({
         address: TOKEN_ADDR,
         abi: XToken,

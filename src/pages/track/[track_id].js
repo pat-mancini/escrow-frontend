@@ -86,24 +86,26 @@ export default function TrackingPage() {
 
   const copyToClipBoard = (info) => {
     storeToClipBoard(info);
-    toast.info('Copy to clipboard', {
+    toast.info("Copy to clipboard", {
       position: "bottom-center",
       autoClose: 100,
       hideProgressBar: true,
       draggable: false,
-      theme: "dark"
+      theme: "dark",
     });
-  }
+  };
 
   const onClickSignerConfirmFinalise = async () => {
     try {
       setIsLoading(true);
 
-      let res = await updateEscrow(track_id, { "status": ESCROW_STATUS.SIGNER_DELIVERED });
+      let res = await updateEscrow(track_id, {
+        status: ESCROW_STATUS.SIGNER_DELIVERED,
+      });
       if (res.status == 200) {
         toast.success("Success to confirm escrow");
         setEscrowInfo((old) => {
-          old[4] = ESCROW_STATUS.SIGNER_DELIVERED
+          old[4] = ESCROW_STATUS.SIGNER_DELIVERED;
           return [...old];
         });
       } else {
@@ -114,7 +116,7 @@ export default function TrackingPage() {
     } finally {
       setIsLoading(false);
     }
-  }
+  };
 
   const onClickConfirmDeliver = async () => {
     try {
@@ -122,8 +124,8 @@ export default function TrackingPage() {
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
-        functionName: 'confirmSigning',
-        args: [track_id]
+        functionName: "confirmSigning",
+        args: [track_id],
       });
 
       const { hash } = await writeContract(config);
@@ -132,7 +134,7 @@ export default function TrackingPage() {
       if (res.status == "success") {
         toast.success("Success to confirm escrow");
         setEscrowInfo((old) => {
-          old[4] = ESCROW_STATUS.SIGNED_BOTH
+          old[4] = ESCROW_STATUS.SIGNED_BOTH;
           return [...old];
         });
       } else {
@@ -143,7 +145,7 @@ export default function TrackingPage() {
     } finally {
       setIsLoading(false);
     }
-  }
+  };
 
   const onClickConfirmFinalise = async () => {
     try {
@@ -151,14 +153,14 @@ export default function TrackingPage() {
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
-        functionName: 'confirmDelivery',
-        args: [track_id]
+        functionName: "confirmDelivery",
+        args: [track_id],
       });
 
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
       if (res.status == "success") {
-        await updateEscrow(track_id, { status: ESCROW_STATUS.DELIVERED })
+        await updateEscrow(track_id, { status: ESCROW_STATUS.DELIVERED });
         toast.success("Success to deliver");
         setEscrowInfo((old) => {
           old[4] = ESCROW_STATUS.DELIVERED;
@@ -172,7 +174,7 @@ export default function TrackingPage() {
     } finally {
       setIsLoading(false);
     }
-  }
+  };
 
   const onClickReleaseFunds = async () => {
     try {
@@ -180,14 +182,14 @@ export default function TrackingPage() {
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
-        functionName: 'releaseFunds',
-        args: [track_id]
+        functionName: "releaseFunds",
+        args: [track_id],
       });
 
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
       if (res.status == "success") {
-        await updateEscrow(track_id, { status: ESCROW_STATUS.RELEASED })
+        await updateEscrow(track_id, { status: ESCROW_STATUS.RELEASED });
         toast.success("Success to Release");
         setEscrowInfo((old) => {
           old[4] = ESCROW_STATUS.RELEASED;
@@ -201,7 +203,7 @@ export default function TrackingPage() {
     } finally {
       setIsLoading(false);
     }
-  }
+  };
 
   const getEscrowInfo = useCallback(async (id) => {
     const { readContract } = getPublicClient({ chainId: CHAIN_ID });
@@ -253,17 +255,21 @@ export default function TrackingPage() {
             setActiveStep(0);
         }
         if (escrowInfo[5] == ESCROW_TYPE.BUY) {
-          if (address == escrowInfo[0]) { //buyer is onwer
+          if (address == escrowInfo[0]) {
+            //buyer is onwer
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_OWNER);
-          } else if (address == escrowInfo[1]) { //seller is owner
+          } else if (address == escrowInfo[1]) {
+            //seller is owner
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_SIGNER);
           } else {
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_NOT_SIGNER_OR_OWNER);
           }
         } else if (escrowInfo[5] == ESCROW_TYPE.SELL) {
-          if (address == escrowInfo[0]) { //buyer is signer
+          if (address == escrowInfo[0]) {
+            //buyer is signer
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_SIGNER);
-          } else if (address == escrowInfo[1]) { //seller is owner
+          } else if (address == escrowInfo[1]) {
+            //seller is owner
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_OWNER);
           } else {
             setTrakingStatus(TRAKING_STATUS.WALLET_IS_NOT_SIGNER_OR_OWNER);
@@ -279,36 +285,49 @@ export default function TrackingPage() {
 
   const finalizeText = () => {
     //escrowInfo[4] can't get ESCROW_STATUS.SIGNER_DELIVERED from blockchain side, so set information on frontend side by getting data from db
-    if ((escrowInfo[5] == ESCROW_TYPE.BUY && trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER && escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED) || (escrowInfo[5] == ESCROW_TYPE.SELL && trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED)) {
+    if (
+      (escrowInfo[5] == ESCROW_TYPE.BUY &&
+        trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER &&
+        escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED) ||
+      (escrowInfo[5] == ESCROW_TYPE.SELL &&
+        trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER &&
+        escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED)
+    ) {
       return "Confirmed on your side";
     } else {
       return "Finalize contract";
     }
-  }
+  };
 
   const showReleaseButton = () => {
     if (escrowInfo[4] == ESCROW_STATUS.DELIVERED) {
-      if ((escrowInfo[5] == ESCROW_TYPE.BUY && trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER) || (escrowInfo[5] == ESCROW_TYPE.SELL && trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER)) {
-        return (<>
-          <HStack className="relative mt-[12px]">
-            <Button
-              isLoading={isLoading}
-              className={`uppercase`}
-              variant={"outline"}
-              colorScheme="green"
-              borderRadius={"full"}
-              fontSize={"12px"}
-              paddingTop={"4px"}
-              onClick={() => onClickReleaseFunds()}
-            >
-              Release funds
-            </Button>
-          </HStack>
-
-        </>)
+      if (
+        (escrowInfo[5] == ESCROW_TYPE.BUY &&
+          trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER) ||
+        (escrowInfo[5] == ESCROW_TYPE.SELL &&
+          trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER)
+      ) {
+        return (
+          <>
+            <HStack className="relative mt-[12px]">
+              <Button
+                isLoading={isLoading}
+                className={`uppercase`}
+                variant={"outline"}
+                colorScheme="green"
+                borderRadius={"full"}
+                fontSize={"12px"}
+                paddingTop={"4px"}
+                onClick={() => onClickReleaseFunds()}
+              >
+                Release funds
+              </Button>
+            </HStack>
+          </>
+        );
       }
     }
-  }
+  };
   const contents = (tStatus) => {
     if (tStatus == TRAKING_STATUS.WALLET_NOT_CONNECTED) {
       return (
@@ -321,7 +340,17 @@ export default function TrackingPage() {
         <Container color={"white"} paddingTop={20} fontSize={52}>
           You are neither the signer nor the owner
           <br />
-          <Button className={`uppercase`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14} onClick={() => router.push(ESCROW_LINK_PREFIX + track_id)}>Go To Sign Page</Button>
+          <Button
+            className={`uppercase`}
+            variant={"outline"}
+            colorScheme="green"
+            paddingTop={"8px"}
+            width={60}
+            height={14}
+            onClick={() => router.push(ESCROW_LINK_PREFIX + track_id)}
+          >
+            Go To Sign Page
+          </Button>
         </Container>
       );
     } else if (tStatus == TRAKING_STATUS.NOT_RECEIVE_ESCROW_DATA) {
@@ -340,6 +369,7 @@ export default function TrackingPage() {
           >
             {steps.map((step, index) => (
               <Text
+                className="font-united-kingdom-regular"
                 key={index}
                 color={`${activeStep <= index ? "white" : "#EB00FF"}}`}
               >
@@ -415,10 +445,22 @@ export default function TrackingPage() {
                         Confirm delivery
                       </Button>
                       <div className="absolute right-[-32px]">
-                        <PopView title={"Confirming delivery"} contents={"In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"} placement="right" />
+                        <PopView
+                          title={"Confirming delivery"}
+                          contents={
+                            "In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"
+                          }
+                          placement="right"
+                        />
                       </div>
                     </HStack>
-                    <Text className="uppercase" color={'#EB00FF'} fontSize={'12px'}>SIGNEES 1/2 </Text>
+                    <Text
+                      className="uppercase"
+                      color={"#EB00FF"}
+                      fontSize={"12px"}
+                    >
+                      SIGNEES 1/2{" "}
+                    </Text>
                   </>
                 )}
             </VStack>
@@ -432,7 +474,8 @@ export default function TrackingPage() {
               >
                 {steps[2].caution}
               </Text>
-              {(escrowInfo[4] == ESCROW_STATUS.SIGNED_BOTH || escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED) && (
+              {(escrowInfo[4] == ESCROW_STATUS.SIGNED_BOTH ||
+                escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED) && (
                 <>
                   <HStack className="relative mt-[12px]">
                     <Button
@@ -443,7 +486,13 @@ export default function TrackingPage() {
                       borderRadius={"full"}
                       fontSize={"12px"}
                       paddingTop={"4px"}
-                      isDisabled={escrowInfo[5] == ESCROW_TYPE.BUY ? escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED && trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER : escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED && trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER}
+                      isDisabled={
+                        escrowInfo[5] == ESCROW_TYPE.BUY
+                          ? escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED &&
+                            trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER
+                          : escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED &&
+                            trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER
+                      }
                       onClick={() => {
                         if (escrowInfo[5] == ESCROW_TYPE.BUY) {
                           if (trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER) {
@@ -463,10 +512,24 @@ export default function TrackingPage() {
                       {finalizeText()}
                     </Button>
                     <div className="absolute right-[-32px]">
-                      <PopView title={"Confirming delivery"} contents={"In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"} placement="right" />
+                      <PopView
+                        title={"Confirming delivery"}
+                        contents={
+                          "In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"
+                        }
+                        placement="right"
+                      />
                     </div>
                   </HStack>
-                  <Text className="uppercase" color={'#EB00FF'} fontSize={'12px'}>{escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED ? "SIGNEES 1/2" : "SIGNEES 0/2"} </Text>
+                  <Text
+                    className="uppercase"
+                    color={"#EB00FF"}
+                    fontSize={"12px"}
+                  >
+                    {escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED
+                      ? "SIGNEES 1/2"
+                      : "SIGNEES 0/2"}{" "}
+                  </Text>
                 </>
               )}
             </VStack>
@@ -485,8 +548,19 @@ export default function TrackingPage() {
           </HStack>
           <Chat
             roomID={track_id}
-            isSupportEnabled={trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER ? true : false}
-            isChatEnabled={(trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER || trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) && (escrowInfo[4] >= ESCROW_STATUS.CONNECTOR_SIGNED) ? true : false}
+            isSupportEnabled={
+              trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER ||
+              trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER
+                ? true
+                : false
+            }
+            isChatEnabled={
+              (trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER ||
+                trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER) &&
+              escrowInfo[4] >= ESCROW_STATUS.CONNECTOR_SIGNED
+                ? true
+                : false
+            }
             wallet={address}
           />
         </>
@@ -501,20 +575,38 @@ export default function TrackingPage() {
           <VStack alignItems={"left"}>
             <VStack alignItems={"left"}>
               <HStack color={"white"}>
-                <Text width={"140px"} textAlign={"right"}>Link &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</Text>
-                <Text className="flex cursor-pointer" onClick={() => copyToClipBoard(ESCROW_TRACK_PREFIX + track_id)}>Copy <FaCopy className="ml-[8px]" /></Text>
+                <Text
+                  className="font-united-kingdom-regular"
+                  width={"170px"}
+                  textAlign={"right"}
+                >
+                  Link &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                </Text>
+                <Text
+                  className="flex cursor-pointer"
+                  onClick={() =>
+                    copyToClipBoard(ESCROW_TRACK_PREFIX + track_id)
+                  }
+                >
+                  Copy <FaCopy className="ml-[8px]" />
+                </Text>
               </HStack>
               <HStack>
-                <Text className="uppercase" color={"white"} width={"140px"}>
+                <Text
+                  className="uppercase font-united-kingdom-regular"
+                  color={"white"}
+                  width={"170px"}
+                >
                   Transaction &nbsp;&nbsp;#
                 </Text>
-                <Text color={"#EB00FF"}>{track_id}</Text>
+                <Text className="" color={"#EB00FF"}>
+                  {track_id}
+                </Text>
               </HStack>
             </VStack>
           </VStack>
           {contents(trakingStatus)}
         </Container>
-
       </div>
     </MainFrame>
   );
