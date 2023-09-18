@@ -16,28 +16,29 @@ export default function Homepage() {
         <VStack color={"white"}>
           <Text
             className="font-heavy"
-            fontSize={{ base: "4xl" }}
+            fontSize={{ base: "18px" }}
             paddingX={"4"}
             align={"center"}
           >
             TOTAL TRANSACTIONS
           </Text>
           <Text
-            className="border border-white py-2 rounded-md font-heavy"
+            className="border border-white py-2 rounded-md font-united-kingdom-regular"
             borderRadius={"10px"}
-            fontSize={{ base: "3xl", lg: "4xl" }}
+            fontSize={{ base: "3xl", lg: "83px" }}
             px={{ base: "2", lg: "8" }}
-            color={"#00D54B"}
+            color={"#EB00FF"}
+            marginBottom={'32px'}
           >
-            $ {numberWithCommas(2092829.26)}{" "}
+            <span className="font-heavy">$</span> &nbsp;{numberWithCommas(2092829.26)}{" "}
           </Text>
           <HStack spacing={10} display={{ base: "none", lg: "flex" }}>
-            <Image src={Logo} alt="Logo" className="mt-[-50px]" />
+            <Image src={Logo} alt="Logo" className="w-[150px]" />
             <Text
-              className="font-heavy uppercase text-fill-stroke"
-              fontSize="9xl"
+              className="font-united-kingdom-regular uppercase"
+              fontSize="87px"
             >
-              Middleman
+              Escrow
             </Text>
           </HStack>
           <Button

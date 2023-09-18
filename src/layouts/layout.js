@@ -4,8 +4,8 @@ const Layout = ({ children }) => {
   return (
     <>
       <Head>
-        <title>Middleman</title>
-        <meta name="title" content="middleman" />
+        <title>Escrow</title>
+        <meta name="title" content="Escrow" />
       </Head>
       {children}
     </>

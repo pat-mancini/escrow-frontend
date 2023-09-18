@@ -42,7 +42,7 @@ export default function Escrows() {
           <VStack color={"white"} alignItems={"left"} ml={{ base: "60px", lg: 0 }}>
             <HStack gap={"18px"}>
               <Button
-                className={`uppercase ${type == ESCROW_FILTER_TYPE.CREATED ? "!bg-[#00D54B]" : ""
+                className={`uppercase ${type == ESCROW_FILTER_TYPE.CREATED ? "!bg-[#EB00FF]" : ""
                   }`}
                 colorScheme="green"
                 variant={"outline"}
@@ -55,7 +55,7 @@ export default function Escrows() {
                 Created
               </Button>
               <Button
-                className={`uppercase ${type == ESCROW_FILTER_TYPE.SIGNED ? "!bg-[#00D54B]" : ""
+                className={`uppercase ${type == ESCROW_FILTER_TYPE.SIGNED ? "!bg-[#EB00FF]" : ""
                   }`}
                 colorScheme="green"
                 variant={"outline"}
@@ -68,7 +68,7 @@ export default function Escrows() {
                 Signed
               </Button>
               <Button
-                className={`uppercase ${type == ESCROW_FILTER_TYPE.ALL ? "!bg-[#00D54B]" : ""
+                className={`uppercase ${type == ESCROW_FILTER_TYPE.ALL ? "!bg-[#EB00FF]" : ""
                   }`}
                 colorScheme="green"
                 variant={"outline"}

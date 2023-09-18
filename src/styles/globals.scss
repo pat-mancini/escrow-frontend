@@ -129,6 +129,11 @@ a {
   src: url('../assets/fonts/SFPRODISPLAYREGULAR.OTF');
 }
 
+@font-face {
+  font-family: UnitedKingdomFont;
+  src: url('../assets/fonts/United_Kingdom.otf');
+}
+
 .font-light {
   font-family: "Agrandir-Light";
 }
@@ -147,6 +152,10 @@ a {
 
 .font-sfpro-regular {
   font-family: "SfProDisplayRegular";
+}
+
+.font-united-kingdom-regular {
+  font-family: "UnitedKingdomFont";
 }
 
 .background-img {
@@ -240,7 +249,7 @@ a {
 .mobile-button:before,
 .mobile-button:after,
 .mobile-button span {
-  background-color: #00D54B;
+  background-color: #EB00FF;
   -webkit-transition: all ease 0.3s;
   -moz-transition: all ease 0.3s;
   transition: all ease 0.3s;
@@ -272,9 +281,10 @@ a {
   width: 100%;
   left: 0;
   top: 60%;
+
   -webkit-transform-origin: 50% 50%;
   -ms-transform-origin: 50% 50%;
-  transform-origin: 50% 50%;
+  transform-origin: 50% 50%;  
 }
 
 .mobile-button span {
@@ -313,6 +323,7 @@ a {
   -webkit-transform: rotate3d(0, 0, 1, -45deg);
   -moz-transform: rotate3d(0, 0, 1, -45deg);
   transform: rotate3d(0, 0, 1, -45deg);
+  top: 38%;
 }
 
 .escrow-list {
@@ -335,7 +346,7 @@ a {
 
 .show-menu {
   position: absolute;
-  background-color: #00D54B;
+  background-color: #EB00FF;
   top: 0;
   left: 0;
   right: 0;
@@ -347,9 +358,9 @@ a {
 }
 
 .box-shadow-1 {
-  text-shadow: 3px 8px 18px #00D54B;
+  text-shadow: 3px 8px 18px #EB00FF;
 }
 
 .box-shadow-2 {
-  text-shadow: 3px -8px 18px #00D54B;
+  text-shadow: 3px -8px 18px #EB00FF;
 }

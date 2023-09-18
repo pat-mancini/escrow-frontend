@@ -222,7 +222,7 @@ export default function Transaction() {
               </HStack>
               <HStack justifyContent={"space-between"}>
                 <Button
-                  className={`uppercase hover:text-black ${roleType == 1 ? "!bg-[#00D54B] !text-black" : ""
+                  className={`uppercase hover:text-black ${roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
                     }`}
                   variant={"outline"}
                   colorScheme="green"
@@ -234,7 +234,7 @@ export default function Transaction() {
                   Payee
                 </Button>
                 <Button
-                  className={`uppercase hover:text-black ${roleType == 2 ? "!bg-[#00D54B] !text-black" : ""
+                  className={`uppercase hover:text-black ${roleType == 2 ? "!bg-[#EB00FF] !text-black" : ""
                     }`}
                   variant={"outline"}
                   colorScheme="green"
@@ -293,8 +293,8 @@ export default function Transaction() {
                 />
               </HStack>
               <Input
-                backgroundColor={"#00D54B"}
-                borderColor={"#00D54B"}
+                backgroundColor={"#EB00FF"}
+                borderColor={"#EB00FF"}
                 color={"black"}
                 textAlign={"right"}
                 prefix="abcdef"
@@ -303,14 +303,14 @@ export default function Transaction() {
               />
               <HStack justifyContent={"space-between"} mt={"-4px"}>
                 <HStack>
-                  <Text fontSize={"xs"} className="text-[#00D54B] font-bold">
+                  <Text fontSize={"xs"} className="text-[#EB00FF] font-bold">
                     Middleman Fee 2.5%
                   </Text>
                   <PopView
                     title={"Currency"}
                     fontSize={16}
                     ml="-12px"
-                    color="#00D54B"
+                    color="#EB00FF"
                     contents={"Currently our services fee is 2.5%"}
                     placement="right"
                   />
@@ -319,7 +319,7 @@ export default function Transaction() {
                   fontSize={"xs"}
                   className={`font-bold ${totalAmount > 0 ? "box-shadow-1" : ""
                     }`}
-                  color={"#00D54B"}
+                  color={"#EB00FF"}
                 >
                   ${numberWithCommas(feeAmount)}
                 </Text>
@@ -332,7 +332,7 @@ export default function Transaction() {
                   fontSize={"xs"}
                   className={`font-bold  ${totalAmount > 0 ? "box-shadow-2" : ""
                     }`}
-                  color={"#00D54B"}
+                  color={"#EB00FF"}
                 >
                   ${numberWithCommas(totalAmount)}
                 </Text>

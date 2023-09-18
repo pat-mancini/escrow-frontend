@@ -136,16 +136,16 @@ export default function EscrowInfoPage() {
               <HStack justifyContent={"space-between"} className="h-[80px]" alignItems={"baseline"}>
                 <VStack className="relative w-[48%]" alignItems={"end"}>
                   <Text className="uppercase border-[1px] rounded-lg w-full text-center pt-[10px] pb-[6px]" fontSize={"20px"}>Payee</Text>
-                  {roleType == 1 && (<><FaCheckCircle className="absolute right-[10px] top-[-16px]" color="#00D54B" size={20} />
-                    <Text className="uppercase pr-[8px]" fontSize={"14px"} color="#00D54B">payee has signed</Text></>)}
+                  {roleType == 1 && (<><FaCheckCircle className="absolute right-[10px] top-[-16px]" color="#EB00FF" size={20} />
+                    <Text className="uppercase pr-[8px]" fontSize={"14px"} color="#EB00FF">payee has signed</Text></>)}
                 </VStack>
                 <VStack className="relative w-[48%]" alignItems={"end"}>
                   <Text className="uppercase border-[1px] rounded-lg w-full text-center pt-[10px] pb-[6px]" fontSize={"20px"}>Provider</Text>
-                  {roleType == 2 && (<><FaCheckCircle className="absolute right-[10px] top-[-16px]" color="#00D54B" size={20} />
-                    <Text className="uppercase pr-[8px]" fontSize={"14px"} color="#00D54B">provider has signed</Text></>)}
+                  {roleType == 2 && (<><FaCheckCircle className="absolute right-[10px] top-[-16px]" color="#EB00FF" size={20} />
+                    <Text className="uppercase pr-[8px]" fontSize={"14px"} color="#EB00FF">provider has signed</Text></>)}
                 </VStack>
-                {/* <Button className={`uppercase ${roleType == 1 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Payee</Button>
-                <Button className={`uppercase ${roleType == 2 ? "!bg-[#00D54B]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Provider</Button> */}
+                {/* <Button className={`uppercase ${roleType == 1 ? "!bg-[#EB00FF]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Payee</Button>
+                <Button className={`uppercase ${roleType == 2 ? "!bg-[#EB00FF]" : ""}`} variant={"outline"} colorScheme="green" paddingTop={"8px"} width={60} height={14}>Provider</Button> */}
               </HStack>
             </VStack>
 
@@ -158,7 +158,7 @@ export default function EscrowInfoPage() {
               <Text className="uppercase" fontSize={"2xl"}>Amount(USDC ERC20)</Text>
               <InputGroup>
                 <InputLeftElement className="rounded-tl-md rounded-bl-md" pointerEvents='none' backgroundColor={"gray.500"} fontSize='1.2em'>$</InputLeftElement>
-                <Input backgroundColor={"#00D54B"} borderColor={"#00D54B"} color={"black"} textAlign={"right"} prefix="$" value={usdEscrowAmount} onChange={(e) => setUsdEscrowAmount(e.target.value)} readOnly />
+                <Input backgroundColor={"#EB00FF"} borderColor={"#EB00FF"} color={"black"} textAlign={"right"} prefix="$" value={usdEscrowAmount} onChange={(e) => setUsdEscrowAmount(e.target.value)} readOnly />
               </InputGroup>
             </VStack>
 

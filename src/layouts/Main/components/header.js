@@ -1,12 +1,28 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { Box, Button, Container, Flex, HStack, IconButton, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Spacer, Text, VStack, Wrap } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Container,
+  Flex,
+  HStack,
+  IconButton,
+  Popover,
+  PopoverArrow,
+  PopoverBody,
+  PopoverContent,
+  PopoverTrigger,
+  Spacer,
+  Text,
+  VStack,
+  Wrap,
+} from "@chakra-ui/react";
 import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
-import Logo from "@/assets/images/logo.png"
+import Logo from "@/assets/images/logo.png";
 import Image from "next/image";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
-import { InjectedConnector } from 'wagmi/connectors/injected'
+import { InjectedConnector } from "wagmi/connectors/injected";
 
 const Header = () => {
   const { address, isConnected } = useAccount();
@@ -26,92 +42,207 @@ const Header = () => {
     if (isConnected == false) {
       connect();
     }
-    setPath(router.route)
-  }, [])
+    setPath(router.route);
+  }, []);
 
   return (
     <div className="header w-full">
-      <Flex className="container mx-auto uppercase pt-[20px] relative px-[16px] lg:px-0" color="white" fontSize="2xl">
+      <Flex
+        className="container mx-auto uppercase pt-[20px] relative px-[16px] lg:px-0"
+        color="white"
+        fontSize="2xl"
+      >
         <HStack paddingRight={12} onClick={() => router.push("/")}>
-          <Image src={Logo} alt="Logo" className="mt-[-10px]" />
-          <Text className="font-heavy cursor-pointer" >Middleman</Text>
+          <Image src={Logo} alt="Logo" className="w-[40px]" />
+          <Text className="font-united-kingdom-regular cursor-pointer">
+            Escrow
+          </Text>
         </HStack>
-        <HStack display={{ base: 'none', lg: 'flex' }}>
-          <HStack spacing={12}>
+        <HStack display={{ base: "none", lg: "flex" }}>
+          <HStack spacing={12} className="mt-[4px]" fontSize={"22px"}>
             <Link href={"/"}>
-              <Text className="font-heavy cursor-pointer hover:text-[#00D54B] hover:underline">Home</Text>
+              <Text
+                className="font-light cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
+                fontWeight={600}
+              >
+                Home
+              </Text>
             </Link>
             <Link href={"/faq"}>
-              <Text className="font-heavy cursor-pointer hover:text-[#00D54B] hover:underline">FAQ</Text>
+              <Text
+                className="font-light cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
+                fontWeight={600}
+              >
+                Faq
+              </Text>
             </Link>
             <Link href={"/support"}>
-              <Text className="font-heavy cursor-pointer hover:text-[#00D54B] hover:underline">Support</Text>
+              <Text
+                className="font-light cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
+                fontWeight={600}
+              >
+                Support
+              </Text>
             </Link>
           </HStack>
         </HStack>
         <Spacer />
 
-        <HStack spacing={6} display={{ base: 'none', lg: 'flex' }}>
-          <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={30} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          {isConnected == false ? (<Button className={`uppercase`} variant={"outline"} borderRadius={"10px"} colorScheme="green" paddingTop={"8px"} width={40} height={12} onClick={() => connect()}>
-            Connect
-          </Button>) :
-            (
-              <Flex as='div' className="!border-[#00D54B]" border={"2px"} width={40} height={12} borderRadius={"full"} alignItems={"center"}>
-                <Popover>
-                  <PopoverTrigger>
-                    <IconButton _hover={{
-                      boxShadow: "0px 0px 26px 10px rgba(0, 213, 75, 0.8)"
-                    }} className="!bg-[#00D54B]" icon={<FaWallet color="white" />} marginLeft={"2px"} fontSize={20} borderRadius={"full"}></IconButton>
-                  </PopoverTrigger>
-                  <PopoverContent bgColor={"black"} width={"120px"} borderRadius={"16px"}>
-                    <PopoverArrow bgColor={"black"} />
-                    <PopoverBody className="lowercase" padding={0}>
-                      <Button width={"full"} borderRadius={"16px"} borderBottomRadius={0} colorScheme="green" variant={"ghost"} onClick={() => disconnect()}>Disconnect</Button>
-                      <div className="w-full h-[1px] bg-white" />
-                      <Button width={"full"} borderRadius={"16px"} borderTopRadius={0} colorScheme="green" variant={"ghost"} onClick={() => router.push("/escrows")}>Escrows</Button>
-                    </PopoverBody>
-                  </PopoverContent>
-                </Popover>
-                <Text className="font-light pt-[4px] pl-[8px]" fontSize={"18px"} >...{address.slice(-4)}</Text>
-              </Flex>)}
+        <HStack spacing={6} display={{ base: "none", lg: "flex" }}>
+          <IconButton
+            aria-label="Telegram"
+            icon={<FaTelegram />}
+            fontSize={30}
+            colorScheme="whiteAlpha"
+            backgroundColor="transparent"
+          />
+          <IconButton
+            aria-label="Twitter"
+            icon={<FaTwitter />}
+            fontSize={30}
+            colorScheme="whiteAlpha"
+            backgroundColor="transparent"
+          />
+          {isConnected == false ? (
+            <Button
+              className={`uppercase`}
+              variant={"outline"}
+              borderRadius={"10px"}
+              colorScheme="green"
+              paddingTop={"8px"}
+              width={40}
+              height={12}
+              onClick={() => connect()}
+            >
+              Connect
+            </Button>
+          ) : (
+            <Flex
+              as="div"
+              className="!border-[#EB00FF]"
+              border={"2px"}
+              width={40}
+              height={12}
+              borderRadius={"full"}
+              alignItems={"center"}
+            >
+              <Popover>
+                <PopoverTrigger>
+                  <IconButton
+                    _hover={{
+                      boxShadow: "0px 0px 26px 10px rgba(0, 213, 75, 0.8)",
+                    }}
+                    className="!bg-[#EB00FF]"
+                    icon={<FaWallet color="white" />}
+                    marginLeft={"2px"}
+                    fontSize={20}
+                    borderRadius={"full"}
+                  ></IconButton>
+                </PopoverTrigger>
+                <PopoverContent
+                  bgColor={"black"}
+                  width={"120px"}
+                  borderRadius={"16px"}
+                >
+                  <PopoverArrow bgColor={"black"} />
+                  <PopoverBody className="lowercase" padding={0}>
+                    <Button
+                      width={"full"}
+                      borderRadius={"16px"}
+                      borderBottomRadius={0}
+                      colorScheme="green"
+                      variant={"ghost"}
+                      onClick={() => disconnect()}
+                    >
+                      Disconnect
+                    </Button>
+                    <div className="w-full h-[1px] bg-white" />
+                    <Button
+                      width={"full"}
+                      borderRadius={"16px"}
+                      borderTopRadius={0}
+                      colorScheme="green"
+                      variant={"ghost"}
+                      onClick={() => router.push("/escrows")}
+                    >
+                      Escrows
+                    </Button>
+                  </PopoverBody>
+                </PopoverContent>
+              </Popover>
+              <Text className="font-light pt-[4px] pl-[8px]" fontSize={"18px"}>
+                ...{address.slice(-4)}
+              </Text>
+            </Flex>
+          )}
         </HStack>
 
         <Box
-          className={`mobile-button ${menuOpen ? "active" : ""}`} display={{ base: "block", lg: "none" }}
+          className={`mobile-button ${menuOpen ? "active" : ""}`}
+          display={{ base: "block", lg: "none" }}
           onClick={() => onMenuClicked()}
         >
           <span></span>
         </Box>
-
       </Flex>
 
       <div className={`${menuOpen ? "show-menu" : "hide-menu"} relative z-50`}>
         <div
-          className={`mobile-button  ${menuOpen ? "active" : ""
-            }`}
+          className={`mobile-button  ${menuOpen ? "active" : ""}`}
           onClick={() => onMenuClicked()}
         >
           <span></span>
         </div>
-        <VStack mt={"100px"} color={"white"}>
+        <VStack mt={"100px"} color={"white"} gap={'24px'}>
           <Link href={"/"}>
-            <Text className={`font-heavy cursor-pointer ${path == "/" ? "text-black underline" : ""}`} fontSize={"32px"} >Home</Text>
+            <Text
+              className={`font-heavy cursor-pointer ${
+                path == "/" ? "text-black underline" : ""
+              }`}
+              fontSize={"32px"}
+            >
+              Home
+            </Text>
           </Link>
           <Link href={"/faq"}>
-            <Text className={`font-heavy cursor-pointer ${path == "/faq" ? "text-black underline" : ""}`} fontSize={"32px"}>FAQ</Text>
+            <Text
+              className={`font-heavy cursor-pointer ${
+                path == "/faq" ? "text-black underline" : ""
+              }`}
+              fontSize={"32px"}
+            >
+              FAQ
+            </Text>
           </Link>
           <Link href={"/support"}>
-            <Text className={`font-heavy cursor-pointer ${path == "/support" ? "text-black underline" : ""}`} fontSize={"32px"}>Support</Text>
+            <Text
+              className={`font-heavy cursor-pointer ${
+                path == "/support" ? "text-black underline" : ""
+              }`}
+              fontSize={"32px"}
+            >
+              Support
+            </Text>
           </Link>
         </VStack>
         <HStack justifyContent={"center"} mt={"32px"} gap={"32px"}>
-          <IconButton aria-label="Telegram" icon={<FaTelegram />} fontSize={50} colorScheme="whiteAlpha" backgroundColor="transparent" />
-          <IconButton aria-label="Twitter" icon={<FaTwitter />} fontSize={50} colorScheme="whiteAlpha" backgroundColor="transparent" />
+          <IconButton
+            aria-label="Telegram"
+            icon={<FaTelegram />}
+            fontSize={40}
+            colorScheme="whiteAlpha"
+            backgroundColor="transparent"
+          />
+          <IconButton
+            aria-label="Twitter"
+            icon={<FaTwitter />}
+            fontSize={40}
+            colorScheme="whiteAlpha"
+            backgroundColor="transparent"
+          />
         </HStack>
       </div>
-    </div >
+    </div>
   );
 };
 

@@ -341,7 +341,7 @@ export default function TrackingPage() {
             {steps.map((step, index) => (
               <Text
                 key={index}
-                color={`${activeStep <= index ? "white" : "#00D54B"}}`}
+                color={`${activeStep <= index ? "white" : "#EB00FF"}}`}
               >
                 {step.caption}
               </Text>
@@ -365,7 +365,7 @@ export default function TrackingPage() {
                   </StepIndicator>
                   <StepSeparator
                     _horizontal={{ ml: "0" }}
-                    className="!bg-[#00D54B]"
+                    className="!bg-[#EB00FF]"
                   />
                 </Step>
               ))}
@@ -418,7 +418,7 @@ export default function TrackingPage() {
                         <PopView title={"Confirming delivery"} contents={"In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"} placement="right" />
                       </div>
                     </HStack>
-                    <Text className="uppercase" color={'#00D54B'} fontSize={'12px'}>SIGNEES 1/2 </Text>
+                    <Text className="uppercase" color={'#EB00FF'} fontSize={'12px'}>SIGNEES 1/2 </Text>
                   </>
                 )}
             </VStack>
@@ -466,7 +466,7 @@ export default function TrackingPage() {
                       <PopView title={"Confirming delivery"} contents={"In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"} placement="right" />
                     </div>
                   </HStack>
-                  <Text className="uppercase" color={'#00D54B'} fontSize={'12px'}>{escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED ? "SIGNEES 1/2" : "SIGNEES 0/2"} </Text>
+                  <Text className="uppercase" color={'#EB00FF'} fontSize={'12px'}>{escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED ? "SIGNEES 1/2" : "SIGNEES 0/2"} </Text>
                 </>
               )}
             </VStack>
@@ -508,7 +508,7 @@ export default function TrackingPage() {
                 <Text className="uppercase" color={"white"} width={"140px"}>
                   Transaction &nbsp;&nbsp;#
                 </Text>
-                <Text color={"#00D54B"}>{track_id}</Text>
+                <Text color={"#EB00FF"}>{track_id}</Text>
               </HStack>
             </VStack>
           </VStack>
