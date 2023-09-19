@@ -84,6 +84,7 @@ export default function TrackingPage() {
     count: steps.length,
   });
 
+  const scrollRef = useRef(null);
   const copyToClipBoard = (info) => {
     storeToClipBoard(info);
     toast.info("Copy to clipboard", {
@@ -239,21 +240,28 @@ export default function TrackingPage() {
         switch (escrowInfo[4]) {
           case ESCROW_STATUS.CREATED:
             setActiveStep(1);
+            scrollRef.current.scrollLeft = 0;
             break;
           case ESCROW_STATUS.CONNECTOR_SIGNED:
           case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
+            scrollRef.current.scrollLeft = 320;
+            
             break;
           case ESCROW_STATUS.SIGNER_DELIVERED:
           case ESCROW_STATUS.DELIVERED:
             setActiveStep(3);
+            scrollRef.current.scrollLeft = 640;
             break;
           case ESCROW_STATUS.RELEASED:
             setActiveStep(4);
+            scrollRef.current.scrollLeft = 980;
             break;
           default:
             setActiveStep(0);
-        }
+            scrollRef.current.scrollLeft = 0;
+        }        
+        
         if (escrowInfo[5] == ESCROW_TYPE.BUY) {
           if (address == escrowInfo[0]) {
             //buyer is onwer
@@ -362,190 +370,200 @@ export default function TrackingPage() {
     } else {
       return (
         <>
-          <HStack
-            width={"full"}
-            className="flex justify-between !pr-[20px]"
-            marginTop={"40px"}            
-          >
-            {steps.map((step, index) => (
-              <Text
-                className="font-united-kingdom-regular"
-                key={index}
-                color={`${activeStep <= index ? "white" : "#EB00FF"}}`}
+          <Box className="w-full overflow-x-auto" ref={scrollRef}>
+            <Box className="w-max-[1200px] sm:w-max-[968px] min-w-[1200px] sm:min-w-[968px] ml-[80px] mr-[60px] sm:mx-0">
+              <HStack
+                width={"full"}
+                className="flex justify-between !pr-[20px]"
+                marginTop={"40px"}
               >
-                {step.caption}
-              </Text>
-            ))}
-          </HStack>
-          <Stack marginLeft={"82px"} marginRight={"102px"}>
-            <Stepper
-              className="w-full"
-              gap={"0"}
-              colorScheme="green"
-              index={activeStep}
-            >
-              {steps.map((step, index) => (
-                <Step key={index} gap={"0"}>
-                  <StepIndicator>
-                    <StepStatus
-                      complete={<FaCheckCircle />}
-                      incomplete={<FaCheck />}
-                      active={<FaCheck />}
-                    />
-                  </StepIndicator>
-                  <StepSeparator
-                    _horizontal={{ ml: "0" }}
-                    className="!bg-[#EB00FF]"
-                  />
-                </Step>
-              ))}
-            </Stepper>
-          </Stack>
-          <HStack
-            width={"full"}
-            className="flex justify-between"
-            marginTop={"20px"}
-            alignItems={"baseline"}
-          >
-            <VStack>
-              <Text
-                className="border-white border-[1px] font-light p-4"
-                fontSize={"13px"}
-                borderRadius={"10px"}
-                width={"200px"}
-                color={"white"}
-              >
-                {steps[0].caution}
-              </Text>
-            </VStack>
-            <VStack>
-              <Text
-                className="border-white border-[1px] font-light p-4"
-                fontSize={"13px"}
-                borderRadius={"10px"}
-                width={"190px"}
-                color={"white"}
-              >
-                {steps[1].caution}
-              </Text>
-              {escrowInfo[4] == ESCROW_STATUS.CONNECTOR_SIGNED &&
-                trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
-                  <>
-                    <HStack className="relative mt-[12px]">
-                      <Button
-                        isLoading={isLoading}
-                        className={`uppercase`}
-                        variant={"outline"}
-                        colorScheme="green"
-                        borderRadius={"full"}
-                        fontSize={"12px"}
-                        paddingTop={"4px"}
-                        onClick={() => onClickConfirmDeliver()}
-                      >
-                        Confirm delivery
-                      </Button>
-                      <div className="absolute right-[-32px]">
-                        <PopView
-                          title={"Confirming delivery"}
-                          contents={
-                            "In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"
-                          }
-                          placement="right"
-                        />
-                      </div>
-                    </HStack>
-                    <Text
-                      className="uppercase"
-                      color={"#EB00FF"}
-                      fontSize={"12px"}
-                    >
-                      SIGNEES 1/2{" "}
-                    </Text>
-                  </>
-                )}
-            </VStack>
-            <VStack>
-              <Text
-                className="border-white border-[1px] font-light p-4"
-                fontSize={"13px"}
-                borderRadius={"10px"}
-                width={"220px"}
-                color={"white"}
-              >
-                {steps[2].caution}
-              </Text>
-              {(escrowInfo[4] == ESCROW_STATUS.SIGNED_BOTH ||
-                escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED) && (
-                <>
-                  <HStack className="relative mt-[12px]">
-                    <Button
-                      isLoading={isLoading}
-                      className={`uppercase`}
-                      variant={"outline"}
-                      colorScheme="green"
-                      borderRadius={"full"}
-                      fontSize={"12px"}
-                      paddingTop={"4px"}
-                      isDisabled={
-                        escrowInfo[5] == ESCROW_TYPE.BUY
-                          ? escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED &&
-                            trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER
-                          : escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED &&
-                            trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER
-                      }
-                      onClick={() => {
-                        if (escrowInfo[5] == ESCROW_TYPE.BUY) {
-                          if (trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER) {
-                            onClickConfirmFinalise();
-                          } else {
-                            onClickSignerConfirmFinalise();
-                          }
-                        } else {
-                          if (trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER) {
-                            onClickSignerConfirmFinalise();
-                          } else {
-                            onClickConfirmFinalise();
-                          }
-                        }
-                      }}
-                    >
-                      {finalizeText()}
-                    </Button>
-                    <div className="absolute right-[-32px]">
-                      <PopView
-                        title={"Confirming delivery"}
-                        contents={
-                          "In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"
-                        }
-                        placement="right"
-                      />
-                    </div>
-                  </HStack>
+                {steps.map((step, index) => (
                   <Text
-                    className="uppercase"
-                    color={"#EB00FF"}
-                    fontSize={"12px"}
+                    className={`font-united-kingdom-regular step-${index}`}
+                    key={index}
+                    color={`${activeStep <= index ? "white" : "#EB00FF"}}`}
                   >
-                    {escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED
-                      ? "SIGNEES 1/2"
-                      : "SIGNEES 0/2"}{" "}
+                    {step.caption}
                   </Text>
-                </>
-              )}
-            </VStack>
-            <VStack>
-              <Text
-                className="border-white border-[1px] font-light p-4"
-                fontSize={"13px"}
-                borderRadius={"10px"}
-                width={"240px"}
-                color={"white"}
+                ))}
+              </HStack>
+              <Stack marginLeft={"82px"} marginRight={"102px"}>
+                <Stepper
+                  className="w-full"
+                  gap={"0"}
+                  colorScheme="green"
+                  index={activeStep}
+                >
+                  {steps.map((step, index) => (
+                    <Step key={index} className={`step-${index}`} gap={"0"}>
+                      <StepIndicator className="bg-black">
+                        <StepStatus                          
+                          complete={<FaCheckCircle />}
+                          incomplete={<FaCheck />}
+                          active={<FaCheck />}
+                        />
+                      </StepIndicator>
+                      <StepSeparator
+                        _horizontal={{ ml: "0" }}
+                        className="!bg-[#EB00FF]"
+                      />
+                    </Step>
+                  ))}
+                </Stepper>
+              </Stack>
+              <HStack
+                width={"full"}
+                className="flex justify-between"
+                marginTop={"20px"}
+                alignItems={"baseline"}
               >
-                {steps[3].caution}
-              </Text>
-              {showReleaseButton()}
-            </VStack>
-          </HStack>
+                <VStack>
+                  <Text
+                    className="border-white border-[1px] font-light p-4"
+                    fontSize={"13px"}
+                    borderRadius={"10px"}
+                    width={"200px"}
+                    color={"white"}
+                  >
+                    {steps[0].caution}
+                  </Text>
+                </VStack>
+                <VStack>
+                  <Text
+                    className="border-white border-[1px] font-light p-4"
+                    fontSize={"13px"}
+                    borderRadius={"10px"}
+                    width={"190px"}
+                    color={"white"}
+                  >
+                    {steps[1].caution}
+                  </Text>
+                  {escrowInfo[4] == ESCROW_STATUS.CONNECTOR_SIGNED &&
+                    trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
+                      <>
+                        <HStack className="relative mt-[12px]">
+                          <Button
+                            isLoading={isLoading}
+                            className={`uppercase`}
+                            variant={"outline"}
+                            colorScheme="green"
+                            borderRadius={"full"}
+                            fontSize={"12px"}
+                            paddingTop={"4px"}
+                            onClick={() => onClickConfirmDeliver()}
+                          >
+                            Confirm delivery
+                          </Button>
+                          <div className="absolute right-[-32px]">
+                            <PopView
+                              title={"Confirming delivery"}
+                              contents={
+                                "In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"
+                              }
+                              placement="right"
+                            />
+                          </div>
+                        </HStack>
+                        <Text
+                          className="uppercase"
+                          color={"#EB00FF"}
+                          fontSize={"12px"}
+                        >
+                          SIGNEES 1/2{" "}
+                        </Text>
+                      </>
+                    )}
+                </VStack>
+                <VStack>
+                  <Text
+                    className="border-white border-[1px] font-light p-4"
+                    fontSize={"13px"}
+                    borderRadius={"10px"}
+                    width={"220px"}
+                    color={"white"}
+                  >
+                    {steps[2].caution}
+                  </Text>
+                  {(escrowInfo[4] == ESCROW_STATUS.SIGNED_BOTH ||
+                    escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED) && (
+                    <>
+                      <HStack className="relative mt-[12px]">
+                        <Button
+                          isLoading={isLoading}
+                          className={`uppercase`}
+                          variant={"outline"}
+                          colorScheme="green"
+                          borderRadius={"full"}
+                          fontSize={"12px"}
+                          paddingTop={"4px"}
+                          isDisabled={
+                            escrowInfo[5] == ESCROW_TYPE.BUY
+                              ? escrowInfo[4] ==
+                                  ESCROW_STATUS.SIGNER_DELIVERED &&
+                                trakingStatus == TRAKING_STATUS.WALLET_IS_SIGNER
+                              : escrowInfo[4] ==
+                                  ESCROW_STATUS.SIGNER_DELIVERED &&
+                                trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER
+                          }
+                          onClick={() => {
+                            if (escrowInfo[5] == ESCROW_TYPE.BUY) {
+                              if (
+                                trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER
+                              ) {
+                                onClickConfirmFinalise();
+                              } else {
+                                onClickSignerConfirmFinalise();
+                              }
+                            } else {
+                              if (
+                                trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER
+                              ) {
+                                onClickSignerConfirmFinalise();
+                              } else {
+                                onClickConfirmFinalise();
+                              }
+                            }
+                          }}
+                        >
+                          {finalizeText()}
+                        </Button>
+                        <div className="absolute right-[-32px]">
+                          <PopView
+                            title={"Confirming delivery"}
+                            contents={
+                              "In order to confirm delivery both parties must sign the delivery of the terms executed in the agreement"
+                            }
+                            placement="right"
+                          />
+                        </div>
+                      </HStack>
+                      <Text
+                        className="uppercase"
+                        color={"#EB00FF"}
+                        fontSize={"12px"}
+                      >
+                        {escrowInfo[4] == ESCROW_STATUS.SIGNER_DELIVERED
+                          ? "SIGNEES 1/2"
+                          : "SIGNEES 0/2"}{" "}
+                      </Text>
+                    </>
+                  )}
+                </VStack>
+                <VStack>
+                  <Text
+                    className="border-white border-[1px] font-light p-4"
+                    fontSize={"13px"}
+                    borderRadius={"10px"}
+                    width={"240px"}
+                    color={"white"}
+                  >
+                    {steps[3].caution}
+                  </Text>
+                  {showReleaseButton()}
+                </VStack>
+              </HStack>
+            </Box>
+          </Box>
           <Chat
             roomID={track_id}
             isSupportEnabled={
@@ -572,11 +590,11 @@ export default function TrackingPage() {
     <MainFrame showBackend={false}>
       <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"1000px"} marginBottom={"80px"}>
-          <VStack alignItems={"left"}>
+          <VStack alignItems={"left"} className="overflow-hidden">
             <VStack alignItems={"left"}>
               <HStack color={"white"}>
                 <Text
-                  className="font-united-kingdom-regular"
+                  className="font-united-kingdom-regular min-w-[170px]"
                   width={"170px"}
                   textAlign={"right"}
                 >
@@ -593,13 +611,13 @@ export default function TrackingPage() {
               </HStack>
               <HStack>
                 <Text
-                  className="uppercase font-united-kingdom-regular"
+                  className="uppercase font-united-kingdom-regular min-w-[170px]"
                   color={"white"}
                   width={"170px"}
                 >
                   Transaction &nbsp;&nbsp;#
                 </Text>
-                <Text className="" color={"#EB00FF"}>
+                <Text className="overflow-hidden text-ellipsis whitespace-nowrap" color={"#EB00FF"}>
                   {track_id}
                 </Text>
               </HStack>
