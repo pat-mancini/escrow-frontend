@@ -71,7 +71,7 @@ export default function Transaction() {
         .pow(TOKEN_DECIMAL)
         .multipliedBy(totalAmountInValue)
         .toFixed();
-      
+
       const approveConfig = await prepareWriteContract({
         address: TOKEN_ADDR,
         abi: XToken,
@@ -207,7 +207,7 @@ export default function Transaction() {
   return (
     <MainFrame showBackend={false}>
       <div className="main-content pt-[40px] overflow-auto">
-        <Container maxWidth={"530px"}>
+        <Container maxWidth={"530px"} marginBottom={"80px"}>
           <VStack
             color={"white"}
             spacing={"24px"}
@@ -216,11 +216,12 @@ export default function Transaction() {
           >
             <VStack alignItems={"left"}>
               <HStack>
+                
                 <Text
-                  className="uppercase font-heavy"
+                  className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
-                  *Role
+                  <span className="font-heavy">*</span>Role
                 </Text>
                 <PopView
                   title={"Roles"}
@@ -231,19 +232,6 @@ export default function Transaction() {
                 />
               </HStack>
               <HStack justifyContent={"space-between"}>
-                <Button
-                  className={`uppercase hover:text-black ${
-                    roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
-                  }`}
-                  variant={"outline"}
-                  colorScheme="green"
-                  paddingTop={"8px"}
-                  width={60}
-                  height={14}
-                  onClick={() => setRoletype(1)}
-                >
-                  Payee
-                </Button>
                 <Button
                   className={`uppercase hover:text-black ${
                     roleType == 2 ? "!bg-[#EB00FF] !text-black" : ""
@@ -257,12 +245,25 @@ export default function Transaction() {
                 >
                   Provider
                 </Button>
+                <Button
+                  className={`uppercase hover:text-black ${
+                    roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
+                  }`}
+                  variant={"outline"}
+                  colorScheme="green"
+                  paddingTop={"8px"}
+                  width={60}
+                  height={14}
+                  onClick={() => setRoletype(1)}
+                >
+                  Payee
+                </Button>
               </HStack>
             </VStack>
 
             <VStack alignItems={"left"}>
               <Text
-                className="uppercase font-heavy"
+                className="uppercase font-united-kingdom-regular"
                 fontSize={{ base: "xs", md: "xl" }}
               >
                 Escrow Description
@@ -291,10 +292,10 @@ export default function Transaction() {
             <VStack alignItems={"left"}>
               <HStack>
                 <Text
-                  className="uppercase font-heavy"
+                  className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
-                  *Amount &nbsp;(&nbsp;USDC ERC20&nbsp;)
+                  <span className="font-heavy">*</span>Amount &nbsp;(&nbsp;USDC ERC20&nbsp;)
                 </Text>
                 <PopView
                   title={"Currency"}
@@ -356,7 +357,7 @@ export default function Transaction() {
             <VStack alignItems={"left"}>
               <HStack>
                 <Text
-                  className="uppercase font-heavy"
+                  className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
                   Transaction Id
@@ -390,7 +391,7 @@ export default function Transaction() {
             {escrowLink != "" && (
               <VStack alignItems={"left"}>
                 <Text
-                  className="uppercase font-heavy"
+                  className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
                   Escrow Link
@@ -409,7 +410,7 @@ export default function Transaction() {
                 </InputGroup>
               </VStack>
             )}
-            <VStack>              
+            <VStack>
               <Button
                 isLoading={isLoading}
                 fontSize={"sm"}
@@ -419,9 +420,6 @@ export default function Transaction() {
                 paddingTop={"8px"}
                 width={60}
                 height={14}
-                // _hover={{
-                //   filter: "drop-shadow(-4px 9px 30px #f00);"
-                // }}
                 onClick={() => {
                   if (transID == "") {
                     onClickGenerateId();

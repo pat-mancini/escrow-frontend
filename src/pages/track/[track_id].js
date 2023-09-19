@@ -52,22 +52,22 @@ const steps = [
   {
     caption: "ESCROW CREATED",
     caution:
-      "Do not share your trnasaction ID with anyone but the party you are doing a transaction with.",
+      "Your escrow has been created, please move to the next step and share your transaction link so both parties can sign the contract.",
   },
   {
     caption: "CONTRACT SIGNED",
     caution:
-      "Do not share your trnasaction ID with anyone but the party you are doing a transaction with.",
+      "One contract has been signed by both parties, all communication must be carried here to avoid loss of funds.",
   },
   {
     caption: "SERVICE DELIVERED",
     caution:
-      "Do not share your trnasaction ID with anyone but the party you are doing a transaction with.",
+      "Contract has been signed, now it's time to fulfill the agreed-upon service or deliver the goods as per the terms. Keep everyone updated on the progress.",
   },
   {
     caption: "FUNDS RELEASED",
     caution:
-      "Do not share your trnasaction ID with anyone but the party you are doing a transaction with.",
+      "Congratulations! Your service has been delivered, and the contract conditions have been met. Now, the funds held in escrow can be released to the appropriate parties.",
   },
 ];
 export default function TrackingPage() {
@@ -364,8 +364,8 @@ export default function TrackingPage() {
         <>
           <HStack
             width={"full"}
-            className="flex justify-between"
-            marginTop={"40px"}
+            className="flex justify-between !pr-[20px]"
+            marginTop={"40px"}            
           >
             {steps.map((step, index) => (
               <Text
@@ -377,7 +377,7 @@ export default function TrackingPage() {
               </Text>
             ))}
           </HStack>
-          <Stack marginLeft={"82px"} marginRight={"82px"}>
+          <Stack marginLeft={"82px"} marginRight={"102px"}>
             <Stepper
               className="w-full"
               gap={"0"}
@@ -423,7 +423,7 @@ export default function TrackingPage() {
                 className="border-white border-[1px] font-light p-4"
                 fontSize={"13px"}
                 borderRadius={"10px"}
-                width={"200px"}
+                width={"190px"}
                 color={"white"}
               >
                 {steps[1].caution}
@@ -469,7 +469,7 @@ export default function TrackingPage() {
                 className="border-white border-[1px] font-light p-4"
                 fontSize={"13px"}
                 borderRadius={"10px"}
-                width={"200px"}
+                width={"220px"}
                 color={"white"}
               >
                 {steps[2].caution}
@@ -538,7 +538,7 @@ export default function TrackingPage() {
                 className="border-white border-[1px] font-light p-4"
                 fontSize={"13px"}
                 borderRadius={"10px"}
-                width={"200px"}
+                width={"240px"}
                 color={"white"}
               >
                 {steps[3].caution}
@@ -571,7 +571,7 @@ export default function TrackingPage() {
   return (
     <MainFrame showBackend={false}>
       <div className="main-content pt-[40px] overflow-auto">
-        <Container maxWidth={"1000px"}>
+        <Container maxWidth={"1000px"} marginBottom={"80px"}>
           <VStack alignItems={"left"}>
             <VStack alignItems={"left"}>
               <HStack color={"white"}>

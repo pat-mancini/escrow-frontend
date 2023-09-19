@@ -59,10 +59,10 @@ const Header = () => {
           </Text>
         </HStack>
         <HStack display={{ base: "none", lg: "flex" }}>
-          <HStack spacing={12} className="mt-[4px]" fontSize={"22px"}>
+          <HStack spacing={12} className="mt-[4px]" fontSize={"20px"}>
             <Link href={"/"}>
               <Text
-                className="font-light cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
+                className="font-united-kingdom-regular cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
                 fontWeight={600}
               >
                 Home
@@ -70,7 +70,7 @@ const Header = () => {
             </Link>
             <Link href={"/faq"}>
               <Text
-                className="font-light cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
+                className="font-united-kingdom-regular cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
                 fontWeight={600}
               >
                 Faq
@@ -78,10 +78,10 @@ const Header = () => {
             </Link>
             <Link href={"/support"}>
               <Text
-                className="font-light cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
+                className="font-united-kingdom-regular cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
                 fontWeight={600}
               >
-                Support
+                Litepaper
               </Text>
             </Link>
           </HStack>
@@ -196,7 +196,7 @@ const Header = () => {
         <VStack mt={"100px"} color={"white"} gap={'24px'}>
           <Link href={"/"}>
             <Text
-              className={`font-heavy cursor-pointer ${
+              className={`font-united-kingdom-regular cursor-pointer ${
                 path == "/" ? "text-black underline" : ""
               }`}
               fontSize={"32px"}
@@ -206,7 +206,7 @@ const Header = () => {
           </Link>
           <Link href={"/faq"}>
             <Text
-              className={`font-heavy cursor-pointer ${
+              className={`font-united-kingdom-regular cursor-pointer ${
                 path == "/faq" ? "text-black underline" : ""
               }`}
               fontSize={"32px"}
@@ -216,12 +216,12 @@ const Header = () => {
           </Link>
           <Link href={"/support"}>
             <Text
-              className={`font-heavy cursor-pointer ${
+              className={`font-united-kingdom-regular cursor-pointer ${
                 path == "/support" ? "text-black underline" : ""
               }`}
               fontSize={"32px"}
             >
-              Support
+              Litepaper
             </Text>
           </Link>
         </VStack>

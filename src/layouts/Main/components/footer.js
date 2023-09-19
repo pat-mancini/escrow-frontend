@@ -11,17 +11,22 @@ const Footer = () => {
           fontSize={{ base: "13px", lg: "14px" }}
           textAlign={"center"}
         >
-          Lorem ipsum is placeholder text commonly used in the graphic print and
-          publishing industries for previewing layouts and visual mockups
+          Escrow is a secure and neutral intermediary platform that holds and
+          disburses funds on behalf of two parties involved in a transaction or
+          service agreement, ensuring a trustworthy and transparent process.
         </Text>
       </Flex>
 
-      <HStack justifyContent={"center"} textColor={'white'}>
+      <HStack justifyContent={"center"} textColor={"white"}>
         <Link href={"/terms_of_service"}>
-          <Text className="underline" fontSize={'14px'}>Terms of service</Text>
+          <Text className="underline" fontSize={"14px"}>
+            Terms of service
+          </Text>
         </Link>
         <Link href={"/privacy_policy"}>
-          <Text className="underline" fontSize={'14px'}>Privacy Policy</Text>
+          <Text className="underline" fontSize={"14px"}>
+            Privacy Policy
+          </Text>
         </Link>
       </HStack>
     </div>
