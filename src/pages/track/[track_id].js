@@ -240,28 +240,28 @@ export default function TrackingPage() {
         switch (escrowInfo[4]) {
           case ESCROW_STATUS.CREATED:
             setActiveStep(1);
-            scrollRef.current.scrollLeft = 0;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 0;
             break;
           case ESCROW_STATUS.CONNECTOR_SIGNED:
           case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
-            scrollRef.current.scrollLeft = 320;
-            
+            if(scrollRef.current != null) scrollRef.current.scrollLeft = 320;
+
             break;
           case ESCROW_STATUS.SIGNER_DELIVERED:
           case ESCROW_STATUS.DELIVERED:
             setActiveStep(3);
-            scrollRef.current.scrollLeft = 640;
+            if(scrollRef.current != null) scrollRef.current.scrollLeft = 640;
             break;
           case ESCROW_STATUS.RELEASED:
             setActiveStep(4);
-            scrollRef.current.scrollLeft = 980;
+            if(scrollRef.current != null) scrollRef.current.scrollLeft = 980;
             break;
           default:
             setActiveStep(0);
             scrollRef.current.scrollLeft = 0;
-        }        
-        
+        }
+
         if (escrowInfo[5] == ESCROW_TYPE.BUY) {
           if (address == escrowInfo[0]) {
             //buyer is onwer
@@ -397,7 +397,7 @@ export default function TrackingPage() {
                   {steps.map((step, index) => (
                     <Step key={index} className={`step-${index}`} gap={"0"}>
                       <StepIndicator className="bg-black">
-                        <StepStatus                          
+                        <StepStatus
                           complete={<FaCheckCircle />}
                           incomplete={<FaCheck />}
                           active={<FaCheck />}
@@ -617,7 +617,10 @@ export default function TrackingPage() {
                 >
                   Transaction &nbsp;&nbsp;#
                 </Text>
-                <Text className="overflow-hidden text-ellipsis whitespace-nowrap" color={"#EB00FF"}>
+                <Text
+                  className="overflow-hidden text-ellipsis whitespace-nowrap"
+                  color={"#EB00FF"}
+                >
                   {track_id}
                 </Text>
               </HStack>
