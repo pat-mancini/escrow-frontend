@@ -16,11 +16,17 @@ import useConversations from "@/custom_hook/useConversation";
 import Avatar from "@/components/Avatar";
 import Conversation from "../Conversation";
 
-export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }) {
+export default function Chat({
+  isChatEnabled,
+  isSupportEnabled,
+  wallet,
+  roomID,
+}) {
   const [webSocket, setWebSocket] = useState(null);
   const [msg, setMsg] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const [isLoading, messages, setMessages, fetchConversations] = useConversations(roomID);
+  const [isLoading, messages, setMessages, fetchConversations] =
+    useConversations(roomID);
 
   useEffect(() => {
     const wsUri = WEB_SOCKET_BASE;
@@ -28,40 +34,40 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }
     socket.onopen = () => {
       console.log("Connected");
       setWebSocket(socket);
-    }
+    };
     socket.onmessage = (ev) => {
       console.log("Received: " + ev.data, "message");
       onMessage(ev.data);
-    }
+    };
 
     socket.onclose = () => {
       console.log("Disconnected");
       socket = null;
       setWebSocket(null);
-    }
+    };
     return () => {
       if (socket) {
         socket.close();
         socket = null;
         setWebSocket(null);
       }
-    }
+    };
   }, [wallet]);
 
   const handleTyping = (mode) => {
     if (mode === "IN") {
-      setIsTyping(true)
+      setIsTyping(true);
     } else {
-      setIsTyping(false)
+      setIsTyping(false);
     }
-  }
+  };
 
   const handleMessage = (msg, userId) => {
-    setMessages(prev => {
+    setMessages((prev) => {
       const item = { content: msg, user_id: userId };
       return [...prev, item];
-    })
-  }
+    });
+  };
 
   const onMessage = useCallback((data) => {
     try {
@@ -91,13 +97,13 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }
       chat_type: "TEXT",
       value: [msg],
       room_id: roomID,
-      user_id: wallet
-    }
+      user_id: wallet,
+    };
     webSocket.send(JSON.stringify(data));
     handleMessage(msg, wallet);
     onFocusChange();
     setMsg("");
-  }
+  };
 
   const onFocusChange = () => {
     const data = {
@@ -105,10 +111,10 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }
       chat_type: "TYPING",
       value: ["OUT"],
       room_id: roomID,
-      user_id: wallet
-    }
-    webSocket.send(JSON.stringify(data))
-  }
+      user_id: wallet,
+    };
+    webSocket.send(JSON.stringify(data));
+  };
 
   const updateFocus = () => {
     if (webSocket != null) {
@@ -117,46 +123,60 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }
         chat_type: "TYPING",
         value: ["IN"],
         room_id: roomID,
-        user_id: wallet
-      }
-      webSocket.send(JSON.stringify(data))
+        user_id: wallet,
+      };
+      webSocket.send(JSON.stringify(data));
     }
-  }
-
+  };
 
   return (
     <VStack marginTop={"32px"}>
-      <HStack>
-        <VStack alignItems={"left"}>
+      <HStack className="flex-wrap">
+        <HStack
+          className="flex-wrap"
+          alignItems={"left"}
+          width={{ base: "100%", sm: "20%" }}
+        >
           <Button
+            width={{ base: "150px", sm: "100%" }}
             isDisabled={!isChatEnabled}
             className={`uppercase`}
             paddingTop={"4px"}
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}
-            onClick={() => { }}
+            onClick={() => {}}
           >
             Chat
           </Button>
           <Button
+            width={{ base: "150px", sm: "100%" }}
             isDisabled={!isSupportEnabled}
             className={`uppercase`}
             paddingTop={"4px"}
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}
-            onClick={() => { }}
+            onClick={() => {}}
           >
             Support
           </Button>
-        </VStack>
-        <Container>
+        </HStack>
+        <Container width={{ base: "100%", sm: "70%" }} padding={0}>
           <Text color={"white"}>Escrow chat</Text>
           <Conversation data={messages} auth={wallet} users={""} />
-          <Text height={"20px"} color={"white"} paddingTop={"4px"}>{isTyping == true && "Typing..."}</Text>
+          <Text height={"20px"} color={"white"} paddingTop={"4px"}>
+            {isTyping == true && "Typing..."}
+          </Text>
           <HStack marginTop={"10px"}>
-            <Input textAlign={"right"} color={"white"} value={msg} onChange={(e) => setMsg(e.target.value)} onBlur={onFocusChange} onFocus={updateFocus} />
+            <Input
+              textAlign={"right"}
+              color={"white"}
+              value={msg}
+              onChange={(e) => setMsg(e.target.value)}
+              onBlur={onFocusChange}
+              onFocus={updateFocus}
+            />
             <Button
               className={`uppercase`}
               variant={"outline"}
@@ -169,5 +189,5 @@ export default function Chat({ isChatEnabled, isSupportEnabled, wallet, roomID }
         </Container>
       </HStack>
     </VStack>
-  )
+  );
 }

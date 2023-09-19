@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import Avatar from "@/components/Avatar";
+import { Box } from "@chakra-ui/react";
 
 function ConversationItem({ right, content, username }) {
     if (right) {
@@ -37,7 +38,7 @@ export default function Conversation({ data, auth, users }) {
     }, [data]);
 
     return (
-        <div className='w-[460px] min-h-[300px] max-h-[300px] p-4 space-y-4 overflow-auto border-white border-[1px] rounded-lg' ref={ref}>
+        <Box width={{base:"100%", md:"460px"}} className='min-h-[300px] max-h-[300px] p-4 space-y-4 overflow-auto border-white border-[1px] rounded-lg' ref={ref}>
             {
                 data.map((item, index) => {
                     return <ConversationItem
@@ -47,6 +48,6 @@ export default function Conversation({ data, auth, users }) {
                         key={index} />
                 })
             }
-        </div>
+        </Box>
     )
 }
