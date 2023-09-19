@@ -138,7 +138,7 @@ export default function Chat({
           width={{ base: "100%", sm: "20%" }}
         >
           <Button
-            width={{ base: "150px", sm: "100%" }}
+            width={{ base: "130px", sm: "100%" }}
             isDisabled={!isChatEnabled}
             className={`uppercase`}
             paddingTop={"4px"}
@@ -150,7 +150,7 @@ export default function Chat({
             Chat
           </Button>
           <Button
-            width={{ base: "150px", sm: "100%" }}
+            width={{ base: "130px", sm: "100%" }}
             isDisabled={!isSupportEnabled}
             className={`uppercase`}
             paddingTop={"4px"}
@@ -178,7 +178,7 @@ export default function Chat({
               onFocus={updateFocus}
             />
             <Button
-              className={`uppercase`}
+              className={`uppercase pt-[6px]`}
               variant={"outline"}
               colorScheme="green"
               onClick={() => submitMessage()}
