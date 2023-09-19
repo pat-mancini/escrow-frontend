@@ -35,7 +35,7 @@ export default function Homepage() {
           <Text
             className="border border-white py-2 rounded-md font-united-kingdom-regular"
             borderRadius={"10px"}
-            fontSize={{ base: "50px", lg: "60px" }}
+            fontSize={{ base: "30px", lg: "60px" }}
             px={{ base: "2", lg: "8" }}
             color={"#EB00FF"}
             marginBottom={"32px"}
