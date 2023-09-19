@@ -42,7 +42,6 @@ import { numberWithCommas, storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
 import { useRouter } from "next/router";
 import CopyPng from "@/assets/images/copy.png";
-import { ethers } from "ethers";
 
 export default function Transaction() {
   const { address } = useAccount();
