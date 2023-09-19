@@ -6,10 +6,10 @@ const Main = ({ children, showBackend }) => {
   return (
     <div
       className={`relative mx-auto w-full ${
-        showBackend == true ? "background-img" : "bg-transparent"
+        showBackend == true ? "bg-transparent" : "bg-black"
       }`}
     >
-      {showBackend == false && <Player />}
+      {showBackend == true && <Player />}
       <Header />
       {children}
       <Footer />

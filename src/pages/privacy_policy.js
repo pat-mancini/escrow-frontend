@@ -12,7 +12,9 @@ export default function TermsOfService() {
         gap={"20px"}
       >
         <Container marginY={"24px"} className="overflow-y-scroll">
-          <Heading fontSize={"40px"}>Privacy policy</Heading>
+          <Container minWidth={{ base: "100%", md: "80%", lg: "70%" }}>
+            <Heading fontSize={"40px"}>Privacy policy</Heading>
+          </Container>
 
           <Container minWidth={{ base: "100%", md: "80%", lg: "70%" }}>
             <Text fontSize={"18px"} fontWeight={600}>

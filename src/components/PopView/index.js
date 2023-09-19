@@ -6,7 +6,7 @@ import { AiOutlineInfoCircle } from "react-icons/ai";
 export default function PopView({ contents, title, placement, fontSize = 20, ml = "-8px", color = "" }) {
   return (
     <>
-      <Popover placement={`${placement ? placement : ""}`}>
+      <Popover placement={`${placement ? placement : ""}`}>        
         <PopoverTrigger>
           <IconButton style={{}} height={"20px"} mb={"4px"} ml={ml} icon={<AiOutlineInfoCircle color={color} />} fontSize={fontSize} colorScheme="blackAlpha"></IconButton>
         </PopoverTrigger>
