@@ -3,12 +3,12 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <div className="footer w-full text-white">
-      <Flex alignItems={"center"} color={"white"} justifyContent={"center"}>
+    <div className="footer w-full text-white bg-transparent hidden sm:block">
+      <Flex alignItems={"center"} color={"white"} justifyContent={"center"} >
         <Text
           maxWidth={"700px"}
-          paddingX={{ base: "14", lg: "4" }}
-          fontSize={{ base: "13px", lg: "14px" }}
+          paddingX={'4'}
+          fontSize={'14px'}
           textAlign={"center"}
         >
           Escrow is a secure and neutral intermediary platform that holds and

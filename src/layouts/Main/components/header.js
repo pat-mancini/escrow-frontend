@@ -193,7 +193,7 @@ const Header = () => {
         >
           <span></span>
         </div>
-        <VStack mt={"100px"} color={"white"} gap={'24px'}>
+        <VStack mt={"100px"} color={"white"} gap={"24px"}>
           <Link href={"/"}>
             <Text
               className={`font-united-kingdom-regular cursor-pointer ${
@@ -241,6 +241,42 @@ const Header = () => {
             backgroundColor="transparent"
           />
         </HStack>
+        <Container position={"absolute"} className="bottom-[24px]">
+          <Flex
+            alignItems={"center"}
+            color={"white"}
+            justifyContent={"center"}
+            display={{ base: "flex", sm: "none" }}
+          >
+            <Text
+              maxWidth={"700px"}
+              paddingX={"4"}
+              fontSize={"14px"}
+              textAlign={"center"}
+            >
+              Escrow is a secure and neutral intermediary platform that holds
+              and disburses funds on behalf of two parties involved in a
+              transaction or service agreement, ensuring a trustworthy and
+              transparent process.
+            </Text>
+          </Flex>
+          <HStack
+            justifyContent={"center"}
+            textColor={"white"}
+            display={{ base: "flex", sm: "none" }}
+          >
+            <Link href={"/terms_of_service"}>
+              <Text className="underline" fontSize={"14px"}>
+                Terms of service
+              </Text>
+            </Link>
+            <Link href={"/privacy_policy"}>
+              <Text className="underline" fontSize={"14px"}>
+                Privacy Policy
+              </Text>
+            </Link>
+          </HStack>
+        </Container>
       </div>
     </div>
   );
