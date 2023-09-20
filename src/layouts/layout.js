@@ -27,7 +27,9 @@ const Layout = ({ children }) => {
         />
         <meta property="twitter:card" content="https://middleman-frontend.vercel.app/logo.png" />
         <meta property="twitter:site_name" content="Escrow" />
-
+        {/* <!-- This site is converting visitors into subscribers and customers with https://respond.io --> */}
+        <script id="respondio__growth_tool" src="https://cdn.respond.io/widget/widget.js?wId=56e9dadf-1c96-46e5-af66-bc1007e39194"></script>
+        {/* <!-- https://respond.io --> */}
       </Head>
       {children}
     </>
