@@ -80,7 +80,7 @@ export default function Homepage() {
           </Button>
         </VStack>
 
-        <ChatPopView/>      
+        {/* <ChatPopView/>       */}
       </div>
     </MainFrame>
   );
