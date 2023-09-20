@@ -79,6 +79,7 @@ export default function ChatPopView({
                 marginLeft={"2px"}
                 fontSize={20}
                 borderRadius={"full"}
+                aria-label="Chat Button"
                 onMouseEnter={() => onMouseEnter()}
                 onMouseLeave={() => onMouseLeave()}
               />
