@@ -1,6 +1,20 @@
 import Head from "next/head";
+import { useEffect } from "react";
 
 const Layout = ({ children }) => {
+  useEffect(() => {
+    const script = document.createElement("script");
+
+    script.src = "https://cdn.respond.io/widget/widget.js?wId=56e9dadf-1c96-46e5-af66-bc1007e39194";
+    script.id = "respondio__growth_tool"
+    script.async = true;
+
+    document.head.appendChild(script);
+
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, []);
   return (
     <>
       <Head>
@@ -8,10 +22,16 @@ const Layout = ({ children }) => {
         <meta name="title" content="Escrow" />
         <meta name="description" content="Escrow" />
         <meta name="keywords" content="Escrow" />
-        <meta property="og:image" content="https://middleman-frontend.vercel.app/logo.png" />
+        <meta
+          property="og:image"
+          content="https://middleman-frontend.vercel.app/logo.png"
+        />
         <meta property="og:site_name" content="Escrow" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://middleman-frontend.vercel.app/" />
+        <meta
+          property="og:url"
+          content="https://middleman-frontend.vercel.app/"
+        />
         <meta property="og:title" content="Escrow" />
         <meta
           property="og:description"
@@ -19,17 +39,20 @@ const Layout = ({ children }) => {
         />
 
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://middleman-frontend.vercel.app/" />
+        <meta
+          property="twitter:url"
+          content="https://middleman-frontend.vercel.app/"
+        />
         <meta property="twitter:title" content="Escrow" />
         <meta
           property="twitter:description"
           content="Escrow is an Exclusive Sports Betting Community. Get a 75% Win Rate or your money back GUARANTEED!"
         />
-        <meta property="twitter:card" content="https://middleman-frontend.vercel.app/logo.png" />
-        <meta property="twitter:site_name" content="Escrow" />
-        {/* <!-- This site is converting visitors into subscribers and customers with https://respond.io --> */}
-        <script id="respondio__growth_tool" src="https://cdn.respond.io/widget/widget.js?wId=56e9dadf-1c96-46e5-af66-bc1007e39194"></script>
-        {/* <!-- https://respond.io --> */}
+        <meta
+          property="twitter:card"
+          content="https://middleman-frontend.vercel.app/logo.png"
+        />
+        <meta property="twitter:site_name" content="Escrow" />        
       </Head>
       {children}
     </>
