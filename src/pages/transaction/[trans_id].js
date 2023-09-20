@@ -30,7 +30,6 @@ import {
 } from "@/common/constants";
 import Escrow from "@/abi/Escrow.json";
 import XToken from "@/abi/XToken.json";
-import Web3 from "web3";
 import BigNumber from "bignumber.js";
 import { toast } from "react-toastify";
 import { formatUnits } from "ethers";
