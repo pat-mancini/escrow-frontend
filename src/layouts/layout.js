@@ -3,9 +3,8 @@ import { useEffect } from "react";
 
 const Layout = ({ children }) => {
   useEffect(() => {
-    const script = document.createElement("script");
-
-    script.src = "https://cdn.respond.io/widget/widget.js?wId=56e9dadf-1c96-46e5-af66-bc1007e39194";
+    const script = document.createElement("script");    
+    script.src = "https://cdn.respond.io/widget/widget.js?wId=eab0db88-4aa9-490a-8e88-a35b8bc2a7e1";
     script.id = "respondio__growth_tool"
     script.async = true;
 
