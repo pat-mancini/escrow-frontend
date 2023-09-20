@@ -12,7 +12,7 @@ import {
 export default function TermsOfService() {
   return (
     <MainFrame>
-      <VStack
+      {/* <VStack
         className="main-content w-[80%] mx-auto "
         alignItems={"center"}
         textColor={"white"}
@@ -28,13 +28,13 @@ export default function TermsOfService() {
               Last Updated: September 18, 2023
             </Text>
             <Text fontSize={"15px"} marginTop={"8px"}>
-              Welcome to the Escrow Protocol ("Escrow")! Escrow serves as a
+              Welcome to the Escrow Protocol ({"\""}Escrow{"\""})! Escrow serves as a
               trusted middleman for facilitating transactions and services where
               it holds funds on behalf of two parties. These Terms of Service
-              ("Terms") outline the rules and regulations governing the use of
+              ({"\""}Terms{"\""}) outline the rules and regulations governing the use of
               Escrow. By accessing or using Escrow, you agree to abide by these
               Terms, which constitute a legally binding agreement between you
-              and Escrow's operators. If you do not agree with any part of these
+              and Escrow{"'"}s operators. If you do not agree with any part of these
               Terms, please refrain from using Escrow.
             </Text>
           </Container>
@@ -51,7 +51,7 @@ export default function TermsOfService() {
               b. Remove any copyright or other proprietary notations from any
               materials and software on Escrow.
               <br />
-              c. Transfer the materials to another person or "mirror" the
+              c. Transfer the materials to another person or {"\""}mirror{"\""} the
               materials on any other server.
               <br /> d. Knowingly or negligently use Escrow in a way that abuses
               or disrupts our networks or any other service Escrow provides.
@@ -61,7 +61,7 @@ export default function TermsOfService() {
               regulations.
               <br /> g. Use Escrow in conjunction with sending unauthorized
               advertising or spam.
-              <br /> h. Harvest, collect, or gather user data without the user's
+              <br /> h. Harvest, collect, or gather user data without the user{"'"}s
               consent.
               <br /> i. Use Escrow in a manner that may infringe the privacy,
               intellectual property rights, or other rights of third parties.
@@ -186,7 +186,7 @@ export default function TermsOfService() {
             </Text>
           </Container>
         </Container>
-      </VStack>
+      </VStack> */}
     </MainFrame>
   );
 }

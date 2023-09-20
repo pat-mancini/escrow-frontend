@@ -5,7 +5,7 @@ import { Container, Heading, Text, VStack } from "@chakra-ui/react";
 export default function TermsOfService() {
   return (
     <MainFrame>
-      <VStack
+      {/* <VStack
         className="main-content w-[80%] mx-auto overflow-y-scroll"
         alignItems={"center"}
         textColor={"white"}
@@ -21,7 +21,7 @@ export default function TermsOfService() {
               Last Updated: September 18, 2023
             </Text>
             <Text fontSize={"15px"} marginTop={"8px"}>
-              At Escrow Protocol ("Escrow," "we," "us," or "our"), we value your
+              At Escrow Protocol ({"\""}Escrow,{"\""} {"\""}we,{"\""} {"\""}us,{"\""} or {"\""}our{"\""}), we value your
               privacy and are committed to protecting your personal information.
               This Privacy Policy explains how we collect, use, disclose, and
               safeguard your personal data when you access or use our services.
@@ -162,7 +162,7 @@ export default function TermsOfService() {
             </Text>
           </Container>
         </Container>
-      </VStack>
+      </VStack> */}
     </MainFrame>
   );
 }
