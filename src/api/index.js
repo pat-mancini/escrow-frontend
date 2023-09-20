@@ -29,6 +29,7 @@ export async function updateEscrow(escrowId, obj) {
 }
 
 export async function escrows(owner, type) {
+    console.log("Backend==================", BACKEND_BASE);
     try {
         let result = await axios.get(BACKEND_BASE + `escrows/${owner}`, { params: { type } });
         return result;
