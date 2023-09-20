@@ -2,15 +2,15 @@ import Player from "@/components/Player";
 import Footer from "./components/footer";
 import Header from "./components/header";
 
-const Main = ({ children, showBackend }) => {
+const Main = ({ children, showBackground }) => {
   return (
     <div
       className={`relative mx-auto w-full ${
-        showBackend == true ? "bg-transparent" : "bg-black"
+        showBackground == true ? "bg-transparent" : "bg-black"
       }`}
     >
-      {showBackend == true && <Player />}
-      <Header />
+      {showBackground == true && <Player />}
+      <Header showAnnounceBar={showBackground}/>
       {children}
       <Footer />
     </div>

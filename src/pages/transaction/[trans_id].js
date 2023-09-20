@@ -149,7 +149,7 @@ export default function EscrowInfoPage() {
   }, [trans_id, getEscrowInfo]);
 
   return (
-    <MainFrame showBackend={false}>      
+    <MainFrame showBackground={false}>      
       <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"530px"}>
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>

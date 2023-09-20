@@ -21,9 +21,9 @@ export default function Homepage() {
   const { address, isConnected } = useAccount();
   const router = useRouter();
   return (
-    <MainFrame showBackend={true}>
-      <div className="main-content overflow-auto">
-        <VStack color={"white"}>
+    <MainFrame showBackground={true}>
+      <div className="main-content dash-board overflow-auto">
+        <VStack color={"white"} mt={'50px'}>
           <Text
             className="font-heavy"
             fontSize={{ base: "16px" }}

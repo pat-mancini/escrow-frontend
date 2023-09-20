@@ -587,7 +587,7 @@ export default function TrackingPage() {
   };
 
   return (
-    <MainFrame showBackend={false}>
+    <MainFrame showBackground={false}>
       <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"1000px"} marginBottom={"80px"}>
           <VStack alignItems={"left"} className="overflow-hidden">

@@ -205,7 +205,7 @@ export default function Transaction() {
     setTotalAmount(isNaN(total.toFixed()) ? "0" : total.toFixed());
   };
   return (
-    <MainFrame showBackend={false}>
+    <MainFrame showBackground={false}>
       <div className="main-content pt-[40px] overflow-auto">
         <Container maxWidth={"530px"} marginBottom={"80px"}>
           <VStack

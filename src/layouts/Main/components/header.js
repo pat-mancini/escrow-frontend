@@ -24,7 +24,7 @@ import Image from "next/image";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
 import { InjectedConnector } from "wagmi/connectors/injected";
 
-const Header = () => {
+const Header = ({ showAnnounceBar, ...props }) => {
   const { address, isConnected } = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
   const [path, setPath] = useState(false);
@@ -46,9 +46,26 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="header w-full">
+    <div className="w-full">
+      {showAnnounceBar && (
+        <Flex
+          className="announcement-bar bg-[#EB00FF] font-united-kingdom-regular"          
+          
+          textColor={"white"}
+          justifyContent={"center"}
+          alignItems={"center"}
+        >
+          <Text textAlign={'center'} fontSize={{base:"12px", md: "15px", xl: "20px"}}>
+            ESCROW IS CURRENTLY STILL IN BETA! PLEASE REACHOUT TO OUR{" "}
+            <Link href={""} className="text-black">
+              TELEGRAM
+            </Link>{" "}
+            FOR ANY SUPPORT
+          </Text>
+        </Flex>
+      )}
       <Flex
-        className="container mx-auto uppercase pt-[20px] relative px-[16px] lg:px-0"
+        className="header container mx-auto uppercase relative px-[16px] lg:px-0"
         color="white"
         fontSize="2xl"
       >
