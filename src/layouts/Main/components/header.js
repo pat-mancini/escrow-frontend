@@ -56,7 +56,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
           justifyContent={"center"}
           alignItems={"center"}
         >
-          <Text textAlign={'center'} fontSize={{base:"12px", md: "14px", xl: "16px"}}>
+          <Text textAlign={'center'} fontSize={{base:"10px", md: "10px", xl: "10px"}}>
             ESCROW IS CURRENTLY STILL IN BETA! PLEASE REACHOUT TO OUR{" "}
             <Link href={""} className="text-black">
               TELEGRAM

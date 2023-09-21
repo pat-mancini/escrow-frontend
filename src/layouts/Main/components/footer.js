@@ -8,7 +8,7 @@ const Footer = () => {
         <Text
           maxWidth={"900px"}
           paddingX={'4'}
-          fontSize={'16px'}
+          fontSize={'8px'}
           textAlign={"center"}
         >
           Escrow is a secure and neutral intermediary platform that holds and
@@ -19,12 +19,12 @@ const Footer = () => {
 
       <HStack justifyContent={"center"} textColor={"white"}>
         <Link href={"/terms_of_service"}>
-          <Text className="underline" fontSize={"16px"}>
+          <Text className="underline" fontSize={"8px"}>
             Terms of service
           </Text>
         </Link>
         <Link href={"/privacy_policy"}>
-          <Text className="underline" fontSize={"16px"}>
+          <Text className="underline" fontSize={"8px"}>
             Privacy Policy
           </Text>
         </Link>
