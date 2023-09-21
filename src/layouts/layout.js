@@ -19,37 +19,37 @@ const Layout = ({ children }) => {
       <Head>
         <title>Escrow</title>
         <meta name="title" content="Escrow" />
-        <meta name="description" content="Escrow" />
+        <meta name="description" content="Escrow is a secure and neutral intermediary platform that holds and disburses funds on behalf of two parties involved in a transaction or service agreement, ensuring a trustworthy and transparent process." />
         <meta name="keywords" content="Escrow" />
         <meta
           property="og:image"
-          content="https://middleman-frontend.vercel.app/logo.png"
+          content="https://helloescrow.com/logo.png"
         />
         <meta property="og:site_name" content="Escrow" />
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content="https://middleman-frontend.vercel.app/"
+          content="https://helloescrow.com/"
         />
         <meta property="og:title" content="Escrow" />
         <meta
           property="og:description"
-          content="Escrow is an Exclusive Sports Betting Community. Get a 75% Win Rate or your money back GUARANTEED!"
+          content="Escrow is a secure and neutral intermediary platform that holds and disburses funds on behalf of two parties involved in a transaction or service agreement, ensuring a trustworthy and transparent process."
         />
 
         <meta property="twitter:card" content="summary_large_image" />
         <meta
           property="twitter:url"
-          content="https://middleman-frontend.vercel.app/"
+          content="https://helloescrow.com/"
         />
         <meta property="twitter:title" content="Escrow" />
         <meta
           property="twitter:description"
-          content="Escrow is an Exclusive Sports Betting Community. Get a 75% Win Rate or your money back GUARANTEED!"
+          content="Escrow is a secure and neutral intermediary platform that holds and disburses funds on behalf of two parties involved in a transaction or service agreement, ensuring a trustworthy and transparent process."
         />
         <meta
           property="twitter:card"
-          content="https://middleman-frontend.vercel.app/logo.png"
+          content="https://helloescrow.com/logo.png"
         />
         <meta property="twitter:site_name" content="Escrow" />        
       </Head>
