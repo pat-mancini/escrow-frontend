@@ -1,10 +1,11 @@
 import Head from "next/head";
 import { useEffect } from "react";
 
-const Layout = ({ children }) => {
+const Layout = ({ children }) => {  
+  
   useEffect(() => {
     const script = document.createElement("script");    
-    script.src = "https://cdn.respond.io/widget/widget.js?wId=eab0db88-4aa9-490a-8e88-a35b8bc2a7e1";
+    script.src = "https://cdn.respond.io/widget/widget.js?wId=a5428789-23ff-48cf-b078-0fca08a564e7";
     script.id = "respondio__growth_tool"
     script.async = true;
 
