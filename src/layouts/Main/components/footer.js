@@ -3,12 +3,12 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <div className="footer w-full text-white bg-transparent hidden sm:block">
+    <div className="footer w-full text-white bg-transparent hidden lg:block">
       <Flex alignItems={"center"} color={"white"} justifyContent={"center"} >
         <Text
-          maxWidth={"700px"}
+          maxWidth={"900px"}
           paddingX={'4'}
-          fontSize={'14px'}
+          fontSize={'16px'}
           textAlign={"center"}
         >
           Escrow is a secure and neutral intermediary platform that holds and
@@ -19,12 +19,12 @@ const Footer = () => {
 
       <HStack justifyContent={"center"} textColor={"white"}>
         <Link href={"/terms_of_service"}>
-          <Text className="underline" fontSize={"14px"}>
+          <Text className="underline" fontSize={"16px"}>
             Terms of service
           </Text>
         </Link>
         <Link href={"/privacy_policy"}>
-          <Text className="underline" fontSize={"14px"}>
+          <Text className="underline" fontSize={"16px"}>
             Privacy Policy
           </Text>
         </Link>

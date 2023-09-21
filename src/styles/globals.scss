@@ -205,7 +205,7 @@ a {
     max-height: calc(100vh - ($footer_size + $header_size));
   }
 
-  @media screen and (max-width: 640px) {
+  @media screen and (max-width: 1024px) {
     min-height: calc(100vh - ($header_size - $header_announcement));
     max-height: calc(100vh - ($header_size - $header_announcement));
 
