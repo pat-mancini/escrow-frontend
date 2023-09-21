@@ -12,7 +12,7 @@ import {
 export default function TermsOfService() {
   return (
     <MainFrame>
-      {/* <VStack
+      <VStack
         className="main-content w-[80%] mx-auto "
         alignItems={"center"}
         textColor={"white"}
@@ -186,7 +186,7 @@ export default function TermsOfService() {
             </Text>
           </Container>
         </Container>
-      </VStack> */}
+      </VStack>
     </MainFrame>
   );
 }

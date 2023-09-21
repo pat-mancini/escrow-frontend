@@ -317,7 +317,7 @@ export default function Transaction() {
               <HStack justifyContent={"space-between"} mt={"-4px"}>
                 <HStack>
                   <Text fontSize={"xs"} className="text-[#EB00FF] font-bold">
-                    Middleman Fee 2.5%
+                    Escrow Fee 2.5%
                   </Text>
                   <PopView
                     title={"Currency"}

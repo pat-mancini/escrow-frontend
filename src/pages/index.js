@@ -23,7 +23,7 @@ export default function Homepage() {
   return (
     <MainFrame showBackground={true}>
       <div className="main-content dash-board overflow-auto">
-        <VStack color={"white"} mt={'50px'}>
+        <VStack color={"white"} mt={"50px"}>
           <Text
             className="font-heavy"
             fontSize={{ base: "16px" }}
@@ -52,6 +52,19 @@ export default function Homepage() {
               Escrow
             </Text>
           </HStack>
+
+          <Button
+            className="uppercase mt-2"
+            colorScheme="green"
+            borderRadius={"10px"}
+            variant={"outline"}
+            paddingTop={"8px"}
+            width={52}
+            height={12}
+            onClick={() => router.push("/transaction")}
+          >
+            New Transaction
+          </Button>
           <Button
             className="uppercase"
             isDisabled={!isConnected}
@@ -65,18 +78,6 @@ export default function Homepage() {
             onClick={() => router.push("/escrows")}
           >
             Track
-          </Button>
-          <Button
-            className="uppercase mt-2"
-            colorScheme="green"
-            borderRadius={"10px"}
-            variant={"outline"}
-            paddingTop={"8px"}
-            width={52}
-            height={12}
-            onClick={() => router.push("/transaction")}
-          >
-            New Transaction
           </Button>
         </VStack>
 
