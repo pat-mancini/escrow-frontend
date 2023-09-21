@@ -39,6 +39,7 @@ export default function Homepage() {
             px={{ base: "2", lg: "8" }}
             color={"#EB00FF"}
             marginBottom={"32px"}
+            backgroundColor={'#0005'}
           >
             <span className="font-heavy">$</span> &nbsp;
             {numberWithCommas(2092829.26)}{" "}
