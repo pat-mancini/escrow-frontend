@@ -19,6 +19,7 @@ import {
   Wrap,
 } from "@chakra-ui/react";
 import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
+import Twitter from "@/assets/images/twitter.svg";
 import Logo from "@/assets/images/logo.png";
 import Image from "next/image";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
@@ -115,7 +116,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
           />
           <IconButton
             aria-label="Twitter"
-            icon={<FaTwitter />}
+            icon={<Image className="w-[26px] h-[26px]"  src={Twitter} alt="twitter"/>}
             fontSize={30}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
@@ -252,7 +253,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
           />
           <IconButton
             aria-label="Twitter"
-            icon={<FaTwitter />}
+            icon={<Image className="w-[36px] h-[36px]"  src={Twitter} alt="twitter"/>}
             fontSize={40}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"

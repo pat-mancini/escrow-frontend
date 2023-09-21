@@ -54,26 +54,26 @@ export default function Homepage() {
           </HStack>
 
           <Button
-            className="uppercase mt-2"
+            className="uppercase font-united-kingdom-regular"
             colorScheme="green"
             borderRadius={"10px"}
             variant={"outline"}
             paddingTop={"8px"}
-            width={52}
+            width={60}
             height={12}
             onClick={() => router.push("/transaction")}
           >
             New Transaction
           </Button>
           <Button
-            className="uppercase"
+            className="uppercase mt-2 font-united-kingdom-regular"
             isDisabled={!isConnected}
             colorScheme="green"
             borderRadius={"10px"}
             variant={"outline"}
             mt={"40px"}
             paddingTop={"8px"}
-            width={52}
+            width={60}
             height={12}
             onClick={() => router.push("/escrows")}
           >
