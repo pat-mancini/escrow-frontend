@@ -370,7 +370,7 @@ export default function TrackingPage() {
     } else {
       return (
         <>
-          <Box className="w-full overflow-x-auto" ref={scrollRef}>
+          <Box className="w-full overflow-x-auto overflow-y-hidden" ref={scrollRef}>
             <Box className="w-max-[1200px] sm:w-max-[968px] min-w-[1200px] sm:min-w-[968px] ml-[80px] mr-[60px] sm:mx-0">
               <HStack
                 width={"full"}
