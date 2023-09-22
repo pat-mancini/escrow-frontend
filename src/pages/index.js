@@ -39,7 +39,7 @@ export default function Homepage() {
             px={{ base: "2", lg: "8" }}
             color={"#EB00FF"}
             marginBottom={"32px"}
-            backgroundColor={'#0005'}
+            backgroundColor={"#0005"}
           >
             <span className="font-heavy">$</span> &nbsp;
             {numberWithCommas(209282.26)}{" "}
@@ -53,7 +53,6 @@ export default function Homepage() {
               Escrow
             </Text>
           </HStack>
-
           <Button
             className="uppercase font-united-kingdom-regular "
             colorScheme="green"
@@ -62,7 +61,7 @@ export default function Homepage() {
             paddingTop={"8px"}
             width={60}
             height={12}
-            backgroundColor={'#0005'}
+            backgroundColor={"#0005"}
             onClick={() => router.push("/transaction")}
           >
             New Transaction
@@ -75,7 +74,7 @@ export default function Homepage() {
             variant={"outline"}
             mt={"40px"}
             paddingTop={"8px"}
-            backgroundColor={'#0005'}
+            backgroundColor={"#0005"}
             width={60}
             height={12}
             onClick={() => router.push("/escrows")}
