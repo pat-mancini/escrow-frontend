@@ -24,13 +24,18 @@ import Logo from "@/assets/images/logo.png";
 import Image from "next/image";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
 import { InjectedConnector } from "wagmi/connectors/injected";
+import { MetaMaskConnector } from "@wagmi/core/connectors/metaMask";
+import { mainnet, goerli } from '@wagmi/core/chains';
 
 const Header = ({ showAnnounceBar, ...props }) => {
   const { address, isConnected } = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
   const [path, setPath] = useState(false);
   const { connect } = useConnect({
-    connector: new InjectedConnector(),
+    connector: new MetaMaskConnector({
+      chains: [ mainnet, goerli]
+    }),
+    chainId: goerli.id
   });
 
   const onMenuClicked = () => {
