@@ -24,7 +24,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
           instance-ids: ${{ secrets.INSTANCE_ID }}
-          comment: Deplo the main branch
+          comment: Deploy the main branch
           working-directory: /home/ubuntu/middleman-frontend
           command: /bin/sh ./deploy.sh
       
