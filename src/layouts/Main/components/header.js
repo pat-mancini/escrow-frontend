@@ -22,7 +22,7 @@ import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
 import Twitter from "@/assets/images/twitter.svg";
 import Logo from "@/assets/images/logo.png";
 import Image from "next/image";
-import { useAccount, useConnect, useDisconnect } from "wagmi";
+import { useAccount, useConnect, useDisconnect, useWalletClient } from "wagmi";
 import { InjectedConnector } from "wagmi/connectors/injected";
 import { MetaMaskConnector } from "@wagmi/core/connectors/metaMask";
 import { mainnet, goerli } from '@wagmi/core/chains';
@@ -31,6 +31,8 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const { address, isConnected } = useAccount();
   const [menuOpen, setMenuOpen] = useState(false);
   const [path, setPath] = useState(false);
+  const { isIdle, data, error, isError } = useWalletClient();
+  const [activeDisconnect, setActiveDisconnect] = useState(false);
   const { connect } = useConnect({
     connector: new MetaMaskConnector({
       chains: [ mainnet, goerli]
@@ -45,11 +47,14 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const router = useRouter();
 
   useEffect(() => {
-    // if (isConnected == false) {
-    //   connect();
-    // }
     setPath(router.route);
   }, []);
+
+  useEffect(() => {
+    if(isIdle && activeDisconnect == false) {
+      connect();
+    }
+  }, [isIdle])
 
   return (
     <div className="w-full">
@@ -135,7 +140,10 @@ const Header = ({ showAnnounceBar, ...props }) => {
               paddingTop={"8px"}
               width={40}
               height={12}
-              onClick={() => connect()}
+              onClick={() => {
+                setActiveDisconnect(false);
+                connect();
+              }}
             >
               Connect
             </Button>
@@ -175,7 +183,10 @@ const Header = ({ showAnnounceBar, ...props }) => {
                       borderBottomRadius={0}
                       colorScheme="green"
                       variant={"ghost"}
-                      onClick={() => disconnect()}
+                      onClick={() => {
+                        setActiveDisconnect(true);
+                        disconnect();
+                      }}
                     >
                       Disconnect
                     </Button>
