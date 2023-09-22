@@ -42,7 +42,7 @@ export default function Homepage() {
             backgroundColor={"#0005"}
           >
             <span className="font-heavy">$</span> &nbsp;
-            {numberWithCommas(209282.26)}{" "}
+            {numberWithCommas(2092829.26)}{" "}
           </Text>
           <HStack spacing={10} display={{ base: "none", lg: "flex" }}>
             <Image src={Logo} alt="Logo" className="w-[100px]" />
