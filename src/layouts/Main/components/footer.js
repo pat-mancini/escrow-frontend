@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <div className="footer w-full text-white bg-transparent hidden lg:block">
+    <div className="footer w-full text-white bg-transparent hidden lg:flex items-center justify-center flex-col" >
       <Flex alignItems={"center"} color={"white"} justifyContent={"center"} >
         <Text
           maxWidth={"900px"}
