@@ -408,7 +408,7 @@ export default function Transaction() {
                       alt="copy png"
                       className="cursor-pointer w-[16px] h-[16px]"
                       color="white"
-                      onClick={(e) => copyToClipBoard(transID)}
+                      onClick={(e) => copyToClipBoard(escrowLink)}
                     />
                   </InputLeftElement>
                   <Input textAlign={"right"} readOnly value={escrowLink} />

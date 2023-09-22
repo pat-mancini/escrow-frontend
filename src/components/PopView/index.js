@@ -12,7 +12,7 @@ export default function PopView({ contents, title, placement, fontSize = 20, ml 
         </PopoverTrigger>
         <PopoverContent width={"150px"} backgroundColor={"black"} borderColor={"white"} color="white">
           <PopoverArrow bg={"black"} />
-          <PopoverHeader pb={"2px"} fontSize={"sm"} border={'0'} className="uppercase">
+          <PopoverHeader pb={"2px"} fontSize={"sm"} border={'0'} className="uppercase font-united-kingdom-regular">
             {title}
           </PopoverHeader>
           <PopoverBody fontSize={"xs"} className="text-gray-400" pt={0}>
