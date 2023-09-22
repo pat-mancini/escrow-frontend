@@ -44,7 +44,7 @@ import { useRouter } from "next/router";
 import CopyPng from "@/assets/images/copy.png";
 
 export default function Transaction() {
-  const { address } = useAccount();
+  const { address, isConnected } = useAccount();
   const [roleType, setRoletype] = useState(0); ////1 Payee, 2 Provider
   const [description, setDescription] = useState("");
   const [descriptionLength, setDescriptionLength] = useState(0);
@@ -159,6 +159,11 @@ export default function Transaction() {
   };
 
   const onClickGenerateId = async () => {
+    if(isConnected == false) {
+      toast.error("Please connect Wallet");
+      return;
+    }
+
     if (roleType != 1 && roleType != 2) {
       setError("Please select Role Type");
       return;

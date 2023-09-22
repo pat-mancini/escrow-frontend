@@ -40,9 +40,9 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const router = useRouter();
 
   useEffect(() => {
-    if (isConnected == false) {
-      connect();
-    }
+    // if (isConnected == false) {
+    //   connect();
+    // }
     setPath(router.route);
   }, []);
 
