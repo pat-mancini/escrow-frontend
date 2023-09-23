@@ -42,6 +42,7 @@ import { numberWithCommas, storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
 import { useRouter } from "next/router";
 import CopyPng from "@/assets/images/copy.png";
+import { parseEther } from "viem";
 
 export default function Transaction() {
   const { address, isConnected } = useAccount();
@@ -63,37 +64,18 @@ export default function Transaction() {
   const createBuyEscrow = async () => {
     try {
       setIsLoading(true);
-      let totalAmountInValue = totalAmount.replace(",", "");
-      console.log("usd_amount", totalAmountInValue);
+      let totalAmountInValue = totalAmount.replace(",", "");      
       let escrowId = Web3.utils.randomHex(32);
-
-      let usdAmount = new BigNumber(10)
-        .pow(TOKEN_DECIMAL)
-        .multipliedBy(totalAmountInValue)
-        .toFixed();
-
-      const approveConfig = await prepareWriteContract({
-        address: TOKEN_ADDR,
-        abi: XToken,
-        functionName: "approve",
-        args: [CONTRACT_ADDR, usdAmount],
-      });
-
-      const { hash: approveHash } = await writeContract(approveConfig);
-      let res = await waitForTransaction({ hash: approveHash });
-      if (res.status != "success") {
-        toast.error("Failed to approve");
-        return;
-      }
 
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "createBuyEscrow",
-        args: [usdAmount, description, escrowId],
+        args: [parseEther(totalAmountInValue), description, escrowId],
+        value: parseEther(totalAmountInValue)
       });
       const { hash } = await writeContract(config);
-      res = await waitForTransaction({ hash });
+      let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
@@ -110,7 +92,7 @@ export default function Transaction() {
         toast.error("Failed to create escrow");
       }
     } catch (e) {
-      console.log("Error on Generate Id", e);
+      console.log("Error on createBuyEscrow", e);
     } finally {
       setIsLoading(false);
     }
@@ -119,21 +101,17 @@ export default function Transaction() {
   const createSellEscrow = async () => {
     try {
       setIsLoading(true);
-      let totalAmountInValue = totalAmount.replace(",", "");
-      console.log("usd_amount", totalAmountInValue);
+      let totalAmountInValue = totalAmount.replace(",", "");      
 
       let escrowId = Web3.utils.randomHex(32);
-      let usdAmount = new BigNumber(10)
-        .pow(TOKEN_DECIMAL)
-        .multipliedBy(totalAmountInValue)
-        .toFixed();
-
+      console.log("escrow id", escrowId);
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "createSellEscrow",
-        args: [usdAmount, description, escrowId],
+        args: [parseEther(totalAmountInValue), description, escrowId],
       });
+
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
 
@@ -152,7 +130,7 @@ export default function Transaction() {
         toast.error("Failed to create escrow");
       }
     } catch (e) {
-      console.log("Error on Generate Id", e);
+      console.log("Error on create sell Escrow", e);
     } finally {
       setIsLoading(false);
     }
@@ -201,9 +179,9 @@ export default function Transaction() {
 
   const onChangeUsdAmount = (e) => {
     let tValue = e.target.value;
-    tValue = tValue.replace("$", "");
+    tValue = tValue.replace("ETH", "");
     tValue = tValue.replace(" ", "");
-    setUsdEscrowAmount("$ " + tValue);
+    setUsdEscrowAmount("ETH " + tValue);
     let fee = new BigNumber(tValue).dividedBy(100).multipliedBy(2.5);
     let total = new BigNumber(tValue).plus(fee);
     setFeeAmount(isNaN(fee.toFixed()) ? "0" : fee.toFixed());
@@ -300,12 +278,12 @@ export default function Transaction() {
                   className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
-                  <span className="font-heavy">*</span>Amount &nbsp;(&nbsp;USDC ERC20&nbsp;)
+                  <span className="font-heavy">*</span>Amount &nbsp;(&nbsp;ETH&nbsp;)
                 </Text>
                 <PopView
                   title={"Currency"}
                   contents={
-                    "Currently our services are limited to accepting USDC ERC20 only. Any other currency will result in loss of funds"
+                    "Currently our services are limited to accepting ETH only. Any other currency will result in loss of funds"
                   }
                   placement="right"
                 />

@@ -176,6 +176,11 @@ export default function Chat({
               onChange={(e) => setMsg(e.target.value)}
               onBlur={onFocusChange}
               onFocus={updateFocus}
+              onKeyDown={(e) => {
+                if(e.key === 'Enter') {
+                  submitMessage();
+                }
+              }}
             />
             <Button
               className={`uppercase pt-[6px]`}
