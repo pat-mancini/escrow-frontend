@@ -74,6 +74,8 @@ export default function TrackingPage() {
   const router = useRouter();
   const { track_id } = router.query;
   const { address, status } = useAccount();
+  const refreshTimer = useRef();
+  const isWorking = useRef();
   const [trakingStatus, setTrakingStatus] = useState(
     TRAKING_STATUS.WALLET_NOT_CONNECTED
   );
@@ -233,6 +235,22 @@ export default function TrackingPage() {
       getEscrowInfo(track_id);
     }
   }, [track_id, getEscrowInfo]);
+
+  // useEffect(() => {
+  //   if (refreshTimer.current == undefined) {
+  //     refreshTimer.current = setInterval(() => {
+  //       if (track_id != undefined && track_id != null) {
+  //         console.log('called');
+  //         getEscrowInfo(track_id);
+  //       }   
+  //     }, 5000);
+  //   }
+
+  //   return () => {
+  //     clearInterval(refreshTimer.current);
+  //     refreshTimer.current = undefined;
+  //   }
+  // }, []);
 
   useEffect(() => {
     if (status == "connected") {
