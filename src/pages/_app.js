@@ -14,7 +14,7 @@ import 'react-toastify/dist/ReactToastify.css';
 const theme = extendTheme({
   fonts: {
     heading: `'UnitedKingdomFont', sans-serif`,
-    body: `'Agrandir', sans-serif`,
+    body: `'SfProDisplayRegular', sans-serif`,
   },
   colors: {
     green: {

@@ -216,7 +216,7 @@ export default function Transaction() {
               </HStack>
               <HStack justifyContent={"space-between"}>
                 <Button
-                  className={`uppercase hover:text-black ${
+                  className={`uppercase font-united-kingdom-regular hover:text-black ${
                     roleType == 2 ? "!bg-[#EB00FF] !text-black" : ""
                   }`}
                   variant={"outline"}
@@ -229,7 +229,7 @@ export default function Transaction() {
                   Provider
                 </Button>
                 <Button
-                  className={`uppercase hover:text-black ${
+                  className={`uppercase font-united-kingdom-regular hover:text-black ${
                     roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
                   }`}
                   variant={"outline"}
