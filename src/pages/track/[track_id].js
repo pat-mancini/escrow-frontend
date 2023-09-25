@@ -437,7 +437,7 @@ export default function TrackingPage() {
               >
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
                     width={"200px"}
@@ -448,13 +448,15 @@ export default function TrackingPage() {
                 </VStack>
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
                     width={"190px"}
                     color={"white"}
                   >
                     {steps[1].caution}
+                    <br/>
+                    <span className="text-[#EB00FF] font-bold">REFRESH PAGE IF STATE HAS NOT UPDATED</span>
                   </Text>
                   {escrowInfo[4] == ESCROW_STATUS.CONNECTOR_SIGNED &&
                     trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
@@ -494,7 +496,7 @@ export default function TrackingPage() {
                 </VStack>
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
                     width={"220px"}
@@ -569,7 +571,7 @@ export default function TrackingPage() {
                 </VStack>
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
                     width={"240px"}

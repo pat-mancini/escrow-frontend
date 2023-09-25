@@ -46,7 +46,7 @@ import { parseEther } from "viem";
 
 export default function Transaction() {
   const { address, isConnected } = useAccount();
-  const [roleType, setRoletype] = useState(0); ////1 Payee, 2 Provider
+  const [roleType, setRoletype] = useState(2); ////1 Payee, 2 Provider
   const [description, setDescription] = useState("");
   const [descriptionLength, setDescriptionLength] = useState(0);
   const [isLoading, setIsLoading] = useState(false);

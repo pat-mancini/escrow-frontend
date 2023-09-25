@@ -149,7 +149,7 @@ export default function Chat({
           >
             Chat
           </Button>
-          <Button
+          {/* <Button
             width={{ base: "130px", sm: "100%" }}
             isDisabled={!isSupportEnabled}
             className={`uppercase`}
@@ -160,7 +160,7 @@ export default function Chat({
             onClick={() => {}}
           >
             Support
-          </Button>
+          </Button> */}
         </HStack>
         <Container width={{ base: "100%", sm: "70%" }} padding={0}>
           <Text color={"white"}>Escrow chat</Text>
