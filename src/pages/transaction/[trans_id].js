@@ -140,7 +140,7 @@ export default function EscrowInfoPage() {
         <Container maxWidth={"530px"}>
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>
+              <Text className="uppercase font-united-kingdom-regular" fontSize={"2xl"}>
                 Role
               </Text>
               <HStack
@@ -202,7 +202,7 @@ export default function EscrowInfoPage() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>
+              <Text className="uppercase font-united-kingdom-regular" fontSize={"2xl"}>
                 Escrow Description
               </Text>
               <Textarea
@@ -216,7 +216,7 @@ export default function EscrowInfoPage() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>
+              <Text className="uppercase font-united-kingdom-regular" fontSize={"2xl"}>
                 Amount
               </Text>
               <InputGroup>
