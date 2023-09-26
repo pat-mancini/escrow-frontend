@@ -414,3 +414,35 @@ a {
 
 .step-3 {
 }
+
+.Toastify__toast-container--top-right {
+  top: 6em !important;
+  right: -2em !important;
+}
+
+.customized {
+  .Toastify__toast-body {
+    font-family: "UnitedKingdomFont";
+  }
+
+  .Toastify__toast-theme--colored.Toastify__toast--error {
+    background-color: black;
+    border: red 1px solid;
+    border-radius: 8px;
+    color: red;
+
+    .Toastify__close-button.Toastify__close-button--colored{
+      color: red;
+    }
+  }
+
+  .Toastify__toast-theme--colored.Toastify__toast--success {
+    background-color: black;
+    border: #00ff00 1px solid;
+    border-radius: 8px;
+    color: #00ff00;
+    .Toastify__close-button.Toastify__close-button--colored{
+      color: #00ff00;
+    }
+  }
+}

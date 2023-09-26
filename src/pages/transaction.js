@@ -42,7 +42,7 @@ import { numberWithCommas, storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
 import { useRouter } from "next/router";
 import CopyPng from "@/assets/images/copy.png";
-import { parseEther } from "viem";
+import { UserRejectedRequestError, parseEther } from "viem";
 
 export default function Transaction() {
   const { address, isConnected } = useAccount();
@@ -64,7 +64,7 @@ export default function Transaction() {
   const createBuyEscrow = async () => {
     try {
       setIsLoading(true);
-      let totalAmountInValue = totalAmount.replace(",", "");      
+      let totalAmountInValue = totalAmount.replace(",", "");
       let escrowId = Web3.utils.randomHex(32);
 
       const config = await prepareWriteContract({
@@ -72,7 +72,7 @@ export default function Transaction() {
         abi: Escrow,
         functionName: "createBuyEscrow",
         args: [parseEther(totalAmountInValue), description, escrowId],
-        value: parseEther(totalAmountInValue)
+        value: parseEther(totalAmountInValue),
       });
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
@@ -93,6 +93,9 @@ export default function Transaction() {
       }
     } catch (e) {
       console.log("Error on createBuyEscrow", e);
+      if (e.message.includes("account does not have enough funds")) {
+        toast.error("As payee you do not have enough eth");        
+      }
     } finally {
       setIsLoading(false);
     }
@@ -101,7 +104,7 @@ export default function Transaction() {
   const createSellEscrow = async () => {
     try {
       setIsLoading(true);
-      let totalAmountInValue = totalAmount.replace(",", "");      
+      let totalAmountInValue = totalAmount.replace(",", "");
 
       let escrowId = Web3.utils.randomHex(32);
       console.log("escrow id", escrowId);
@@ -130,6 +133,11 @@ export default function Transaction() {
         toast.error("Failed to create escrow");
       }
     } catch (e) {
+      if (e.message.includes("User rejected the request")) {
+        toast.error("User rejected the request");
+      } else if (e.message.includes("account does not have enough funds")) {
+        toast.error("As payee you do not have enough eth");
+      }
       console.log("Error on create sell Escrow", e);
     } finally {
       setIsLoading(false);
@@ -137,7 +145,7 @@ export default function Transaction() {
   };
 
   const onClickGenerateId = async () => {
-    if(isConnected == false) {
+    if (isConnected == false) {
       toast.error("Please connect Wallet");
       return;
     }
@@ -199,7 +207,6 @@ export default function Transaction() {
           >
             <VStack alignItems={"left"}>
               <HStack>
-                
                 <Text
                   className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
@@ -276,7 +283,8 @@ export default function Transaction() {
                   className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
-                  <span className="font-heavy">*</span>Amount &nbsp;(&nbsp;ETH&nbsp;)
+                  <span className="font-heavy">*</span>Amount
+                  &nbsp;(&nbsp;ETH&nbsp;)
                 </Text>
                 <PopView
                   title={"Currency"}
@@ -397,7 +405,7 @@ export default function Transaction() {
                 fontSize={"sm"}
                 className={`uppercase hover:text-black hover:drop-shadow-[0_4px_4px_rgba(0,213,75,1)] hover:border-[#00D54B]`}
                 variant={"outline"}
-                colorScheme="green"                
+                colorScheme="green"
                 width={60}
                 height={14}
                 onClick={() => {

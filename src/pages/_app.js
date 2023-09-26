@@ -93,8 +93,12 @@ function App({ Component, pageProps }) {
         <WagmiConfig config={config}>
           <Layout>
             <ToastContainer
+              className={'customized'}
               autoClose={3000}
               draggable
+              hideProgressBar={false}
+              closeOnClick={false}
+              theme="colored"
             />
             <Component {...pageProps} />
           </Layout>
