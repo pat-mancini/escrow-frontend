@@ -25,8 +25,8 @@ import Image from "next/image";
 import { useAccount, useConnect, useDisconnect, useWalletClient } from "wagmi";
 import { InjectedConnector } from "wagmi/connectors/injected";
 import { MetaMaskConnector } from "@wagmi/core/connectors/metaMask";
-import { mainnet, goerli, polygonMumbai } from '@wagmi/core/chains';
-import { TELEGRAM_LINK } from "@/common/constants";
+import { mainnet, goerli, polygonMumbai } from "@wagmi/core/chains";
+import { TELEGRAM_LINK, TWITTER_LINK, LITEPAPER_LINK } from "@/common/constants";
 
 const Header = ({ showAnnounceBar, ...props }) => {
   const { address, isConnected } = useAccount();
@@ -36,7 +36,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const [activeDisconnect, setActiveDisconnect] = useState(false);
   const { connect } = useConnect({
     connector: new MetaMaskConnector({
-      chains: [ mainnet, goerli, polygonMumbai]
+      chains: [mainnet, goerli, polygonMumbai],
     }),
     chainId: mainnet.id
   });
@@ -48,29 +48,40 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const router = useRouter();
 
   const openTelegramLink = () => {
-    window.open(TELEGRAM_LINK, '_blank');
-  }
+    window.open(TELEGRAM_LINK, "_blank");
+  };
+
+  const openTwitterLink = () => {
+    window.open(TWITTER_LINK, "_blank");
+  };
+
+  const openLitePaperLink = () => {
+    window.open(TWITTER_LINK, "_blank");
+  };
+
   useEffect(() => {
     setPath(router.route);
   }, []);
 
   useEffect(() => {
-    if(isIdle && activeDisconnect == false) {
+    if (isIdle && activeDisconnect == false) {
       connect();
     }
-  }, [isIdle])
+  }, [isIdle]);
 
   return (
     <div className="w-full">
       {showAnnounceBar && (
         <Flex
-          className="announcement-bar bg-[#EB00FF] font-united-kingdom-regular"          
-          
+          className="announcement-bar bg-[#EB00FF] font-united-kingdom-regular"
           textColor={"white"}
           justifyContent={"center"}
           alignItems={"center"}
         >
-          <Text textAlign={'center'} fontSize={{base:"10px", md: "10px", xl: "10px"}}>
+          <Text
+            textAlign={"center"}
+            fontSize={{ base: "10px", md: "10px", xl: "10px" }}
+          >
             ESCROW IS CURRENTLY STILL IN BETA! PLEASE REACHOUT TO OUR{" "}
             <Link href={""} className="text-black">
               TELEGRAM
@@ -108,7 +119,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
                 Faq
               </Text>
             </Link>
-            <Link href={"/support"}>
+            <Link href={LITEPAPER_LINK} target="_blank">
               <Text
                 className="font-united-kingdom-regular cursor-pointer hover:text-[#EB00FF] hover:underline capitalize"
                 fontWeight={600}
@@ -127,14 +138,21 @@ const Header = ({ showAnnounceBar, ...props }) => {
             fontSize={30}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
-            onClick={()=> openTelegramLink()}
+            onClick={() => openTelegramLink()}
           />
           <IconButton
             aria-label="Twitter"
-            icon={<Image className="w-[26px] h-[26px]"  src={Twitter} alt="twitter"/>}
+            icon={
+              <Image
+                className="w-[26px] h-[26px]"
+                src={Twitter}
+                alt="twitter"
+              />
+            }
             fontSize={30}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
+            onClick={() => openTwitterLink()}
           />
           {isConnected == false ? (
             <Button
@@ -252,7 +270,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
               FAQ
             </Text>
           </Link>
-          <Link href={"/support"}>
+          <Link href={LITEPAPER_LINK} target="_blank">
             <Text
               className={`font-united-kingdom-regular cursor-pointer ${
                 path == "/support" ? "text-black underline" : ""
@@ -270,14 +288,21 @@ const Header = ({ showAnnounceBar, ...props }) => {
             fontSize={40}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
-            onClick={()=> openTelegramLink()}
+            onClick={() => openTelegramLink()}
           />
           <IconButton
             aria-label="Twitter"
-            icon={<Image className="w-[36px] h-[36px]"  src={Twitter} alt="twitter"/>}
+            icon={
+              <Image
+                className="w-[36px] h-[36px]"
+                src={Twitter}
+                alt="twitter"
+              />
+            }
             fontSize={40}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
+            onClick={() => openTwitterLink()}
           />
         </HStack>
         <Container position={"absolute"} className="bottom-[24px]">

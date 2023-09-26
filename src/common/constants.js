@@ -20,6 +20,8 @@ export const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_BASE; //need to upda
 export const WEB_SOCKET_BASE = process.env.NEXT_PUBLIC_WEB_SOCKET;
 
 export const TELEGRAM_LINK = "https://t.me/ESCROWERC";
+export const TWITTER_LINK = "https://x.com/escrowerc?s=21";
+export const LITEPAPER_LINK = "https://escrow-1.gitbook.io/daily-planning/";
 
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,
