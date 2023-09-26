@@ -8,6 +8,7 @@ const MAIN_CHAIN_ID = 1;
 
 export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : MUMBAI_CHAIN_ID;
 export const CONTRACT_ADDR = PLATFORM == "ethereum" ? ETHEREUM_CONTRACT_ADDR : MUMBAI_CONTRACT_ADDR;
+export const ETHERSCAN_PRIFIX = PLATFORM == "ethereum" ? "https://etherscan.io/tx/" : "https://mumbai.polygonscan.com/tx/"
 
 export const ESCROW_LINK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_LINK_PREFIX;
 export const ESCROW_TRACK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_TRACK_PREFIX;
@@ -17,6 +18,9 @@ export const TOKEN_DECIMAL = 18; //need to update to real usdt decimal
 
 export const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_BASE; //need to update to real usdt decimal
 export const WEB_SOCKET_BASE = process.env.NEXT_PUBLIC_WEB_SOCKET;
+
+export const TELEGRAM_LINK = "https://t.me/ESCROWERC";
+
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,
     WALLET_IS_NOT_SIGNER_OR_OWNER: 2,

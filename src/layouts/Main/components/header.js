@@ -26,6 +26,7 @@ import { useAccount, useConnect, useDisconnect, useWalletClient } from "wagmi";
 import { InjectedConnector } from "wagmi/connectors/injected";
 import { MetaMaskConnector } from "@wagmi/core/connectors/metaMask";
 import { mainnet, goerli, polygonMumbai } from '@wagmi/core/chains';
+import { TELEGRAM_LINK } from "@/common/constants";
 
 const Header = ({ showAnnounceBar, ...props }) => {
   const { address, isConnected } = useAccount();
@@ -46,6 +47,9 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const { disconnect } = useDisconnect();
   const router = useRouter();
 
+  const openTelegramLink = () => {
+    window.open(TELEGRAM_LINK, '_blank');
+  }
   useEffect(() => {
     setPath(router.route);
   }, []);
@@ -123,6 +127,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
             fontSize={30}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
+            onClick={()=> openTelegramLink()}
           />
           <IconButton
             aria-label="Twitter"
@@ -265,6 +270,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
             fontSize={40}
             colorScheme="whiteAlpha"
             backgroundColor="transparent"
+            onClick={()=> openTelegramLink()}
           />
           <IconButton
             aria-label="Twitter"
