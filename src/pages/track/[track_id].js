@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import MainFrame from "@/layouts/Main";
 import { useRouter } from "next/router";
 import { useAccount } from "wagmi";
-import { FaCopy } from "react-icons/fa";
+import { FaArrowUp, FaCopy } from "react-icons/fa";
 import {
   writeContract,
   waitForTransaction,
@@ -40,7 +40,9 @@ import {
   ESCROW_LINK_PREFIX,
   ESCROW_TYPE,
   ESCROW_TRACK_PREFIX,
+  ETHERSCAN_PRIFIX,
 } from "@/common/constants";
+import { FaEthereum } from "react-icons/fa";
 import Escrow from "@/abi/Escrow.json";
 import Chat from "@/components/Chat";
 import { toast } from "react-toastify";
@@ -80,6 +82,7 @@ export default function TrackingPage() {
     TRAKING_STATUS.WALLET_NOT_CONNECTED
   );
   const [escrowInfo, setEscrowInfo] = useState(undefined);
+  const [etherscanURL, setEtherscanURL] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { activeStep, setActiveStep } = useSteps({
     index: 2,
@@ -209,7 +212,7 @@ export default function TrackingPage() {
   };
 
   const onOpenEtherscan = () => {
-
+    window.open(ETHERSCAN_PRIFIX + etherscanURL, '_blank');
   }
   const getEscrowInfo = useCallback(async (id) => {
     const { readContract } = getPublicClient({ chainId: CHAIN_ID });
@@ -225,7 +228,12 @@ export default function TrackingPage() {
       if (dbData.status == 200) {
         if (dbData.data.status == ESCROW_STATUS.SIGNER_DELIVERED) {
           data[4] = Number(dbData.data.status);
+        }else if (dbData.data.status = ESCROW_STATUS.RELEASED) {
+          console.log("db data", dbData);
+          setEtherscanURL(dbData.data.contract_hash);          
         }
+
+        
       }
       setEscrowInfo(data);
     } catch (e) {
@@ -359,15 +367,16 @@ export default function TrackingPage() {
     } else if (escrowInfo[4] == ESCROW_STATUS.RELEASED) {
       return (<>
         <HStack className="relative mt-[12px]">
-          <Button
-            isLoading={isLoading}
-            className={`uppercase`}
+          <Button            
+            className={`uppercase hover:text-black`}
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}
             fontSize={"12px"}
             paddingTop={"4px"}
             onClick={() => onOpenEtherscan()}
+            leftIcon={<FaEthereum  fontSize={20}/>}
+            rightIcon={<FaArrowUp className="rotate-45" />}
           >
             Etherscan
           </Button>
