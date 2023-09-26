@@ -137,7 +137,6 @@ const Header = ({ showAnnounceBar, ...props }) => {
               variant={"outline"}
               borderRadius={"10px"}
               colorScheme="green"
-              paddingTop={"8px"}
               width={40}
               height={12}
               onClick={() => {
