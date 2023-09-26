@@ -66,7 +66,7 @@ export default function EscrowInfoPage() {
         toast.error("Failed to sign escrow");
       }
     } catch (e) {
-      console.log(e);
+      console.log("Sing To Buy Escrow",e);
     } finally {
       setIsLoading(false);
     }
@@ -94,7 +94,10 @@ export default function EscrowInfoPage() {
         toast.error("Failed to sign escrow");
       }
     } catch (e) {
-      console.log(e);
+      console.log("Sing To Sell Escrow", e);
+      if (e.message.includes("account does not have enough funds")) {
+        toast.error("As payee you do not have enough eth");        
+      }
     } finally {
       setIsLoading(false);
     }
