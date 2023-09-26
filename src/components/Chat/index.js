@@ -141,7 +141,6 @@ export default function Chat({
             width={{ base: "130px", sm: "100%" }}
             isDisabled={!isChatEnabled}
             className={`uppercase`}
-            paddingTop={"4px"}
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}

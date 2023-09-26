@@ -192,7 +192,7 @@ export default function TrackingPage() {
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
       if (res.status == "success") {
-        await updateEscrow(track_id, { status: ESCROW_STATUS.RELEASED });
+        await updateEscrow(track_id, { status: ESCROW_STATUS.RELEASED, hash: hash });
         toast.success("Success to Release");
         setEscrowInfo((old) => {
           old[4] = ESCROW_STATUS.RELEASED;
@@ -208,6 +208,9 @@ export default function TrackingPage() {
     }
   };
 
+  const onOpenEtherscan = () => {
+
+  }
   const getEscrowInfo = useCallback(async (id) => {
     const { readContract } = getPublicClient({ chainId: CHAIN_ID });
     try {
@@ -217,6 +220,7 @@ export default function TrackingPage() {
         functionName: "escrowTransactions",
         args: [id],
       });
+      console.log(data, "data");
       const dbData = await escrowById(id);
       if (dbData.status == 200) {
         if (dbData.data.status == ESCROW_STATUS.SIGNER_DELIVERED) {
@@ -352,6 +356,23 @@ export default function TrackingPage() {
           </>
         );
       }
+    } else if (escrowInfo[4] == ESCROW_STATUS.RELEASED) {
+      return (<>
+        <HStack className="relative mt-[12px]">
+          <Button
+            isLoading={isLoading}
+            className={`uppercase`}
+            variant={"outline"}
+            colorScheme="green"
+            borderRadius={"full"}
+            fontSize={"12px"}
+            paddingTop={"4px"}
+            onClick={() => onOpenEtherscan()}
+          >
+            Etherscan
+          </Button>
+        </HStack>
+      </>);
     }
   };
   const contents = (tStatus) => {
@@ -370,7 +391,6 @@ export default function TrackingPage() {
             className={`uppercase`}
             variant={"outline"}
             colorScheme="green"
-            paddingTop={"8px"}
             width={60}
             height={14}
             onClick={() => router.push(ESCROW_LINK_PREFIX + track_id)}

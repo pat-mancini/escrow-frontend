@@ -247,7 +247,6 @@ export default function EscrowInfoPage() {
                 className={`uppercase`}
                 variant={"outline"}
                 colorScheme="green"
-                paddingTop={"8px"}
                 width={60}
                 height={14}
                 onClick={() => onClickSignTransaction()}

@@ -221,7 +221,6 @@ export default function Transaction() {
                   }`}
                   variant={"outline"}
                   colorScheme="green"
-                  paddingTop={"8px"}
                   width={60}
                   height={14}
                   onClick={() => setRoletype(2)}
@@ -234,7 +233,6 @@ export default function Transaction() {
                   }`}
                   variant={"outline"}
                   colorScheme="green"
-                  paddingTop={"8px"}
                   width={60}
                   height={14}
                   onClick={() => setRoletype(1)}
@@ -399,8 +397,7 @@ export default function Transaction() {
                 fontSize={"sm"}
                 className={`uppercase hover:text-black hover:drop-shadow-[0_4px_4px_rgba(0,213,75,1)] hover:border-[#00D54B]`}
                 variant={"outline"}
-                colorScheme="green"
-                paddingTop={"8px"}
+                colorScheme="green"                
                 width={60}
                 height={14}
                 onClick={() => {

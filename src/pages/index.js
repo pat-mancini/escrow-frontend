@@ -58,7 +58,6 @@ export default function Homepage() {
             colorScheme="green"
             borderRadius={"10px"}
             variant={"outline"}
-            paddingTop={"4px"}
             width={60}
             height={12}
             backgroundColor={"#0005"}
@@ -73,7 +72,6 @@ export default function Homepage() {
             borderRadius={"10px"}
             variant={"outline"}
             mt={"40px"}
-            paddingTop={"4px"}
             backgroundColor={"#0005"}
             width={60}
             height={12}

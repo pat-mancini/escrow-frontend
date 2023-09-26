@@ -46,7 +46,6 @@ export default function Escrows() {
                   }`}
                 colorScheme="green"
                 variant={"outline"}
-                paddingTop={"8px"}
                 width={"100px"}
                 height={"35px"}
                 rounded={"full"}
@@ -59,7 +58,6 @@ export default function Escrows() {
                   }`}
                 colorScheme="green"
                 variant={"outline"}
-                paddingTop={"8px"}
                 width={"100px"}
                 height={"35px"}
                 rounded={"full"}
@@ -72,7 +70,6 @@ export default function Escrows() {
                   }`}
                 colorScheme="green"
                 variant={"outline"}
-                paddingTop={"8px"}
                 width={"80px"}
                 height={"35px"}
                 rounded={"full"}
@@ -105,7 +102,6 @@ export default function Escrows() {
                       className={`uppercase`}
                       colorScheme="green"
                       variant={"outline"}
-                      paddingTop={"8px"}
                       width={"80px"}
                       height={"35px"}
                       rounded={"lg"}

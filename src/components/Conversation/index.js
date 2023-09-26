@@ -7,7 +7,7 @@ function ConversationItem({ right, content, username }) {
         return (
             <div className='w-full flex justify-end'>
                 <div className='flex gap-3 justify-end'>
-                    <div className='max-w-[65%] bg-violet-500 p-3 bg-[#3b82f6] text-sm rounded-xl rounded-br-none'>
+                    <div className='max-w-[65%] p-3 bg-[#3b82f6] text-sm rounded-xl rounded-br-none'>
                         <p className='text-white'>{content}</p>
                     </div>
                     <div className='mt-auto'>
