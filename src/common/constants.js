@@ -1,4 +1,4 @@
-const PLATFORM = "ethereum";
+const PLATFORM = "mumbai";
 const ETHEREUM_CONTRACT_ADDR = "0x2a412Df7e18B847e953c2Bc6ae90581dEe8571e3";
 const GOERLI_CONTRACT_ADDR = "0x1EA1F3487487C7a4dfed30de0e5A83Ad227B3851";
 const MUMBAI_CONTRACT_ADDR = "0x260b921d1Ab3b91565D6433080b0449dEd2301AC";
@@ -22,6 +22,8 @@ export const WEB_SOCKET_BASE = process.env.NEXT_PUBLIC_WEB_SOCKET;
 export const TELEGRAM_LINK = "https://t.me/ESCROWERC";
 export const TWITTER_LINK = "https://x.com/escrowerc?s=21";
 export const LITEPAPER_LINK = "https://escrow-1.gitbook.io/daily-planning/";
+export const SENDBIRD_APP_ID="ECAFDC74-81CB-4F26-8F52-F1F2E30734D4";
+
 
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,

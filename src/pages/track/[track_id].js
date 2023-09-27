@@ -49,6 +49,7 @@ import { toast } from "react-toastify";
 import PopView from "@/components/PopView";
 import { escrowById, updateEscrow } from "@/api";
 import { storeToClipBoard } from "@/common/utils";
+import ChatWithSendBird from "@/components/ChatWithSendBird";
 
 const steps = [
   {
@@ -84,6 +85,8 @@ export default function TrackingPage() {
   const [escrowInfo, setEscrowInfo] = useState(undefined);
   const [etherscanURL, setEtherscanURL] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const [walletInfo, setWalletInfo] = useState({ creator: "", signer: "" });
   const { activeStep, setActiveStep } = useSteps({
     index: 2,
     count: steps.length,
@@ -195,7 +198,10 @@ export default function TrackingPage() {
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
       if (res.status == "success") {
-        await updateEscrow(track_id, { status: ESCROW_STATUS.RELEASED, hash: hash });
+        await updateEscrow(track_id, {
+          status: ESCROW_STATUS.RELEASED,
+          hash: hash,
+        });
         toast.success("Success to Release");
         setEscrowInfo((old) => {
           old[4] = ESCROW_STATUS.RELEASED;
@@ -212,8 +218,8 @@ export default function TrackingPage() {
   };
 
   const onOpenEtherscan = () => {
-    window.open(ETHERSCAN_PRIFIX + etherscanURL, '_blank');
-  }
+    window.open(ETHERSCAN_PRIFIX + etherscanURL, "_blank");
+  };
   const getEscrowInfo = useCallback(async (id) => {
     const { readContract } = getPublicClient({ chainId: CHAIN_ID });
     try {
@@ -226,14 +232,17 @@ export default function TrackingPage() {
       console.log(data, "data");
       const dbData = await escrowById(id);
       if (dbData.status == 200) {
+        console.log("data", dbData);
         if (dbData.data.status == ESCROW_STATUS.SIGNER_DELIVERED) {
           data[4] = Number(dbData.data.status);
-        }else if (dbData.data.status = ESCROW_STATUS.RELEASED) {
+        } else if ((dbData.data.status = ESCROW_STATUS.RELEASED)) {
           console.log("db data", dbData);
-          setEtherscanURL(dbData.data.contract_hash);          
+          setEtherscanURL(dbData.data.contract_hash);
         }
-
-        
+        setWalletInfo({
+          creator: dbData.data.escrow_creator,
+          signer: dbData.data.escrow_signer,
+        });
       }
       setEscrowInfo(data);
     } catch (e) {
@@ -254,7 +263,7 @@ export default function TrackingPage() {
   //       if (track_id != undefined && track_id != null) {
   //         console.log('called');
   //         getEscrowInfo(track_id);
-  //       }   
+  //       }
   //     }, 5000);
   //   }
 
@@ -275,17 +284,17 @@ export default function TrackingPage() {
           case ESCROW_STATUS.CONNECTOR_SIGNED:
           case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
-            if(scrollRef.current != null) scrollRef.current.scrollLeft = 320;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 320;
 
             break;
           case ESCROW_STATUS.SIGNER_DELIVERED:
           case ESCROW_STATUS.DELIVERED:
             setActiveStep(3);
-            if(scrollRef.current != null) scrollRef.current.scrollLeft = 640;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 640;
             break;
           case ESCROW_STATUS.RELEASED:
             setActiveStep(4);
-            if(scrollRef.current != null) scrollRef.current.scrollLeft = 980;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 980;
             break;
           default:
             setActiveStep(0);
@@ -365,23 +374,25 @@ export default function TrackingPage() {
         );
       }
     } else if (escrowInfo[4] == ESCROW_STATUS.RELEASED) {
-      return (<>
-        <HStack className="relative mt-[12px]">
-          <Button            
-            className={`uppercase hover:text-black`}
-            variant={"outline"}
-            colorScheme="green"
-            borderRadius={"full"}
-            fontSize={"12px"}
-            paddingTop={"4px"}
-            onClick={() => onOpenEtherscan()}
-            leftIcon={<FaEthereum  fontSize={20}/>}
-            rightIcon={<FaArrowUp className="rotate-45" />}
-          >
-            Etherscan
-          </Button>
-        </HStack>
-      </>);
+      return (
+        <>
+          <HStack className="relative mt-[12px]">
+            <Button
+              className={`uppercase hover:text-black`}
+              variant={"outline"}
+              colorScheme="green"
+              borderRadius={"full"}
+              fontSize={"12px"}
+              paddingTop={"4px"}
+              onClick={() => onOpenEtherscan()}
+              leftIcon={<FaEthereum fontSize={20} />}
+              rightIcon={<FaArrowUp className="rotate-45" />}
+            >
+              Etherscan
+            </Button>
+          </HStack>
+        </>
+      );
     }
   };
   const contents = (tStatus) => {
@@ -417,7 +428,10 @@ export default function TrackingPage() {
     } else {
       return (
         <>
-          <Box className="w-full overflow-x-auto overflow-y-hidden" ref={scrollRef}>
+          <Box
+            className="w-full overflow-x-auto overflow-y-hidden"
+            ref={scrollRef}
+          >
             <Box className="w-max-[1200px] sm:w-max-[968px] min-w-[1200px] sm:min-w-[968px] ml-[80px] mr-[60px] sm:mx-0">
               <HStack
                 width={"full"}
@@ -484,8 +498,10 @@ export default function TrackingPage() {
                     color={"white"}
                   >
                     {steps[1].caution}
-                    <br/>
-                    <span className="text-[#EB00FF] font-bold">REFRESH PAGE IF STATE HAS NOT UPDATED</span>
+                    <br />
+                    <span className="text-[#EB00FF] font-bold">
+                      REFRESH PAGE IF STATE HAS NOT UPDATED
+                    </span>
                   </Text>
                   {escrowInfo[4] == ESCROW_STATUS.CONNECTOR_SIGNED &&
                     trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
@@ -613,7 +629,7 @@ export default function TrackingPage() {
               </HStack>
             </Box>
           </Box>
-          <Chat
+          {/* <Chat
             roomID={track_id}
             isSupportEnabled={
               trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER ||
@@ -629,7 +645,8 @@ export default function TrackingPage() {
                 : false
             }
             wallet={address}
-          />
+          /> */}
+          <ChatWithSendBird roomID={track_id} walletInfo={walletInfo} />
         </>
       );
     }
