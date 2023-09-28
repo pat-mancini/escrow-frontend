@@ -324,7 +324,7 @@ export default function Transaction() {
                   }`}
                   color={"#EB00FF"}
                 >
-                  ${numberWithCommas(feeAmount)}
+                  ETH {numberWithCommas(feeAmount)}
                 </Text>
               </HStack>
               <HStack justifyContent={"space-between"} mt={"-8px"}>
@@ -338,7 +338,7 @@ export default function Transaction() {
                   }`}
                   color={"#EB00FF"}
                 >
-                  ${numberWithCommas(totalAmount)}
+                  ETH {numberWithCommas(totalAmount)}
                 </Text>
               </HStack>
             </VStack>

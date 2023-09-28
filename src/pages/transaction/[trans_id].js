@@ -229,7 +229,7 @@ export default function EscrowInfoPage() {
                   backgroundColor={"gray.500"}
                   fontSize="1.2em"
                 >
-                  $
+                  ETH
                 </InputLeftElement>
                 <Input
                   backgroundColor={"#EB00FF"}
