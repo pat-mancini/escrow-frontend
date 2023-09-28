@@ -284,17 +284,17 @@ export default function TrackingPage() {
           case ESCROW_STATUS.CONNECTOR_SIGNED:
           case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
-            if (scrollRef.current != null) scrollRef.current.scrollLeft = 320;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 340;
 
             break;
           case ESCROW_STATUS.SIGNER_DELIVERED:
           case ESCROW_STATUS.DELIVERED:
             setActiveStep(3);
-            if (scrollRef.current != null) scrollRef.current.scrollLeft = 640;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 670;
             break;
           case ESCROW_STATUS.RELEASED:
             setActiveStep(4);
-            if (scrollRef.current != null) scrollRef.current.scrollLeft = 960;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 1000;
             break;
           default:
             setActiveStep(0);
@@ -429,26 +429,27 @@ export default function TrackingPage() {
       return (
         <>
           <Box
-            className="w-full overflow-x-auto overflow-y-hidden mb-[24px]"
+            className="w-full overflow-x-auto overflow-y-hidden mb-[24px] hide-scroll-bar"
             ref={scrollRef}
           >
             <Box className="w-max-[1200px] sm:w-max-[968px] min-w-[1200px] sm:min-w-[968px] ml-[80px] mr-[60px] sm:mx-0">
               <HStack
                 width={"full"}
-                className="flex justify-between !pr-[20px]"
+                className="flex justify-between"
                 marginTop={"40px"}
               >
                 {steps.map((step, index) => (
                   <Text
-                    className={`font-united-kingdom-regular step-${index}`}
+                    className={`font-united-kingdom-regular step-title-${index}`}
                     key={index}
                     color={`${activeStep <= index ? "white" : "#EB00FF"}}`}
+                    textAlign={'center'}
                   >
                     {step.caption}
                   </Text>
                 ))}
               </HStack>
-              <Stack marginLeft={"82px"} marginRight={"102px"}>
+              <Stack marginLeft={"82px"} marginRight={"82px"}>
                 <Stepper
                   className="w-full"
                   gap={"0"}

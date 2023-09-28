@@ -401,19 +401,28 @@ a {
   text-shadow: 3px -8px 18px #eb00ff;
 }
 
-// .step-0 {
-// }
+.hide-scroll-bar::-webkit-scrollbar {
+  display: none;
+}
 
-// .step-1 {
-//   margin-left: -30px;
-// }
+.hide-scroll-bar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.step-title-0 {
+  margin-left: 10px !important;
+}
 
-// .step-2 {
-//   margin-left: -30px;
-// }
+.step-title-1 {
+  
+}
 
-// .step-3 {
-// }
+.step-title-2 {
+  
+}
+
+.step-title-3 {
+}
 
 .Toastify__toast-container--top-right {
   top: 6em !important;
