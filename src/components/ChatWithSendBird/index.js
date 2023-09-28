@@ -56,7 +56,7 @@ export default function ChatWithSendBird({
     }
     if (ch == null) { //groupChannel.getChannel function failed if roomID channel is not created in this case create the channel
       const params = {
-        name: "Chat",
+        name: roomID,
         channelUrl: roomID,
         invitedUserIds: [getShortName(walletInfo.creator), getShortName(walletInfo.signer)],
         operatorUserIds: [getShortName(walletInfo.creator), getShortName(walletInfo.signer)],
@@ -67,7 +67,7 @@ export default function ChatWithSendBird({
     }
     console.log("channel", ch);
     setChannel(ch);
-    
+    console.log("channel = ", ch.url);
   };
   useEffect(() => {
     createChannel();
@@ -76,7 +76,7 @@ export default function ChatWithSendBird({
   return (
     <Box className="h-[400px]">
       {/* <HStack marginTop={"10px"}> */}
-          <SBProvider className="h-[100%]" appId={SENDBIRD_APP_ID} theme="dark" userId={address} nickname={address}>
+          <SBProvider className="h-[100%]" appId={SENDBIRD_APP_ID} theme="dark" userId={getShortName(address)} nickname={getShortName(address)}>
               <CustomSB currentChannelUrl={channel.url}/>
           </SBProvider>
       {/* </HStack> */}

@@ -429,7 +429,7 @@ export default function TrackingPage() {
       return (
         <>
           <Box
-            className="w-full overflow-x-auto overflow-y-hidden"
+            className="w-full overflow-x-auto overflow-y-hidden mb-[24px]"
             ref={scrollRef}
           >
             <Box className="w-max-[1200px] sm:w-max-[968px] min-w-[1200px] sm:min-w-[968px] ml-[80px] mr-[60px] sm:mx-0">
