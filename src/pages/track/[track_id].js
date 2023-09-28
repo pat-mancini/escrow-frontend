@@ -294,7 +294,7 @@ export default function TrackingPage() {
             break;
           case ESCROW_STATUS.RELEASED:
             setActiveStep(4);
-            if (scrollRef.current != null) scrollRef.current.scrollLeft = 980;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 960;
             break;
           default:
             setActiveStep(0);
@@ -484,17 +484,29 @@ export default function TrackingPage() {
                     fontSize={"13px"}
                     borderRadius={"10px"}
                     width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[0].caution}
                   </Text>
+                  {escrowInfo[4] == ESCROW_STATUS.CREATED &&
+                    trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
+                      <Text
+                        className="uppercase"
+                        color={"#EB00FF"}
+                        fontSize={"12px"}
+                      >
+                        SIGNEES 1/2{" "}
+                      </Text>
+                    )}
                 </VStack>
                 <VStack>
                   <Text
                     className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
-                    width={"190px"}
+                    width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[1].caution}
@@ -544,7 +556,8 @@ export default function TrackingPage() {
                     className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
-                    width={"220px"}
+                    width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[2].caution}
@@ -619,7 +632,8 @@ export default function TrackingPage() {
                     className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
-                    width={"240px"}
+                    width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[3].caution}
