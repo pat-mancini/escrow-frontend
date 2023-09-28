@@ -38,7 +38,7 @@ const Header = ({ showAnnounceBar, ...props }) => {
     connector: new MetaMaskConnector({
       chains: [mainnet, goerli, polygonMumbai],
     }),
-    chainId: polygonMumbai.id
+    chainId: mainnet.id
   });
 
   const onMenuClicked = () => {
