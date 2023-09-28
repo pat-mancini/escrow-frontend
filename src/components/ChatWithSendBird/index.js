@@ -8,6 +8,7 @@ import {
 import { useAccount } from "wagmi";
 import SBProvider from '@sendbird/uikit-react/SendbirdProvider'
 import CustomSB from "./CustomSB";
+import { getShortName } from "@/common/utils";
 
 export default function ChatWithSendBird({
   roomID = "",
