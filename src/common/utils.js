@@ -28,3 +28,6 @@ export function numberWithCommas(value) {
   return num;
 }
 
+export function getShortName(full_name = '') {
+  return `${full_name.slice(-4)}`.toUpperCase()
+}

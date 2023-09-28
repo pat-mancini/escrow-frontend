@@ -46,7 +46,7 @@ export default function ChatWithSendBird({
     try {
       console.log("walletid, roomid, sendBird", roomID, sendBird);
 
-      await sendBird.connect(address);
+      await sendBird.connect(getShortName(address));
 
       ch = await sendBird.groupChannel.getChannel(roomID);
       console.log("channel", ch);
@@ -55,10 +55,10 @@ export default function ChatWithSendBird({
     }
     if (ch == null) { //groupChannel.getChannel function failed if roomID channel is not created in this case create the channel
       const params = {
-        name: roomID,
+        name: "Chat",
         channelUrl: roomID,
-        invitedUserIds: [walletInfo.creator, walletInfo.signer],
-        operatorUserIds: [walletInfo.creator, walletInfo.signer],
+        invitedUserIds: [getShortName(walletInfo.creator), getShortName(walletInfo.signer)],
+        operatorUserIds: [getShortName(walletInfo.creator), getShortName(walletInfo.signer)],
         isDistinct: false
       };
 
@@ -73,10 +73,9 @@ export default function ChatWithSendBird({
   }, [sendBird, walletInfo]);
 
   return (
-    <Box>
-      <Button onClick={() => onChatHandle()}>Chat</Button>
+    <Box className="h-[400px]">
       {/* <HStack marginTop={"10px"}> */}
-          <SBProvider appId={SENDBIRD_APP_ID} theme="dark" userId={address} nickname={address}>
+          <SBProvider className="h-[100%]" appId={SENDBIRD_APP_ID} theme="dark" userId={address} nickname={address}>
               <CustomSB currentChannelUrl={channel.url}/>
           </SBProvider>
       {/* </HStack> */}
