@@ -141,7 +141,6 @@ export default function Chat({
             width={{ base: "130px", sm: "100%" }}
             isDisabled={!isChatEnabled}
             className={`uppercase`}
-            paddingTop={"4px"}
             variant={"outline"}
             colorScheme="green"
             borderRadius={"full"}
@@ -149,7 +148,7 @@ export default function Chat({
           >
             Chat
           </Button>
-          <Button
+          {/* <Button
             width={{ base: "130px", sm: "100%" }}
             isDisabled={!isSupportEnabled}
             className={`uppercase`}
@@ -160,7 +159,7 @@ export default function Chat({
             onClick={() => {}}
           >
             Support
-          </Button>
+          </Button> */}
         </HStack>
         <Container width={{ base: "100%", sm: "70%" }} padding={0}>
           <Text color={"white"}>Escrow chat</Text>
@@ -176,6 +175,11 @@ export default function Chat({
               onChange={(e) => setMsg(e.target.value)}
               onBlur={onFocusChange}
               onFocus={updateFocus}
+              onKeyDown={(e) => {
+                if(e.key === 'Enter') {
+                  submitMessage();
+                }
+              }}
             />
             <Button
               className={`uppercase pt-[6px]`}

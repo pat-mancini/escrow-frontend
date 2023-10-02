@@ -23,6 +23,11 @@ export function storeToClipBoard(info) {
 }
 
 export function numberWithCommas(value) {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  let parts = value.toString().split(".");
+  let num = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (parts[1] ? "." + parts[1] : "");
+  return num;
 }
 
+export function getShortName(full_name = '') {
+  return `${full_name.slice(-4)}`.toUpperCase()
+}

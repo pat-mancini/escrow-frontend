@@ -42,10 +42,11 @@ import { numberWithCommas, storeToClipBoard } from "@/common/utils";
 import PopView from "@/components/PopView";
 import { useRouter } from "next/router";
 import CopyPng from "@/assets/images/copy.png";
+import { UserRejectedRequestError, parseEther } from "viem";
 
 export default function Transaction() {
   const { address, isConnected } = useAccount();
-  const [roleType, setRoletype] = useState(0); ////1 Payee, 2 Provider
+  const [roleType, setRoletype] = useState(2); ////1 Payee, 2 Provider
   const [description, setDescription] = useState("");
   const [descriptionLength, setDescriptionLength] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
@@ -64,36 +65,17 @@ export default function Transaction() {
     try {
       setIsLoading(true);
       let totalAmountInValue = totalAmount.replace(",", "");
-      console.log("usd_amount", totalAmountInValue);
       let escrowId = Web3.utils.randomHex(32);
-
-      let usdAmount = new BigNumber(10)
-        .pow(TOKEN_DECIMAL)
-        .multipliedBy(totalAmountInValue)
-        .toFixed();
-
-      const approveConfig = await prepareWriteContract({
-        address: TOKEN_ADDR,
-        abi: XToken,
-        functionName: "approve",
-        args: [CONTRACT_ADDR, usdAmount],
-      });
-
-      const { hash: approveHash } = await writeContract(approveConfig);
-      let res = await waitForTransaction({ hash: approveHash });
-      if (res.status != "success") {
-        toast.error("Failed to approve");
-        return;
-      }
 
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "createBuyEscrow",
-        args: [usdAmount, description, escrowId],
+        args: [parseEther(totalAmountInValue), description, escrowId],
+        value: parseEther(totalAmountInValue),
       });
       const { hash } = await writeContract(config);
-      res = await waitForTransaction({ hash });
+      let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
         setEscrowLink(ESCROW_LINK_PREFIX + escrowId);
@@ -110,7 +92,10 @@ export default function Transaction() {
         toast.error("Failed to create escrow");
       }
     } catch (e) {
-      console.log("Error on Generate Id", e);
+      console.log("Error on createBuyEscrow", e);
+      if (e.message.includes("account does not have enough funds")) {
+        toast.error("As payee you do not have enough eth");        
+      }
     } finally {
       setIsLoading(false);
     }
@@ -120,20 +105,16 @@ export default function Transaction() {
     try {
       setIsLoading(true);
       let totalAmountInValue = totalAmount.replace(",", "");
-      console.log("usd_amount", totalAmountInValue);
 
       let escrowId = Web3.utils.randomHex(32);
-      let usdAmount = new BigNumber(10)
-        .pow(TOKEN_DECIMAL)
-        .multipliedBy(totalAmountInValue)
-        .toFixed();
-
+      console.log("escrow id", escrowId);
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "createSellEscrow",
-        args: [usdAmount, description, escrowId],
+        args: [parseEther(totalAmountInValue), description, escrowId],
       });
+
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
 
@@ -152,14 +133,19 @@ export default function Transaction() {
         toast.error("Failed to create escrow");
       }
     } catch (e) {
-      console.log("Error on Generate Id", e);
+      if (e.message.includes("User rejected the request")) {
+        toast.error("User rejected the request");
+      } else if (e.message.includes("account does not have enough funds")) {
+        toast.error("As payee you do not have enough eth");
+      }
+      console.log("Error on create sell Escrow", e);
     } finally {
       setIsLoading(false);
     }
   };
 
   const onClickGenerateId = async () => {
-    if(isConnected == false) {
+    if (isConnected == false) {
       toast.error("Please connect Wallet");
       return;
     }
@@ -201,9 +187,9 @@ export default function Transaction() {
 
   const onChangeUsdAmount = (e) => {
     let tValue = e.target.value;
-    tValue = tValue.replace("$", "");
+    tValue = tValue.replace("ETH", "");
     tValue = tValue.replace(" ", "");
-    setUsdEscrowAmount("$ " + tValue);
+    setUsdEscrowAmount("ETH " + tValue);
     let fee = new BigNumber(tValue).dividedBy(100).multipliedBy(2.5);
     let total = new BigNumber(tValue).plus(fee);
     setFeeAmount(isNaN(fee.toFixed()) ? "0" : fee.toFixed());
@@ -221,7 +207,6 @@ export default function Transaction() {
           >
             <VStack alignItems={"left"}>
               <HStack>
-                
                 <Text
                   className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
@@ -238,12 +223,11 @@ export default function Transaction() {
               </HStack>
               <HStack justifyContent={"space-between"}>
                 <Button
-                  className={`uppercase hover:text-black ${
+                  className={`uppercase font-united-kingdom-regular hover:text-black ${
                     roleType == 2 ? "!bg-[#EB00FF] !text-black" : ""
                   }`}
                   variant={"outline"}
                   colorScheme="green"
-                  paddingTop={"8px"}
                   width={60}
                   height={14}
                   onClick={() => setRoletype(2)}
@@ -251,12 +235,11 @@ export default function Transaction() {
                   Provider
                 </Button>
                 <Button
-                  className={`uppercase hover:text-black ${
+                  className={`uppercase font-united-kingdom-regular hover:text-black ${
                     roleType == 1 ? "!bg-[#EB00FF] !text-black" : ""
                   }`}
                   variant={"outline"}
                   colorScheme="green"
-                  paddingTop={"8px"}
                   width={60}
                   height={14}
                   onClick={() => setRoletype(1)}
@@ -300,12 +283,13 @@ export default function Transaction() {
                   className="uppercase font-united-kingdom-regular"
                   fontSize={{ base: "xs", md: "xl" }}
                 >
-                  <span className="font-heavy">*</span>Amount &nbsp;(&nbsp;USDC ERC20&nbsp;)
+                  <span className="font-heavy">*</span>Amount
+                  &nbsp;(&nbsp;ETH&nbsp;)
                 </Text>
                 <PopView
                   title={"Currency"}
                   contents={
-                    "Currently our services are limited to accepting USDC ERC20 only. Any other currency will result in loss of funds"
+                    "Currently our services are limited to accepting ETH only. Any other currency will result in loss of funds"
                   }
                   placement="right"
                 />
@@ -340,7 +324,7 @@ export default function Transaction() {
                   }`}
                   color={"#EB00FF"}
                 >
-                  ${numberWithCommas(feeAmount)}
+                  ETH {numberWithCommas(feeAmount)}
                 </Text>
               </HStack>
               <HStack justifyContent={"space-between"} mt={"-8px"}>
@@ -354,7 +338,7 @@ export default function Transaction() {
                   }`}
                   color={"#EB00FF"}
                 >
-                  ${numberWithCommas(totalAmount)}
+                  ETH {numberWithCommas(totalAmount)}
                 </Text>
               </HStack>
             </VStack>
@@ -422,7 +406,6 @@ export default function Transaction() {
                 className={`uppercase hover:text-black hover:drop-shadow-[0_4px_4px_rgba(0,213,75,1)] hover:border-[#00D54B]`}
                 variant={"outline"}
                 colorScheme="green"
-                paddingTop={"8px"}
                 width={60}
                 height={14}
                 onClick={() => {

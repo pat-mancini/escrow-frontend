@@ -35,13 +35,14 @@ import { toast } from "react-toastify";
 import { formatUnits } from "ethers";
 import { FaCheckCircle } from "react-icons/fa";
 import { signEscrow } from "@/api";
+import { parseEther } from "viem";
 
 export default function EscrowInfoPage() {
   const router = useRouter();
   const { address } = useAccount();
   const { trans_id } = router.query;
   const [roleType, setRoletype] = useState(0); //1 Payee, 2 Provider
-  const [usdEscrowAmount, setUsdEscrowAmount] = useState(0);
+  const [escrowAmount, setEscrowAmount] = useState(0);
   const [description, setDescription] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -65,7 +66,7 @@ export default function EscrowInfoPage() {
         toast.error("Failed to sign escrow");
       }
     } catch (e) {
-      console.log(e);
+      console.log("Sing To Buy Escrow",e);
     } finally {
       setIsLoading(false);
     }
@@ -73,34 +74,18 @@ export default function EscrowInfoPage() {
 
   const signToSellEscrow = async () => {
     try {
-      setIsLoading(true);
-      let usdAmount = new BigNumber(10)
-        .pow(TOKEN_DECIMAL)
-        .multipliedBy(usdEscrowAmount)
-        .toFixed();
-      const approveConfig = await prepareWriteContract({
-        address: TOKEN_ADDR,
-        abi: XToken,
-        functionName: "approve",
-        args: [CONTRACT_ADDR, usdAmount],
-      });
-
-      const { hash: approveHash } = await writeContract(approveConfig);
-      let res = await waitForTransaction({ hash: approveHash });
-      if (res.status != "success") {
-        toast.error("Failed to approve");
-        return;
-      }
+      setIsLoading(true);      
 
       const config = await prepareWriteContract({
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "signToSellEscrow",
         args: [trans_id],
+        value: parseEther(escrowAmount)
       });
 
       const { hash } = await writeContract(config);
-      res = await waitForTransaction({ hash });
+      let res = await waitForTransaction({ hash });
 
       if (res.status == "success") {
         res = await signEscrow(trans_id, address);
@@ -109,7 +94,10 @@ export default function EscrowInfoPage() {
         toast.error("Failed to sign escrow");
       }
     } catch (e) {
-      console.log(e);
+      console.log("Sing To Sell Escrow", e);
+      if (e.message.includes("account does not have enough funds")) {
+        toast.error("As payee you do not have enough eth");        
+      }
     } finally {
       setIsLoading(false);
     }
@@ -133,12 +121,13 @@ export default function EscrowInfoPage() {
         args: [id],
       });
       console.log(data);
-      setUsdEscrowAmount(formatUnits(data[2], TOKEN_DECIMAL));
+      setEscrowAmount(formatUnits(data[2], TOKEN_DECIMAL));
       setDescription(data[3]);
       setRoletype(data[5] + 1); //on contract side the type starts from 0 so plus one
     } catch (e) {
       console.log("error:", e);
     } finally {
+
     }
   }, []);
 
@@ -154,7 +143,7 @@ export default function EscrowInfoPage() {
         <Container maxWidth={"530px"}>
           <VStack color={"white"} spacing={"24px"} alignItems={"left"}>
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>
+              <Text className="uppercase font-united-kingdom-regular" fontSize={"2xl"}>
                 Role
               </Text>
               <HStack
@@ -216,7 +205,7 @@ export default function EscrowInfoPage() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>
+              <Text className="uppercase font-united-kingdom-regular" fontSize={"2xl"}>
                 Escrow Description
               </Text>
               <Textarea
@@ -230,8 +219,8 @@ export default function EscrowInfoPage() {
             </VStack>
 
             <VStack alignItems={"left"}>
-              <Text className="uppercase" fontSize={"2xl"}>
-                Amount(USDC ERC20)
+              <Text className="uppercase font-united-kingdom-regular" fontSize={"2xl"}>
+                Amount
               </Text>
               <InputGroup>
                 <InputLeftElement
@@ -240,7 +229,7 @@ export default function EscrowInfoPage() {
                   backgroundColor={"gray.500"}
                   fontSize="1.2em"
                 >
-                  $
+                  ETH
                 </InputLeftElement>
                 <Input
                   backgroundColor={"#EB00FF"}
@@ -248,8 +237,8 @@ export default function EscrowInfoPage() {
                   color={"black"}
                   textAlign={"right"}
                   prefix="$"
-                  value={usdEscrowAmount}
-                  onChange={(e) => setUsdEscrowAmount(e.target.value)}
+                  value={escrowAmount}
+                  onChange={(e) => setEscrowAmount(e.target.value)}
                   readOnly
                 />
               </InputGroup>
@@ -261,7 +250,6 @@ export default function EscrowInfoPage() {
                 className={`uppercase`}
                 variant={"outline"}
                 colorScheme="green"
-                paddingTop={"8px"}
                 width={60}
                 height={14}
                 onClick={() => onClickSignTransaction()}

@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import MainFrame from "@/layouts/Main";
 import { useRouter } from "next/router";
 import { useAccount } from "wagmi";
-import { FaCopy } from "react-icons/fa";
+import { FaArrowUp, FaCopy } from "react-icons/fa";
 import {
   writeContract,
   waitForTransaction,
@@ -40,13 +40,16 @@ import {
   ESCROW_LINK_PREFIX,
   ESCROW_TYPE,
   ESCROW_TRACK_PREFIX,
+  ETHERSCAN_PRIFIX,
 } from "@/common/constants";
+import { FaEthereum } from "react-icons/fa";
 import Escrow from "@/abi/Escrow.json";
 import Chat from "@/components/Chat";
 import { toast } from "react-toastify";
 import PopView from "@/components/PopView";
 import { escrowById, updateEscrow } from "@/api";
 import { storeToClipBoard } from "@/common/utils";
+import ChatWithSendBird from "@/components/ChatWithSendBird";
 
 const steps = [
   {
@@ -74,11 +77,16 @@ export default function TrackingPage() {
   const router = useRouter();
   const { track_id } = router.query;
   const { address, status } = useAccount();
+  const refreshTimer = useRef();
+  const isWorking = useRef();
   const [trakingStatus, setTrakingStatus] = useState(
     TRAKING_STATUS.WALLET_NOT_CONNECTED
   );
   const [escrowInfo, setEscrowInfo] = useState(undefined);
+  const [etherscanURL, setEtherscanURL] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const [walletInfo, setWalletInfo] = useState({ creator: "", signer: "" });
   const { activeStep, setActiveStep } = useSteps({
     index: 2,
     count: steps.length,
@@ -190,7 +198,10 @@ export default function TrackingPage() {
       const { hash } = await writeContract(config);
       let res = await waitForTransaction({ hash });
       if (res.status == "success") {
-        await updateEscrow(track_id, { status: ESCROW_STATUS.RELEASED });
+        await updateEscrow(track_id, {
+          status: ESCROW_STATUS.RELEASED,
+          hash: hash,
+        });
         toast.success("Success to Release");
         setEscrowInfo((old) => {
           old[4] = ESCROW_STATUS.RELEASED;
@@ -206,6 +217,9 @@ export default function TrackingPage() {
     }
   };
 
+  const onOpenEtherscan = () => {
+    window.open(ETHERSCAN_PRIFIX + etherscanURL, "_blank");
+  };
   const getEscrowInfo = useCallback(async (id) => {
     const { readContract } = getPublicClient({ chainId: CHAIN_ID });
     try {
@@ -215,11 +229,20 @@ export default function TrackingPage() {
         functionName: "escrowTransactions",
         args: [id],
       });
+      console.log(data, "data");
       const dbData = await escrowById(id);
       if (dbData.status == 200) {
+        console.log("data", dbData);
         if (dbData.data.status == ESCROW_STATUS.SIGNER_DELIVERED) {
           data[4] = Number(dbData.data.status);
+        } else if ((dbData.data.status = ESCROW_STATUS.RELEASED)) {
+          console.log("db data", dbData);
+          setEtherscanURL(dbData.data.contract_hash);
         }
+        setWalletInfo({
+          creator: dbData.data.escrow_creator,
+          signer: dbData.data.escrow_signer,
+        });
       }
       setEscrowInfo(data);
     } catch (e) {
@@ -234,6 +257,22 @@ export default function TrackingPage() {
     }
   }, [track_id, getEscrowInfo]);
 
+  // useEffect(() => {
+  //   if (refreshTimer.current == undefined) {
+  //     refreshTimer.current = setInterval(() => {
+  //       if (track_id != undefined && track_id != null) {
+  //         console.log('called');
+  //         getEscrowInfo(track_id);
+  //       }
+  //     }, 5000);
+  //   }
+
+  //   return () => {
+  //     clearInterval(refreshTimer.current);
+  //     refreshTimer.current = undefined;
+  //   }
+  // }, []);
+
   useEffect(() => {
     if (status == "connected") {
       if (escrowInfo != undefined) {
@@ -245,17 +284,17 @@ export default function TrackingPage() {
           case ESCROW_STATUS.CONNECTOR_SIGNED:
           case ESCROW_STATUS.SIGNED_BOTH:
             setActiveStep(2);
-            if(scrollRef.current != null) scrollRef.current.scrollLeft = 320;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 340;
 
             break;
           case ESCROW_STATUS.SIGNER_DELIVERED:
           case ESCROW_STATUS.DELIVERED:
             setActiveStep(3);
-            if(scrollRef.current != null) scrollRef.current.scrollLeft = 640;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 670;
             break;
           case ESCROW_STATUS.RELEASED:
             setActiveStep(4);
-            if(scrollRef.current != null) scrollRef.current.scrollLeft = 980;
+            if (scrollRef.current != null) scrollRef.current.scrollLeft = 1000;
             break;
           default:
             setActiveStep(0);
@@ -334,6 +373,26 @@ export default function TrackingPage() {
           </>
         );
       }
+    } else if (escrowInfo[4] == ESCROW_STATUS.RELEASED) {
+      return (
+        <>
+          <HStack className="relative mt-[12px]">
+            <Button
+              className={`uppercase hover:text-black`}
+              variant={"outline"}
+              colorScheme="green"
+              borderRadius={"full"}
+              fontSize={"12px"}
+              paddingTop={"4px"}
+              onClick={() => onOpenEtherscan()}
+              leftIcon={<FaEthereum fontSize={20} />}
+              rightIcon={<FaArrowUp className="rotate-45" />}
+            >
+              Etherscan
+            </Button>
+          </HStack>
+        </>
+      );
     }
   };
   const contents = (tStatus) => {
@@ -352,7 +411,6 @@ export default function TrackingPage() {
             className={`uppercase`}
             variant={"outline"}
             colorScheme="green"
-            paddingTop={"8px"}
             width={60}
             height={14}
             onClick={() => router.push(ESCROW_LINK_PREFIX + track_id)}
@@ -370,24 +428,28 @@ export default function TrackingPage() {
     } else {
       return (
         <>
-          <Box className="w-full overflow-x-auto overflow-y-hidden" ref={scrollRef}>
+          <Box
+            className="w-full overflow-x-auto overflow-y-hidden mb-[24px] hide-scroll-bar"
+            ref={scrollRef}
+          >
             <Box className="w-max-[1200px] sm:w-max-[968px] min-w-[1200px] sm:min-w-[968px] ml-[80px] mr-[60px] sm:mx-0">
               <HStack
                 width={"full"}
-                className="flex justify-between !pr-[20px]"
+                className="flex justify-between"
                 marginTop={"40px"}
               >
                 {steps.map((step, index) => (
                   <Text
-                    className={`font-united-kingdom-regular step-${index}`}
+                    className={`font-united-kingdom-regular step-title-${index}`}
                     key={index}
                     color={`${activeStep <= index ? "white" : "#EB00FF"}}`}
+                    textAlign={'center'}
                   >
                     {step.caption}
                   </Text>
                 ))}
               </HStack>
-              <Stack marginLeft={"82px"} marginRight={"102px"}>
+              <Stack marginLeft={"82px"} marginRight={"82px"}>
                 <Stepper
                   className="w-full"
                   gap={"0"}
@@ -419,24 +481,40 @@ export default function TrackingPage() {
               >
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
                     width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[0].caution}
                   </Text>
+                  {escrowInfo[4] == ESCROW_STATUS.CREATED &&
+                    trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
+                      <Text
+                        className="uppercase"
+                        color={"#EB00FF"}
+                        fontSize={"12px"}
+                      >
+                        SIGNEES 1/2{" "}
+                      </Text>
+                    )}
                 </VStack>
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
-                    width={"190px"}
+                    width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[1].caution}
+                    <br />
+                    <span className="text-[#EB00FF] font-bold">
+                      REFRESH PAGE IF STATE HAS NOT UPDATED
+                    </span>
                   </Text>
                   {escrowInfo[4] == ESCROW_STATUS.CONNECTOR_SIGNED &&
                     trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER && (
@@ -476,10 +554,11 @@ export default function TrackingPage() {
                 </VStack>
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
-                    width={"220px"}
+                    width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[2].caution}
@@ -551,10 +630,11 @@ export default function TrackingPage() {
                 </VStack>
                 <VStack>
                   <Text
-                    className="border-white border-[1px] font-light p-4"
+                    className="border-white border-[1px] font-light p-4 text-center"
                     fontSize={"13px"}
                     borderRadius={"10px"}
-                    width={"240px"}
+                    width={"200px"}
+                    height={"210px"}
                     color={"white"}
                   >
                     {steps[3].caution}
@@ -564,7 +644,7 @@ export default function TrackingPage() {
               </HStack>
             </Box>
           </Box>
-          <Chat
+          {/* <Chat
             roomID={track_id}
             isSupportEnabled={
               trakingStatus == TRAKING_STATUS.WALLET_IS_OWNER ||
@@ -580,7 +660,8 @@ export default function TrackingPage() {
                 : false
             }
             wallet={address}
-          />
+          /> */}
+          <ChatWithSendBird roomID={track_id} walletInfo={walletInfo} />
         </>
       );
     }

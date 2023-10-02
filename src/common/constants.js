@@ -1,11 +1,14 @@
-const PLATFORM = "goerli";
-const ETHEREUM_CONTRACT_ADDR = "0x9C831Eb9D230F8b6a25eA0e4b9daF111Ca23A81d";
+const PLATFORM = "ethereum";
+const ETHEREUM_CONTRACT_ADDR = "0x2a412Df7e18B847e953c2Bc6ae90581dEe8571e3";
 const GOERLI_CONTRACT_ADDR = "0x1EA1F3487487C7a4dfed30de0e5A83Ad227B3851";
+const MUMBAI_CONTRACT_ADDR = "0x260b921d1Ab3b91565D6433080b0449dEd2301AC";
 const GOERLI_CHAIN_ID = 5;
+const MUMBAI_CHAIN_ID = 80001;
 const MAIN_CHAIN_ID = 1;
 
-export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : GOERLI_CHAIN_ID;
-export const CONTRACT_ADDR = PLATFORM == "ethereum" ? ETHEREUM_CONTRACT_ADDR : GOERLI_CONTRACT_ADDR;
+export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : MUMBAI_CHAIN_ID;
+export const CONTRACT_ADDR = PLATFORM == "ethereum" ? ETHEREUM_CONTRACT_ADDR : MUMBAI_CONTRACT_ADDR;
+export const ETHERSCAN_PRIFIX = PLATFORM == "ethereum" ? "https://etherscan.io/tx/" : "https://mumbai.polygonscan.com/tx/"
 
 export const ESCROW_LINK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_LINK_PREFIX;
 export const ESCROW_TRACK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_TRACK_PREFIX;
@@ -15,6 +18,13 @@ export const TOKEN_DECIMAL = 18; //need to update to real usdt decimal
 
 export const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_BASE; //need to update to real usdt decimal
 export const WEB_SOCKET_BASE = process.env.NEXT_PUBLIC_WEB_SOCKET;
+
+export const TELEGRAM_LINK = "https://t.me/ESCROWERC";
+export const TWITTER_LINK = "https://x.com/escrowerc?s=21";
+export const LITEPAPER_LINK = "https://escrow-1.gitbook.io/daily-planning/";
+export const SENDBIRD_APP_ID="ECAFDC74-81CB-4F26-8F52-F1F2E30734D4";
+
+
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,
     WALLET_IS_NOT_SIGNER_OR_OWNER: 2,

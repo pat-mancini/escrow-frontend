@@ -1,6 +1,5 @@
-function getShortName(full_name = '') {
-    return `${full_name.slice(-4)}`.toUpperCase()
-}
+import { getShortName } from "@/common/utils";
+
 
 export default function Avatar({ children, color = 'rgb(59 130 246)' }) {
     return (
