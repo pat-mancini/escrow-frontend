@@ -27,6 +27,8 @@ export const LITEPAPER_LINK = "https://escrow-1.gitbook.io/daily-planning/";
 export const SENDBIRD_APP_ID="ECAFDC74-81CB-4F26-8F52-F1F2E30734D4";
 
 
+console.log("=== chain id=====", CHAIN_ID);
+
 export const TRAKING_STATUS = {
     WALLET_NOT_CONNECTED: 1,
     WALLET_IS_NOT_SIGNER_OR_OWNER: 2,

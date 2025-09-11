@@ -22,7 +22,7 @@ import { FaTwitter, FaTelegram, FaWallet } from "react-icons/fa";
 import Twitter from "@/assets/images/twitter.svg";
 import Logo from "@/assets/images/logo.png";
 import Image from "next/image";
-import { useAccount, useConnect, useDisconnect, useWalletClient } from "wagmi";
+import { sepolia, useAccount, useConnect, useDisconnect, useWalletClient } from "wagmi";
 import { InjectedConnector } from "wagmi/connectors/injected";
 import { MetaMaskConnector } from "@wagmi/core/connectors/metaMask";
 import { mainnet, goerli, polygonMumbai } from "@wagmi/core/chains";
@@ -36,9 +36,9 @@ const Header = ({ showAnnounceBar, ...props }) => {
   const [activeDisconnect, setActiveDisconnect] = useState(false);
   const { connect } = useConnect({
     connector: new MetaMaskConnector({
-      chains: [mainnet, goerli, polygonMumbai],
+      chains: [sepolia],
     }),
-    chainId: mainnet.id
+    chainId: sepolia.id
   });
 
   const onMenuClicked = () => {
