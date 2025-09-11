@@ -3,18 +3,18 @@ import { useEffect } from "react";
 
 const Layout = ({ children }) => {  
   
-  useEffect(() => {
-    const script = document.createElement("script");    
-    script.src = "https://cdn.respond.io/widget/widget.js?wId=a5428789-23ff-48cf-b078-0fca08a564e7";
-    script.id = "respondio__growth_tool"
-    script.async = true;
+  // useEffect(() => {
+  //   const script = document.createElement("script");    
+  //   script.src = "https://cdn.respond.io/widget/widget.js?wId=a5428789-23ff-48cf-b078-0fca08a564e7";
+  //   script.id = "respondio__growth_tool"
+  //   script.async = true;
 
-    document.head.appendChild(script);
+  //   document.head.appendChild(script);
 
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
+  //   return () => {
+  //     document.head.removeChild(script);
+  //   };
+  // }, []);
   return (
     <>
       <Head>
