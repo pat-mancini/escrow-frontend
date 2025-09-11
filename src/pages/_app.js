@@ -3,7 +3,7 @@ import Layout from "@/layouts/layout";
 import { ChakraProvider } from "@chakra-ui/react";
 import { extendTheme } from '@chakra-ui/react';
 import { WagmiConfig, configureChains, createConfig } from "wagmi";
-import { mainnet, goerli, polygonMumbai } from '@wagmi/core/chains'
+import { mainnet, goerli, polygonMumbai, sepolia } from '@wagmi/core/chains'
 import { jsonRpcProvider } from '@wagmi/core/providers/jsonRpc'
 import { MetaMaskConnector } from '@wagmi/core/connectors/metaMask'
 import { StoreProvider } from "easy-peasy";
@@ -33,7 +33,7 @@ const theme = extendTheme({
 });
 
 const { chains, publicClient, webSocketPublicClient } = configureChains(
-  [mainnet, goerli, polygonMumbai],
+  [sepolia],
   [jsonRpcProvider({
     rpc: (chain) => {
       if (chain.id == mainnet.id) {
@@ -50,6 +50,11 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
         return  {
           http: 'https://polygon-mumbai.g.alchemy.com/v2/Ns5fI1hfcy06usLf4LUEq-r7zyOz8mXv',
           webSocket: 'wss://polygon-mumbai.g.alchemy.com/v2/Ns5fI1hfcy06usLf4LUEq-r7zyOz8mXv'
+        }
+      } else if (chain.id == sepolia.id) {
+        return  {
+          http: 'https://eth-sepolia.g.alchemy.com/v2/G-SigSrXvO_sukaHVyJQHn6jqeGa2aLv',
+          webSocket: 'wss://eth-sepolia.g.alchemy.com/v2/G-SigSrXvO_sukaHVyJQHn6jqeGa2aLv'
         }
       }
     }
