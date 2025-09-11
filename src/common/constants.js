@@ -1,14 +1,16 @@
-const PLATFORM = "ethereum";
+const PLATFORM = "testnet";
 const ETHEREUM_CONTRACT_ADDR = "0x2a412Df7e18B847e953c2Bc6ae90581dEe8571e3";
 const GOERLI_CONTRACT_ADDR = "0x1EA1F3487487C7a4dfed30de0e5A83Ad227B3851";
 const MUMBAI_CONTRACT_ADDR = "0x260b921d1Ab3b91565D6433080b0449dEd2301AC";
+const SEPOLIA_CONTRACT_ADDR = "0xb778C27af2749510B4896341C039683D09248314";
 const GOERLI_CHAIN_ID = 5;
 const MUMBAI_CHAIN_ID = 80001;
+const SEPOLIA_CHAIN_ID = 11155111;
 const MAIN_CHAIN_ID = 1;
 
-export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : MUMBAI_CHAIN_ID;
-export const CONTRACT_ADDR = PLATFORM == "ethereum" ? ETHEREUM_CONTRACT_ADDR : MUMBAI_CONTRACT_ADDR;
-export const ETHERSCAN_PRIFIX = PLATFORM == "ethereum" ? "https://etherscan.io/tx/" : "https://mumbai.polygonscan.com/tx/"
+export const CHAIN_ID = PLATFORM == "ethereum" ? MAIN_CHAIN_ID : SEPOLIA_CHAIN_ID;
+export const CONTRACT_ADDR = PLATFORM == "ethereum" ? ETHEREUM_CONTRACT_ADDR : SEPOLIA_CONTRACT_ADDR;
+export const ETHERSCAN_PRIFIX = PLATFORM == "ethereum" ? "https://etherscan.io/tx/" : "https://sepolia.etherscan.io/tx/"
 
 export const ESCROW_LINK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_LINK_PREFIX;
 export const ESCROW_TRACK_PREFIX = process.env.NEXT_PUBLIC_ESCROW_TRACK_PREFIX;
