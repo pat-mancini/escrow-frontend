@@ -71,7 +71,7 @@ export default function Transaction() {
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "createBuyEscrow",
-        args: [parseEther(totalAmountInValue), description, escrowId],
+        args: [parseEther(totalAmountInValue), description, escrowId, false],
         value: parseEther(totalAmountInValue),
       });
       const { hash } = await writeContract(config);
@@ -112,7 +112,7 @@ export default function Transaction() {
         address: CONTRACT_ADDR,
         abi: Escrow,
         functionName: "createSellEscrow",
-        args: [parseEther(totalAmountInValue), description, escrowId],
+        args: [parseEther(totalAmountInValue), description, escrowId, false],
       });
 
       const { hash } = await writeContract(config);
